@@ -1,7 +1,7 @@
 name: Cinematic marketing browser acceptance
 on:
   push:
-    branches: [feat/marketing-cinematic-3d]
+    branches: [feat/kinetic-motion-v2]
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -28,11 +28,10 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/cinema-browser" --no-audit --no-fund --ignore-scripts playwright@1.56.1
           "$RUNNER_TEMP/cinema-browser/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Exercise real WebGL, reverse scroll and localized mobile pages
+      - name: Exercise kinetic typography, reverse scroll and localized layouts
         env:
           UI_PLAYWRIGHT_PATH: ${{ runner.temp }}/cinema-browser/node_modules/playwright/index.mjs
           MARKETING_QA_DIR: ${{ runner.temp }}/cinema-evidence
-          CINEMA_VIDEO: '1'
         run: node tests/run-marketing-ui.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

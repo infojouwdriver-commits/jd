@@ -1,153 +1,104 @@
 "use client";
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import type { CinematicText } from "./copy";
 
-export default function Cinema({ t, rtl }: { t: CinematicText; rtl: boolean }) {
-  const section = useRef<HTMLElement>(null),
-    host = useRef<HTMLDivElement>(null);
-  const [chapter, setChapter] = useState(0),
-    [enabled, setEnabled] = useState(true),
-    [reduced, setReduced] = useState(true),
-    [failed, setFailed] = useState(false),
-    [ready, setReady] = useState(false);
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEventHandler } from "react";
+import type { AppLanguage } from "@/contexts/LanguageContext";
+import { kineticStory, type CinematicText } from "./copy";
+import type { mountCinema } from "./engine";
+
+export default function Cinema({
+  t, locale, onRegister,
+}: {
+  t: CinematicText;
+  locale: AppLanguage;
+  onRegister: MouseEventHandler<HTMLButtonElement>;
+}) {
+  const section = useRef<HTMLElement>(null);
+  const controller = useRef<ReturnType<typeof mountCinema>>(null);
+  const [ready, setReady] = useState(false);
+  const [paused, setPaused] = useState(false);
+
   useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    const change = () => setReduced(mq.matches);
-    change();
-    mq.addEventListener("change", change);
-    return () => mq.removeEventListener("change", change);
-  }, []);
-  useEffect(() => {
-    setReady(false);
-    if (!enabled || reduced || failed) return;
-    let cancelled = false,
-      cleanup: (() => void) | undefined;
-    import("./engine")
-      .then(async ({ mountCinema }) => {
-        if (cancelled || !host.current || !section.current) return;
-        const dispose = await mountCinema(
-          host.current,
-          section.current,
-          t,
-          rtl,
-          (p) => {
-            if (!cancelled)
-              setChapter(p < 0.23 ? 0 : p < 0.57 ? 1 : p < 0.78 ? 2 : 3);
-          },
-          () => setFailed(true),
-        );
-        if (cancelled) dispose();
-        else {
-          cleanup = dispose;
-          setReady(true);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
+    const preference = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 540px)");
+    let generation = 0;
+    function sync() {
+      const current = ++generation;
+      controller.current?.dispose();
+      controller.current = null;
+      setReady(false);
+      if (!preference.matches) return;
+      void import("./engine").then(({ mountCinema }) => {
+        if (current !== generation || !section.current) return;
+        controller.current = mountCinema(section.current);
+        setPaused(false);
+        setReady(true);
+      }).catch(() => {
+        // The server-rendered story is readable if the motion bundle is unavailable.
       });
+    }
+    sync();
+    preference.addEventListener("change", sync);
     return () => {
-      cancelled = true;
-      cleanup?.();
+      generation++;
+      preference.removeEventListener("change", sync);
+      controller.current?.dispose();
+      controller.current = null;
     };
-  }, [enabled, reduced, failed, t, rtl]);
-  const staticMode = !enabled || reduced || failed;
+  }, []);
+
+  function toggleMotion() {
+    controller.current?.setPaused(!paused);
+    setPaused(!paused);
+  }
+
   return (
-    <section
-      ref={section}
-      id="experience"
-      className={`jd-cinema ${staticMode ? "jd-static" : ""}`}
-      aria-label={t.experience}
-    >
-      <div className="jd-stage">
-        <div className="jd-narrative">
-          <p className="jd-eyebrow">
-            JOUW DRIVER <span> / {String(chapter + 1).padStart(2, "0")}</span>
-          </p>
-          <div className="jd-chapter-copy" key={chapter}>
-            {chapter === 0 ? (
-              <h1>
-                {t.title}
-                <em>{t.accent}</em>
-              </h1>
-            ) : (
-              <h2>{t.chapters[chapter]}</h2>
-            )}
-            <p className="jd-lead">
-              {chapter === 0 ? t.intro : t.descriptions[chapter]}
-            </p>
-          </div>
-          <a className="jd-button" href="#platform">
-            {t.discover}
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a className="jd-skip" href="#platform">
-            {t.skip} ↓
-          </a>
-          <div className="jd-chapter-nav" aria-label={t.experience}>
-            {t.chapters.map((label, i) => (
-              <a
-                key={label}
-                href={`#chapter-${i}`}
-                aria-current={chapter === i ? "step" : undefined}
-                aria-label={label}
-              >
-                <span>0{i + 1}</span>
-                <i />
-              </a>
-            ))}
-          </div>
-          <p className="jd-scroll">{staticMode ? t.fallback : t.scroll}</p>
+    <section ref={section} id="experience" className="jd-cinema jd-kinetic" aria-label={t.experience}>
+      <div className="jd-kinetic-stage">
+        {kineticStory[locale].map(({ mood, lines, detail }, index) => {
+          const Heading = index === 0 ? "h1" : "h2";
+          const finale = mood === "future";
+          return (
+            <article key={mood} className="jd-kinetic-beat" data-mood={mood} id={mood === "accounts" ? "demo-receipt" : undefined}>
+              <div className="jd-kinetic-light" aria-hidden="true" />
+              <div className="jd-kinetic-copy">
+                {finale && (
+                  <div className="jd-kinetic-logo" data-drop>
+                    <Image src="/cinematic/kinetic-logo.webp" width={80} height={80} unoptimized alt="JOUW DRIVER" />
+                  </div>
+                )}
+                <Heading className="jd-kinetic-title">
+                  {lines.map((line) => (
+                    <span key={line} data-drop><span className="jd-kinetic-phrase">{line}</span></span>
+                  ))}
+                </Heading>
+                <p className="jd-kinetic-detail" data-drop>{detail}</p>
+                {finale && (
+                  <div className="jd-kinetic-action" data-drop>
+                    <button className="jd-button" type="button" onClick={onRegister}>
+                      {t.register} <ArrowUpRight size={18} aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+        <div className="jd-kinetic-orbits" aria-hidden="true">
+          <div className="jd-kinetic-orbit"><i /><i /><i /></div>
+          <div className="jd-kinetic-orbit jd-kinetic-orbit-near"><i /></div>
         </div>
-        <div className="jd-visual">
-          <div
-            className="jd-scene"
-            ref={host}
-            aria-label={t.demo}
-            role="img"
-            hidden={staticMode}
-          />
-          {(staticMode || !ready) && (
-            <div
-              className={`jd-poster ${!staticMode ? "jd-loading-poster" : ""}`}
-            >
-              <Image
-                src="/cinematic/poster.webp"
-                width={1200}
-                height={1000}
-                alt={t.chapters[1]}
-                priority
-              />
-              <p>{t.fallback}</p>
-            </div>
-          )}
-          <div className="jd-scene-label">
-            <span>{t.demo}</span>
-            <span aria-hidden="true">JD / ASTER</span>
-          </div>
-          {!reduced && (
-            <button
-              className="jd-motion"
-              onClick={() => setEnabled((v) => !v)}
-              aria-pressed={enabled && !failed}
-            >
-              {enabled ? t.pause : t.play}
+        <div className="jd-kinetic-controls">
+          <a className="jd-kinetic-discover" href="#platform">
+            {t.skip} <ArrowDown size={15} aria-hidden="true" />
+          </a>
+          {ready && (
+            <button type="button" className="jd-kinetic-motion" onClick={toggleMotion}>
+              {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+              {paused ? t.play : t.pause}
             </button>
           )}
         </div>
-      </div>
-      <div className="jd-markers" aria-hidden="true">
-        {t.chapters.map((_, i) => (
-          <span id={`chapter-${i}`} key={i} style={{ top: `${i * 25}%` }} />
-        ))}
-      </div>
-      <div className="jd-accessible-story">
-        {t.chapters.map((title, i) => (
-          <article key={title} id={i === 3 ? "demo-receipt" : undefined}>
-            <h2>{title}</h2>
-            <p>{t.descriptions[i]}</p>
-          </article>
-        ))}
       </div>
     </section>
   );

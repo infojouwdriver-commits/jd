@@ -137,7 +137,7 @@ export default function PlatformLanding({
         </a>
       </header>
       <main>
-        <Cinema t={t} rtl={rtl} />
+        <Cinema key={language} t={t} locale={language} onRegister={openRegistration} />
         <section className="jd-platform jd-section" id="platform" data-reveal>
           <div className="jd-section-intro">
             <p className="jd-eyebrow">JOUW DRIVER / {t.drivers}</p>
