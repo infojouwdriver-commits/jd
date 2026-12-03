@@ -10,7 +10,8 @@
 }
 (jouww_headers) {
   encode zstd gzip
-  request_body {
+  @regular_body not path /settlement-extraction
+  request_body @regular_body {
     max_size 256KB
   }
   header {
@@ -36,7 +37,7 @@ jouw-driver.duckdns.org, app.jouww.com {
 }
 jouww.com, www.jouww.com {
   import jouww_headers
-  # Forward only the public contact form; portal and webhook mutations stay blocked.
+  # Forward only the reviewed public submission endpoints.
   @public_contact {
     path /contact/submit
     method POST
@@ -44,6 +45,16 @@ jouww.com, www.jouww.com {
   handle @public_contact {
     request_body {
       max_size 16KB
+    }
+    import jouww_proxy
+  }
+  @settlement_extraction {
+    path /settlement-extraction
+    method POST
+  }
+  handle @settlement_extraction {
+    request_body {
+      max_size 6MB
     }
     import jouww_proxy
   }

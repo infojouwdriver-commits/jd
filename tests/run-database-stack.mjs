@@ -68,6 +68,7 @@ try {
  await psql("INSERT INTO companies(id,name) VALUES(1,'Synthetic acceptance company') ON CONFLICT(id) DO NOTHING;");
  for(const file of ['deploy/setup-gateway.sql','migrations/20261009_security.sql','migrations/20261010_release.sql','migrations/20261010_admin_mfa.sql','migrations/20261010_driver_lifecycle.sql','migrations/20261010_trip_invoice.sql','migrations/20261012_accounts_messages.sql','migrations/20261013_company_pricing.sql','migrations/20261013_mail_delivery.sql','migrations/20261016_native_push.sql','migrations/20261017_company_registration.sql','migrations/20261018_company_lifecycle.sql','migrations/20261018_subscription_billing.sql','migrations/20261018_subscription_mail.sql','migrations/20261018_company_staff.sql','migrations/20261018_operations_centre.sql','migrations/20261018_web_change_approvals.sql','migrations/20261018_web_billing.sql','migrations/20261018_contract_billing.sql','migrations/20261019_email_identity.sql','migrations/20261019_driver_shifts.sql','migrations/20261019_shift_activity.sql','migrations/20261023_app_experience.sql','migrations/20261024_contract_email_signing.sql','migrations/20261024_stripe_billing.sql','migrations/20261026_manual_invoices.sql','migrations/20261026_signature_billing_conflict.sql','migrations/20261026_invoice_bank_qr.sql','migrations/20261026_invoice_checkout.sql','migrations/20261027_shift_conflict_retry.sql','migrations/20261028_receipt_email.sql','migrations/20261104_company_tariffs.sql','migrations/20261109_chiron_realtime.sql','migrations/20261114_email_templates.sql','migrations/20261115_contact_approval_alerts.sql','migrations/20261115_chiron_onboarding.sql','migrations/20261115_account_deletion.sql','migrations/20261119_driver_work_on_approval.sql','migrations/20261120_company_email_sync.sql','migrations/20261121_admin_company_onboarding.sql','migrations/20261122_company_social_registration.sql','migrations/20261122_minimal_company_registration.sql','migrations/20261010_gateway_lockdown.sql','deploy/setup-gateway.sql']){try{await psql(deploymentSql(file));}catch(error){throw Error(`${file}: ${error.message}`);}}
  await psql(deploymentSql('migrations/20261128_road_reports.sql'));
+ await psql(deploymentSql('migrations/20261203_driver_settlement_studio.sql'));
  checks.push('Reconstructed schema and full deployment migration sequence applied on native PostgreSQL');
  // Exercise the exporter against real pg_dump, not the historical app.sql source.
  schemaExportWork=fs.mkdtempSync(path.join(os.tmpdir(),'jd-live-schema-'));
@@ -360,6 +361,29 @@ try {
  const companyPortal=await appApi('/next_api/company-portal','GET',undefined,companyCookie);assert.equal(companyPortal.status,200);assert.equal(companyPortal.data.data.company.id,newCompanyId);
  assert.equal((await appApi('/next_api/companies','GET',undefined,companyCookie)).status,403);
  checks.push('Creating a company with credentials atomically provisions its isolated login identity; company login normalizes email and cannot enter admin routes');
+ const studioPath='/next_api/company-portal/settlements?company_id='+newCompanyId;
+ const studioSave={reportId:randomUUID(),requestId:randomUUID(),expected:0,command:'save',form:{
+   driver:'Synthetic settlement driver',company:'Native created company',start:'2026-10-26',end:'2026-11-29',share:'45',
+   rows:[{platform:'Uber',net:'4437',cash:'578'},{platform:'Bolt',net:'2800.43',cash:'1305.27'},{platform:'Heetch',net:'350',cash:'263'},{platform:'offline',net:'150',cash:'150'}],
+   adjustments:[{kind:'booking',label:'',amount:'58',relief:'',share:'50'},{kind:'advance',label:'',amount:'200',relief:'',share:'100'},{kind:'reimbursement',label:'',amount:'185',relief:'',share:'100'}],
+ }};
+ const studioDraft=await appApi(studioPath,'POST',studioSave,companyCookie);
+ assert.equal(studioDraft.status,200,'Company owner can save a settlement draft');assert.equal(studioDraft.data.data.balance_cents,114157);
+ assert.equal((await appApi(studioPath,'POST',studioSave,companyCookie)).data.data.version,1);
+ assert.equal((await appApi(studioPath,'GET',undefined,cookie)).status,403);
+ assert.equal((await appApi('/next_api/company-portal/settlements?company_id=1','GET',undefined,companyCookie)).status,403);
+ const studioApproved=await appApi(studioPath,'POST',{reportId:studioSave.reportId,requestId:randomUUID(),expected:1,command:'approve'},companyCookie);
+ assert.equal(studioApproved.status,200);assert.equal(studioApproved.data.data.status,'approved');
+ const studioMailPath='/next_api/company-portal/settlements/share?company_id='+newCompanyId;
+ const studioShare=await appApi(studioMailPath,'POST',{reportId:studioSave.reportId,version:2,locale:'fr'},companyCookie);
+ assert.equal(studioShare.status,200);
+ const studioDocument=await fetch(appBase+new URL(studioShare.data.data.url).pathname,{redirect:'error',signal:AbortSignal.timeout(10000)});
+ assert.equal(studioDocument.status,200);assert.match(studioDocument.headers.get('cache-control'),/no-store/);
+ assert.match(await studioDocument.text(),/Synthetic settlement driver/);
+ assert.equal((await appApi(studioPath,'POST',{reportId:studioSave.reportId,requestId:randomUUID(),expected:2,command:'paid'},companyCookie)).data.data.status,'paid');
+ assert.equal((await appApi(studioPath+'&q=Synthetic&start=2026-11-01','GET',undefined,companyCookie)).data.data[0].version,3);
+ checks.push('Native settlement API preserves the 1141.57 EUR balance, isolates company history, issues private links and records payment explicitly');
+
  const adminTrips=await appApi('/next_api/trips?limit=500','GET',undefined,adminCookie);assert.equal(adminTrips.status,200);assert.ok(adminTrips.data.data.some(t=>t.id===finished.id),'Administrator must see driver trips');
  const adminCompanyTrips=await appApi('/next_api/trips?company_id=1&limit=500','GET',undefined,adminCookie);assert.ok(adminCompanyTrips.data.data.every(t=>t.company_id===1));
  const scopedDriverTrips=await appApi('/next_api/trips?company_id=2','GET',undefined,cookie);assert.ok(scopedDriverTrips.data.data.every(t=>t.user_id===2),'Driver cannot broaden ownership with a company filter');

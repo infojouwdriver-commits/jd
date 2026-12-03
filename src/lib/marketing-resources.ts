@@ -341,9 +341,9 @@ export function calculatorText(locale: MarketingLocale, key: string) {
 }
 
 export const calculatorDescription = {
-  ar: 'احسب حصة سائق التاكسي من دخل Uber وBolt وHeetch والتاكسيمتر بعد خصم النقد والوقود، وحمّل كشف PDF مجانًا.',
-  fr: 'Calculez le solde du chauffeur de taxi pour Uber, Bolt, Heetch et le taximètre après déduction des espèces et du carburant. Relevé PDF gratuit.',
-  nl: 'Bereken het saldo van een taxichauffeur voor Uber, Bolt, Heetch en de taximeter na aftrek van contant geld en brandstof. Gratis pdf-overzicht.',
+  ar: 'احسب مستحقات سائق التاكسي من الإيرادات الصافية والكاش والمصاريف على Uber وBolt وHeetch والتاكسيمتر. صدّر كشف PDF أو HTML أو Excel مجانًا.',
+  fr: 'Calculez le solde du chauffeur de taxi pour Uber, Bolt, Heetch et le taximètre à partir du net, des espèces et des frais. Export gratuit en PDF, HTML et Excel.',
+  nl: 'Bereken het saldo van een taxichauffeur voor Uber, Bolt, Heetch en de taximeter op basis van netto-inkomsten, contant geld en kosten. Gratis export naar PDF, HTML en Excel.',
 };
 
 export const resourceTitles: Record<MarketingLocale, Record<ResourcePage, string>> = {

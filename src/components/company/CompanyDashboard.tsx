@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import dynamic from "next/dynamic";
+import { studioCopy } from "@/lib/settlement-studio-copy";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -24,6 +26,8 @@ import CompanyChangesPanel from "@/components/operations/CompanyChangesPanel";
 import StaffPanel from "@/components/operations/StaffPanel";
 import { operationsCopy } from "@/components/operations/operations-copy";
 import { useOperationData } from "@/components/operations/useOperationData";
+const DriverSettlementsPanel = dynamic(() => import("./DriverSettlementsPanel"));
+
 interface PortalData {
   company: {
     id: number;
@@ -46,6 +50,7 @@ export default function CompanyDashboard() {
   const { logout } = useAuth(),
     { language } = useLanguage(),
     c = operationsCopy[language];
+  const settlementLocale = language;
   const [company, setCompany] = useState(""),
     [tab, setTab] = useState("account"),
     [driverOffset, setDriverOffset] = useState(0),
@@ -201,11 +206,17 @@ export default function CompanyDashboard() {
                       {c.changes}
                     </TabsTrigger>
                   )}
+                  <TabsTrigger className="min-h-11" value="settlements">
+                    {studioCopy(settlementLocale)("history")}
+                  </TabsTrigger>
                   <TabsTrigger className="min-h-11" value="account">
                     {c.profile}
                   </TabsTrigger>
                 </TabsList>
               </div>
+              <TabsContent value="settlements">
+                <DriverSettlementsPanel key={data.company.id} company={data.company} locale={settlementLocale} canApprove={data.can_view_billing} />
+              </TabsContent>
               {data.can_manage_fleet &&
                 (["drivers", "vehicles"] as const).map((kind) => (
                   <TabsContent key={kind} value={kind} className="space-y-4">
