@@ -71,7 +71,7 @@ export async function mountCinema(
   renderer.setClearColor("#060B12", 0);
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.16;
   renderer.shadowMap.enabled = !low;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   host.appendChild(renderer.domElement);
@@ -83,7 +83,7 @@ export async function mountCinema(
   const room = new RoomEnvironment();
   const environment = pmrem.fromScene(room, 0.05);
   scene.environment = environment.texture;
-  scene.environmentIntensity = 0.6;
+  scene.environmentIntensity = 0.85;
   room.dispose();
   pmrem.dispose();
   const ambient = new T.HemisphereLight("#bde5ff", "#14202c", 0.7);
@@ -106,7 +106,7 @@ export async function mountCinema(
   scene.add(fill);
   const floor = new T.Mesh(
     new T.CircleGeometry(12, 80),
-    new T.MeshBasicMaterial({ color: "#08121e", toneMapped: false }),
+    new T.MeshStandardMaterial({ color: "#07111d", roughness: 0.44, metalness: 0.36 }),
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.015;
@@ -118,6 +118,50 @@ export async function mountCinema(
   );
   ring.rotation.x = Math.PI / 2;
   scene.add(ring);
+  // A restrained architectural light stage, built from original geometry.
+  const lightStage = new T.Group();
+  scene.add(lightStage);
+  const orbitMaterial = new T.MeshBasicMaterial({
+    color: "#eac080", transparent: true, opacity: 0.35, depthWrite: false,
+    toneMapped: false,
+  });
+  const guideMaterial = new T.MeshBasicMaterial({
+    color: "#678eaa", transparent: true, opacity: 0.18, depthWrite: false,
+    toneMapped: false,
+  });
+  for (const radius of [2.4, 3.35, 5.25]) {
+    const arc = new T.Mesh(
+      new T.TorusGeometry(radius, 0.009, 5, low ? 48 : 100, Math.PI * 1.55),
+      radius === 3.35 ? orbitMaterial : guideMaterial,
+    );
+    arc.rotation.set(-Math.PI / 2, 0, radius);
+    arc.position.y = 0.016;
+    lightStage.add(arc);
+  }
+  for (let i = -5; i <= 5; i++) {
+    const line = new T.Mesh(new T.BoxGeometry(10, 0.004, 0.008), guideMaterial);
+    line.position.set(0, 0.009, i);
+    lightStage.add(line);
+    const cross = new T.Mesh(new T.BoxGeometry(0.008, 0.004, 10), guideMaterial);
+    cross.position.set(i, 0.009, 0);
+    lightStage.add(cross);
+  }
+  const route = new T.CatmullRomCurve3([
+    new T.Vector3(-5, 0.04, 2.8), new T.Vector3(-3.1, 0.04, 2.8),
+    new T.Vector3(-1.6, 0.04, 2.2), new T.Vector3(1.7, 0.04, 2.2),
+    new T.Vector3(3.2, 0.04, 1.5), new T.Vector3(5, 0.04, 1.5),
+  ]);
+  const routeMaterial = new T.MeshBasicMaterial({
+    color: "#f6ca83", transparent: true, opacity: 0, depthWrite: false,
+    toneMapped: false,
+  });
+  const routeMesh = new T.Mesh(new T.TubeGeometry(route, 64, 0.018, 6, false), routeMaterial);
+  lightStage.add(routeMesh);
+  const pulse = new T.Mesh(new T.SphereGeometry(0.07, 12, 8), routeMaterial);
+  lightStage.add(pulse);
+  const rim = new T.DirectionalLight("#f4bd70", 2.2);
+  rim.position.set(2, 3, -5);
+  scene.add(rim);
   for (const s of [-1, 1]) {
     const strip = new T.Mesh(
       new T.BoxGeometry(0.035, 3.8, 0.035),
@@ -145,6 +189,8 @@ export async function mountCinema(
   const state = { p: 0 };
   const target = new T.Vector3();
   let lastProgress = -1;
+  const nextCamera = new T.Vector3(), nextTarget = new T.Vector3();
+  const cool = new T.Color("#c6e7ff"), amber = new T.Color("#ffe3b2");
   function render() {
     if (disposed) return;
     const p = state.p;
@@ -168,10 +214,10 @@ export async function mountCinema(
     const u = T.MathUtils.smoothstep(p, a.p, b.p);
     camera.position
       .fromArray(a.camera)
-      .lerp(new T.Vector3(...(b.camera as [number, number, number])), u);
+      .lerp(nextCamera.fromArray(b.camera), u);
     target
       .fromArray(a.target)
-      .lerp(new T.Vector3(...(b.target as [number, number, number])), u);
+      .lerp(nextTarget.fromArray(b.target), u);
     // Frame wide objects against the actual scene aspect, including the narrow
     // side-by-side tablet column. Move around the look target, not world origin.
     const exterior = range(p, 0.18, 0.26) * (1 - range(p, 0.54, 0.62));
@@ -179,10 +225,19 @@ export async function mountCinema(
     const framing = 1 + (Math.max(1, 0.82 / camera.aspect) - 1) * Math.max(exterior, paperStage);
     camera.position.sub(target).multiplyScalar(framing).add(target);
     camera.lookAt(target);
+    // Reveal the connected route only on the exterior shot; fade before cockpit.
+    const routeReveal = range(p, 0.22, 0.35) * (1 - range(p, 0.51, 0.62));
+    const stageReveal = 1 - range(p, 0.52, 0.65) * (1 - range(p, 0.78, 0.88));
+    routeMaterial.opacity = routeReveal * 0.95;
+    pulse.position.copy(route.getPointAt(range(p, 0.24, 0.57)));
+    orbitMaterial.opacity = stageReveal * (0.25 + 0.28 * routeReveal);
+    guideMaterial.opacity = stageReveal * 0.11;
+    lightStage.visible = stageReveal > 0.01;
+    rim.intensity = 1.6 + 1.7 * routeReveal;
     const entry = range(p, 0.2, 0.37);
     car.group.position.x = 8 * (1 - entry);
     car.group.visible = p > 0.2 && p < 0.82;
-    car.group.rotation.y = -0.12 + range(p, 0.35, 0.54) * 0.25;
+    car.group.rotation.y = -0.22 + range(p, 0.35, 0.54) * 0.35;
     car.wheels.forEach((w) => (w.rotation.z = (8 * entry) / 0.47));
     car.taxiMaterial.emissiveIntensity = range(p, 0.32, 0.46) * 2;
     car.glass.opacity = 0.86 * (1 - range(p, 0.6, 0.65));
@@ -193,7 +248,7 @@ export async function mountCinema(
       T.MathUtils.lerp(1.5, 1.4, dock),
       T.MathUtils.lerp(0.1, 0.02, dock),
     );
-    phone.group.rotation.y = T.MathUtils.lerp(-0.1, Math.PI / 2, dock);
+    phone.group.rotation.y = T.MathUtils.lerp(-0.23 + 0.2 * range(p, 0, 0.18), Math.PI / 2, dock);
     phone.group.scale.setScalar(T.MathUtils.lerp(1, 0.24, dock));
     phone.group.visible = p < 0.78 || p > 0.94;
     const digital = range(p, 0.94, 1);
@@ -216,7 +271,7 @@ export async function mountCinema(
     printer.indicator.emissiveIntensity = range(p, 0.81, 0.86) * 2;
     printer.roller.rotation.x = range(p, 0.84, 0.98) * Math.PI * 5;
     warm.intensity = 25 + range(p, 0.2, 0.48) * 55;
-    key.color.set("#c6e7ff").lerp(new T.Color("#ffe3b2"), range(p, 0.25, 0.5));
+    key.color.copy(cool).lerp(amber, range(p, 0.25, 0.5));
     renderer.render(scene, camera);
     host.dataset.progress = p.toFixed(4);
     if (Math.abs(lastProgress - p) > 0.001) {
@@ -227,6 +282,7 @@ export async function mountCinema(
   function resize() {
     const w = host.clientWidth,
       h = host.clientHeight;
+    if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w < 600 ? 43 : 36;
@@ -261,8 +317,7 @@ export async function mountCinema(
     end: "bottom bottom",
     invalidateOnRefresh: true,
     onUpdate: (self) => {
-      state.p = self.progress;
-      render();
+      gsap.to(state, { p: self.progress, duration: 0.32, ease: "power2.out", overwrite: true, onUpdate: render });
     },
   });
   state.p = controller.progress;
@@ -271,6 +326,7 @@ export async function mountCinema(
   return () => {
     disposed = true;
     controller.kill();
+    gsap.killTweensOf(state);
     observer.disconnect();
     resizeObserver.disconnect();
     document.removeEventListener("visibilitychange", visibility);
