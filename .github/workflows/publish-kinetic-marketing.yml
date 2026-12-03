@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Confirm the release is limited to the homepage and its verification
+      - name: Confirm the release contains the homepage and its audited dependencies
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -30,6 +30,7 @@ jobs:
                 startswith("graphify-out/") or
                 IN("src/components/landing/PlatformLanding.tsx", "public/cinematic/ASSETS.md",
                    "public/cinematic/kinetic-logo.webp", "tests/run-marketing-ui.mjs", "DESIGN.md",
+                   "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
                    ".github/workflows/cinematic-acceptance.yml", ".github/workflows/publish-kinetic-marketing.yml",
                    ".github/workflows/publish-settlement-studio.yml"))
             ' >/dev/null
