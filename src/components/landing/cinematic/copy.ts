@@ -1,15 +1,10 @@
 import type { AppLanguage } from "@/contexts/LanguageContext";
 export const cinematicCopy = {
   fr: {
-    eyebrow: "LE QUOTIDIEN DU TAXI, REPENSÉ",
-    title: "Logiciel de gestion pour les entreprises de taxi",
-    accent: "De la course au décompte.",
     intro:
       "Du premier kilomètre au dernier reçu. JOUW DRIVER relie le chauffeur, le véhicule et votre entreprise.",
-    discover: "Explorer l’expérience",
     skip: "Passer à la plateforme",
     demo: "Démonstration · données fictives",
-    scroll: "Faites défiler pour avancer",
     experience: "L’expérience",
     drivers: "Chauffeurs",
     companies: "Entreprises",
@@ -19,22 +14,8 @@ export const cinematicCopy = {
     register: "Inscrire mon entreprise",
     login: "Se connecter",
     language: "Langue",
-    motion: "Animation 3D",
     pause: "Désactiver l’animation",
     play: "Activer l’animation",
-    fallback: "L’essentiel reste accessible sans animation 3D.",
-    chapters: [
-      "Le début de votre service.",
-      "Votre véhicule. Connecté.",
-      "Chaque trajet, sous contrôle.",
-      "Une dernière impression.",
-    ],
-    descriptions: [
-      "Un relevé de compteur, un départ clair. Vos outils prennent place avant le premier trajet.",
-      "Du téléphone à l’habitacle : les outils du chauffeur accompagnent le véhicule.",
-      "Le compteur et les informations du trajet restent réunis. La fin de course prépare la suite.",
-      "Un reçu lisible, un QR et une option d’envoi par e-mail. Les documents suivent le trajet.",
-    ],
     driverTitle: "Votre journée, à portée de main.",
     driverText:
       "Commencez le service, suivez vos trajets et retrouvez vos documents dans votre espace chauffeur.",
@@ -92,12 +73,12 @@ export const cinematicCopy = {
         "50 € par mois, TVA de 21 % comprise. Le contrat dure 12 mois, pour un total de 600 €, sans renouvellement automatique.",
       ],
       [
-        "Les scènes présentent-elles des trajets réels ?",
-        "Non. Le véhicule, le compteur et le reçu illustrent le parcours avec des données fictives. Aucune course ni facture réelle n’est créée.",
+        "Où consulter mes trajets ?",
+        "L’espace chauffeur regroupe l’historique des trajets et les documents associés.",
       ],
       [
         "Une imprimante Bluetooth est-elle nécessaire ?",
-        "Le reçu numérique est consultable et peut être envoyé par e-mail selon la configuration du service. La scène d’imprimante est illustrative et ne promet pas de connexion Bluetooth.",
+        "Le reçu numérique est consultable et peut être envoyé par e-mail selon la configuration du service.",
       ],
       [
         "Chiron est-il activé automatiquement ?",
@@ -106,29 +87,14 @@ export const cinematicCopy = {
     ],
     finalTitle: "Votre prochain départ commence ici.",
     finalText: "Une entreprise. Une équipe. Un espace de travail connecté.",
-    privacy: "Confidentialité",
     footer: "Outils pour chauffeurs et entreprises de taxi en Belgique.",
-    odometer: "Compteur kilométrique",
-    start: "Démarrer le service",
     active: "Service actif",
-    ready: "Prêt à démarrer",
-    meter: "Taximètre",
-    end: "Terminer le trajet",
-    complete: "Trajet terminé",
-    receipt: "Reçu de démonstration",
-    email: "Envoi par e-mail",
-    receiptNote: "Illustration de l’impression · aucune connexion matérielle",
   },
   nl: {
-    eyebrow: "DE TAXIWERKDAG, OPNIEUW ONTWORPEN",
-    title: "Software voor taxibedrijven in België",
-    accent: "Van rit tot afrekening.",
     intro:
       "Van de eerste kilometer tot het laatste ontvangstbewijs. JOUW DRIVER verbindt chauffeur, voertuig en bedrijf.",
-    discover: "Ontdek de ervaring",
     skip: "Ga naar het platform",
     demo: "Demonstratie · fictieve gegevens",
-    scroll: "Scroll om verder te gaan",
     experience: "De ervaring",
     drivers: "Chauffeurs",
     companies: "Bedrijven",
@@ -138,22 +104,8 @@ export const cinematicCopy = {
     register: "Mijn bedrijf registreren",
     login: "Inloggen",
     language: "Taal",
-    motion: "3D-animatie",
     pause: "Animatie uitschakelen",
     play: "Animatie inschakelen",
-    fallback: "Alle informatie is ook zonder 3D-animatie beschikbaar.",
-    chapters: [
-      "Het begin van uw dienst.",
-      "Uw voertuig. Verbonden.",
-      "Elke rit onder controle.",
-      "Een blijvende indruk.",
-    ],
-    descriptions: [
-      "Een tellerstand en een duidelijk begin. Uw tools staan klaar vóór de eerste rit.",
-      "Van telefoon naar cockpit: de tools van de chauffeur reizen mee.",
-      "De ritmeter en ritinformatie bij elkaar. Het einde van de rit bereidt de volgende stap voor.",
-      "Een leesbaar ontvangstbewijs, een QR en een e-mailoptie. Documenten volgen de rit.",
-    ],
     driverTitle: "Uw werkdag binnen handbereik.",
     driverText:
       "Start uw dienst, volg uw ritten en bekijk uw documenten in uw chauffeursruimte.",
@@ -210,12 +162,12 @@ export const cinematicCopy = {
         "€ 50 per maand, inclusief 21% btw. Het contract duurt 12 maanden, in totaal € 600, zonder automatische verlenging.",
       ],
       [
-        "Zijn de getoonde ritten echt?",
-        "Nee. De auto, ritmeter en het ontvangstbewijs illustreren het proces met fictieve gegevens. Er wordt geen echte rit of factuur aangemaakt.",
+        "Waar kan ik mijn ritten bekijken?",
+        "In de chauffeursomgeving vind je je ritgeschiedenis en bijbehorende documenten.",
       ],
       [
         "Is een Bluetooth-printer nodig?",
-        "Het digitale ontvangstbewijs kan worden bekeken en, volgens de ingestelde dienst, per e-mail worden verzonden. De printerscène is illustratief en belooft geen Bluetooth-verbinding.",
+        "Het digitale ontvangstbewijs kan worden bekeken en, volgens de ingestelde dienst, per e-mail worden verzonden.",
       ],
       [
         "Wordt Chiron automatisch geactiveerd?",
@@ -224,29 +176,14 @@ export const cinematicCopy = {
     ],
     finalTitle: "Uw volgende vertrek begint hier.",
     finalText: "Eén bedrijf. Eén team. Een verbonden werkplek.",
-    privacy: "Privacy",
     footer: "Tools voor chauffeurs en taxibedrijven in België.",
-    odometer: "Kilometerteller",
-    start: "Dienst starten",
     active: "Dienst actief",
-    ready: "Klaar voor vertrek",
-    meter: "Taximeter",
-    end: "Rit beëindigen",
-    complete: "Rit voltooid",
-    receipt: "Demo-ontvangstbewijs",
-    email: "Verzenden per e-mail",
-    receiptNote: "Illustratie van afdrukken · geen hardwareverbinding",
   },
   ar: {
-    eyebrow: "يوم عمل التاكسي، برؤية جديدة",
-    title: "برنامج لإدارة شركات التاكسي في بلجيكا",
-    accent: "من الرحلة إلى التسوية.",
     intro:
       "من أول كيلومتر إلى آخر إيصال. تربط JOUW DRIVER السائق والمركبة وشركتك في مساحة واحدة.",
-    discover: "استكشف التجربة",
     skip: "انتقل إلى المنصة",
     demo: "عرض توضيحي · بيانات تجريبية",
-    scroll: "مرّر لمتابعة التجربة",
     experience: "التجربة",
     drivers: "السائقون",
     companies: "الشركات",
@@ -256,22 +193,8 @@ export const cinematicCopy = {
     register: "تسجيل شركة جديدة",
     login: "تسجيل الدخول",
     language: "اللغة",
-    motion: "الحركة ثلاثية الأبعاد",
     pause: "إيقاف الحركة",
     play: "تفعيل الحركة",
-    fallback: "جميع المعلومات متاحة دون الحركة ثلاثية الأبعاد.",
-    chapters: [
-      "هنا تبدأ ورديتك.",
-      "مركبتك. متصلة بمنصتك.",
-      "كل رحلة تحت نظرك.",
-      "الرحلة تنتهي. التفاصيل تبقى.",
-    ],
-    descriptions: [
-      "قراءة عداد وبداية واضحة. أدواتك جاهزة قبل أول رحلة.",
-      "من الهاتف إلى المقصورة، ترافق أدوات السائق المركبة في يوم العمل.",
-      "التاكسيميتر ومعلومات الرحلة في مكان واحد. إنهاء الرحلة يمهّد للخطوة التالية.",
-      "إيصال واضح ورمز QR وخيار الإرسال بالبريد الإلكتروني. وثائقك تواكب الرحلة.",
-    ],
     driverTitle: "يومك في متناول يدك.",
     driverText: "ابدأ ورديتك وتابع رحلاتك وراجع مستنداتك من مساحة السائق.",
     driverItems: [
@@ -326,12 +249,12 @@ export const cinematicCopy = {
         "50€ شهرياً شامل ضريبة 21%. مدة العقد 12 شهراً بإجمالي 600€، دون تجديد تلقائي.",
       ],
       [
-        "هل الرحلات المعروضة حقيقية؟",
-        "لا. السيارة والعداد والإيصال توضح تسلسل العمل ببيانات تجريبية. لا تُنشأ رحلة أو فاتورة حقيقية.",
+        "أين أراجع رحلاتي؟",
+        "في بوابة السائق تجد سجل الرحلات والمستندات المرتبطة بها.",
       ],
       [
         "هل أحتاج طابعة Bluetooth؟",
-        "يمكن عرض الإيصال الرقمي وإرساله بالبريد وفق إعدادات الخدمة. مشهد الطابعة توضيحي ولا يَعِد باتصال Bluetooth.",
+        "يمكن عرض الإيصال الرقمي وإرساله بالبريد وفق إعدادات الخدمة.",
       ],
       [
         "هل يتفعّل Chiron تلقائياً؟",
@@ -340,18 +263,41 @@ export const cinematicCopy = {
     ],
     finalTitle: "بداية رحلتك القادمة من هنا.",
     finalText: "شركة واحدة. فريق مترابط. مساحة عمل متصلة.",
-    privacy: "الخصوصية",
     footer: "أدوات للسائقين وإدارة شركات التاكسي في بلجيكا.",
-    odometer: "قراءة عداد الكيلومترات",
-    start: "بدء الوردية",
     active: "الوردية نشطة",
-    ready: "جاهز للانطلاق",
-    meter: "التاكسيميتر",
-    end: "إنهاء الرحلة",
-    complete: "اكتملت الرحلة",
-    receipt: "إيصال تجريبي",
-    email: "الإرسال بالبريد الإلكتروني",
-    receiptNote: "تصوّر للطباعة · دون اتصال بأجهزة فعلية",
   },
 } as const;
 export type CinematicText = (typeof cinematicCopy)[AppLanguage];
+
+type KineticBeat = {
+  mood: "arrival" | "company" | "fleet" | "accounts" | "belgium" | "future";
+  lines: readonly [string, string, string];
+  detail: string;
+};
+
+export const kineticStory = {
+  ar: [
+    { mood: "arrival", lines: ["JOUW DRIVER", "أبعد من", "مجرد رحلة"], detail: "من أول كيلومتر حتى آخر إيصال. منصة لإدارة سائقي ومركبات ورحلات شركات الأجرة في بلجيكا." },
+    { mood: "company", lines: ["أعمالك", "قواعدك", "مستقبلك"], detail: "مساحة عمل لشركتك تجمع الفريق وتمنح كل شخص الصلاحيات التي يحتاجها." },
+    { mood: "fleet", lines: ["السائقون", "المركبات", "الرحلات"], detail: "تابع الورديات والرحلات، ونظّم السائقين والمركبات من مكان واحد." },
+    { mood: "accounts", lines: ["كل رحلة", "كل حساب", "كل التفاصيل"], detail: "راجع الإيرادات والمصاريف، واطّلع على التقارير والإيصالات الرقمية." },
+    { mood: "belgium", lines: ["محليّون", "رقميّون", "متصلون"], detail: "منصة لفرق سيارات الأجرة في بلجيكا، بالعربية والفرنسية والهولندية." },
+    { mood: "future", lines: ["لا تكتفِ", "بقيادة الرحلة", "قُد المستقبل"], detail: "اجمع شركتك وفريقك في مساحة عمل واحدة." },
+  ],
+  fr: [
+    { mood: "arrival", lines: ["JOUW DRIVER", "Bien plus", "qu’une course"], detail: "Du premier kilomètre au dernier reçu. Un logiciel de gestion pour les entreprises de taxi en Belgique." },
+    { mood: "company", lines: ["Votre activité", "Vos règles", "Votre avenir"], detail: "Réunissez votre équipe et donnez à chacun les accès dont il a besoin." },
+    { mood: "fleet", lines: ["Chauffeurs", "Véhicules", "Trajets"], detail: "Organisez vos chauffeurs et véhicules, puis suivez les services et les trajets au même endroit." },
+    { mood: "accounts", lines: ["Chaque course", "Chaque compte", "Chaque détail"], detail: "Suivez les recettes et les dépenses. Retrouvez vos rapports et reçus numériques." },
+    { mood: "belgium", lines: ["Locaux", "Numériques", "Connectés"], detail: "Pour les équipes de taxi en Belgique, en arabe, en français et en néerlandais." },
+    { mood: "future", lines: ["Au-delà", "de la course", "Conduisez l’avenir"], detail: "Réunissez votre entreprise et votre équipe dans un seul espace." },
+  ],
+  nl: [
+    { mood: "arrival", lines: ["JOUW DRIVER", "Meer dan", "zomaar een rit"], detail: "Van de eerste kilometer tot het laatste ontvangstbewijs. Beheersoftware voor taxibedrijven in België." },
+    { mood: "company", lines: ["Jouw bedrijf", "Jouw regels", "Jouw toekomst"], detail: "Breng je team samen en geef iedereen de toegang die bij zijn werk past." },
+    { mood: "fleet", lines: ["Chauffeurs", "Voertuigen", "Ritten"], detail: "Beheer je chauffeurs en voertuigen en volg diensten en ritten op één plek." },
+    { mood: "accounts", lines: ["Elke rit", "Elke afrekening", "Elk detail"], detail: "Volg inkomsten en uitgaven en raadpleeg je rapporten en digitale ontvangstbewijzen." },
+    { mood: "belgium", lines: ["Lokaal", "Digitaal", "Verbonden"], detail: "Voor Belgische taxiteams, in het Arabisch, Frans en Nederlands." },
+    { mood: "future", lines: ["Kijk verder", "dan de rit", "Stuur je toekomst"], detail: "Breng je bedrijf en je team samen in één omgeving." },
+  ],
+} satisfies Record<AppLanguage, readonly KineticBeat[]>;

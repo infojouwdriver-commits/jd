@@ -4015,7 +4015,9 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/landing/cinematic/Cinema.tsx](../src/components/landing/cinematic/Cinema.tsx)
 
 - `Cinema.tsx` — [L1](../src/components/landing/cinematic/Cinema.tsx#L1)
-- `Cinema()` — [L6](../src/components/landing/cinematic/Cinema.tsx#L6)
+- `Cinema()` — [L10](../src/components/landing/cinematic/Cinema.tsx#L10)
+- `sync()` — [L25](../src/components/landing/cinematic/Cinema.tsx#L25)
+- `toggleMotion()` — [L50](../src/components/landing/cinematic/Cinema.tsx#L50)
 
 ## [src/components/landing/cinematic/cinematic.css](../src/components/landing/cinematic/cinematic.css)
 
@@ -4025,32 +4027,17 @@ Links target the working tree, so line positions can move after changes.
 
 - `cinematic/copy.ts` — [L1](../src/components/landing/cinematic/copy.ts#L1)
 - `cinematicCopy` — [L2](../src/components/landing/cinematic/copy.ts#L2)
-- `CinematicText` — [L357](../src/components/landing/cinematic/copy.ts#L357)
+- `CinematicText` — [L270](../src/components/landing/cinematic/copy.ts#L270)
+- `KineticBeat` — [L272](../src/components/landing/cinematic/copy.ts#L272)
+- `kineticStory` — [L278](../src/components/landing/cinematic/copy.ts#L278)
 
 ## [src/components/landing/cinematic/engine.ts](../src/components/landing/cinematic/engine.ts)
 
 - `engine.ts` — [L1](../src/components/landing/cinematic/engine.ts#L1)
-- `Pose` — [L10](../src/components/landing/cinematic/engine.ts#L10)
-- `poses` — [L11](../src/components/landing/cinematic/engine.ts#L11)
-- `range()` — [L22](../src/components/landing/cinematic/engine.ts#L22)
-- `optimize()` — [L24](../src/components/landing/cinematic/engine.ts#L24)
-- `mountCinema()` — [L53](../src/components/landing/cinematic/engine.ts#L53)
-- `render()` — [L148](../src/components/landing/cinematic/engine.ts#L148)
-- `resize()` — [L227](../src/components/landing/cinematic/engine.ts#L227)
-
-## [src/components/landing/cinematic/models.ts](../src/components/landing/cinematic/models.ts)
-
-- `models.ts` — [L1](../src/components/landing/cinematic/models.ts#L1)
-- `metal()` — [L6](../src/components/landing/cinematic/models.ts#L6)
-- `mesh()` — [L14](../src/components/landing/cinematic/models.ts#L14)
-- `box()` — [L27](../src/components/landing/cinematic/models.ts#L27)
-- `tube()` — [L41](../src/components/landing/cinematic/models.ts#L41)
-- `surface()` — [L61](../src/components/landing/cinematic/models.ts#L61)
-- `textTexture()` — [L77](../src/components/landing/cinematic/models.ts#L77)
-- `createCar()` — [L101](../src/components/landing/cinematic/models.ts#L101)
-- `createPhone()` — [L452](../src/components/landing/cinematic/models.ts#L452)
-- `update()` — [L479](../src/components/landing/cinematic/models.ts#L479)
-- `createPrinter()` — [L615](../src/components/landing/cinematic/models.ts#L615)
+- `mountCinema()` — [L4](../src/components/landing/cinematic/engine.ts#L4)
+- `syncMotion()` — [L18](../src/components/landing/cinematic/engine.ts#L18)
+- `show()` — [L25](../src/components/landing/cinematic/engine.ts#L25)
+- `followReceiptLink()` — [L83](../src/components/landing/cinematic/engine.ts#L83)
 
 ## [src/components/landing/cinematic/seo.ts](../src/components/landing/cinematic/seo.ts)
 

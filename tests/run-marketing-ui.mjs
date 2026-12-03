@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import fs from "node:fs";
-import { createRequire } from "node:module";
 import { randomBytes } from "node:crypto";
 const output = process.env.MARKETING_QA_DIR || "/tmp/jd-cinematic-qa";
 fs.mkdirSync(output, { recursive: true });
@@ -61,119 +60,7 @@ try {
     ...(process.env.UI_CHROMIUM_PATH
       ? { executablePath: process.env.UI_CHROMIUM_PATH }
       : {}),
-    args: [
-      "--enable-webgl",
-      "--use-gl=angle",
-      "--use-angle=swiftshader",
-      "--enable-unsafe-swiftshader",
-    ],
   });
-  // Capture a poster candidate for visual review without mutating release sources.
-  const moving = await browser.newContext({
-    viewport: { width: 1440, height: 1000 },
-    reducedMotion: "no-preference",
-    ...(process.env.CINEMA_VIDEO
-      ? { recordVideo: { dir: output, size: { width: 1280, height: 900 } } }
-      : {}),
-  });
-  await consent(moving);
-  const page = await moving.newPage();
-  const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(base + "/fr");
-  await page.waitForSelector(".jd-scene[data-ready=true]", { timeout: 60000 });
-  const travel = await page
-    .locator("#experience")
-    .evaluate((e) => e.offsetHeight - innerHeight + document.querySelector(".jd-header").getBoundingClientRect().height);
-  for (const [name, p] of [
-    ["ignition", 0],
-    ["shift", 0.18],
-    ["taxi", 0.43],
-    ["cockpit", 0.68],
-    ["completed", 0.735],
-    ["printer", 0.85],
-    ["receipt", 0.99],
-    ["reverse-cockpit", 0.68],
-    ["reverse-taxi", 0.43],
-    ["reverse-phone", 0],
-  ]) {
-    await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), travel * p);
-    console.log("Scene", name, p);
-    try {
-      await page.waitForFunction(
-        (p) =>
-          Math.abs(
-            Number(document.querySelector(".jd-scene").dataset.progress) - p,
-          ) < 0.015,
-        p,
-      );
-    } catch (error) {
-      await page.screenshot({ path: output + "/failed-" + name + ".png" });
-      fs.writeFileSync(
-        output + "/failed-state.json",
-        JSON.stringify(
-          await page.evaluate(() => ({
-            scrollY,
-            innerHeight,
-            progress: document.querySelector(".jd-scene").dataset.progress,
-            ancestors: [
-              document.documentElement,
-              document.body,
-              document.querySelector(".jd"),
-              document.querySelector("main"),
-              document.querySelector("#experience"),
-              document.querySelector(".jd-stage"),
-            ].map((e) => ({
-              tag: e.tagName,
-              cls: e.className,
-              rect: e.getBoundingClientRect().toJSON(),
-              overflow: getComputedStyle(e).overflow,
-              position: getComputedStyle(e).position,
-              transform: getComputedStyle(e).transform,
-            })),
-          })),
-          null,
-          2,
-        ),
-      );
-      throw error;
-    }
-    await page.waitForTimeout(450);
-    await page.screenshot({ path: output + "/" + name + ".png" });
-    assert.ok(
-      await page.locator(".jd-scene canvas").isVisible(),
-      "Real WebGL canvas visible",
-    );
-    const overlap = await page.evaluate(() => {
-      const a = document.querySelector(".jd-narrative").getBoundingClientRect(),
-        b = document.querySelector(".jd-scene").getBoundingClientRect();
-      return (
-        a.right > b.left + 1 &&
-        b.right > a.left + 1 &&
-        a.bottom > b.top + 1 &&
-        b.bottom > a.top + 1
-      );
-    });
-    assert.equal(overlap, false, "Narrative never overlaps the scene");
-    if (name === "taxi") {
-      await page
-        .locator(".jd-scene")
-        .screenshot({ path: output + "/poster.png", style: ".jd-motion, .jd-scene-label { visibility: hidden !important; }" });
-      const require = createRequire(import.meta.url);
-      const sharp = require(
-        require.resolve("sharp", {
-          paths: [require.resolve("next/package.json")],
-        }),
-      );
-      await sharp(output + "/poster.png")
-        .resize(1200, 1000, { fit: "contain", background: "#060B12" })
-        .webp({ quality: 88 })
-        .toFile(output + "/poster.webp");
-    }
-    report.push({ stage: name, progress: p, pass: true });
-  }
-  assert.deepEqual(errors, [], "No scene JavaScript errors");
-  await moving.close();
   for (const lang of ["ar", "fr", "nl"])
     for (const width of [320, 390, 768, 1440]) {
       const context = await browser.newContext({
@@ -207,27 +94,11 @@ try {
         const options = el.querySelector(".jd-app-download-options");
         return options.scrollWidth <= options.clientWidth + 1;
       }), "Download cards fit the viewport");
-      await p.waitForSelector(".jd-static");
-      await p.waitForFunction(() => {
-        const image = document.querySelector(".jd-poster img");
-        return image?.complete && image.naturalWidth > 0;
-      });
-      const fallbackOverlap = await p.evaluate(() => {
-        const a = document.querySelector(".jd-poster p").getBoundingClientRect();
-        const b = document.querySelector(".jd-scene-label").getBoundingClientRect();
-        return a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1;
-      });
-      assert.equal(fallbackOverlap, false, "Fallback caption and scene label remain separate");
+      assert.equal(await p.locator("#experience[data-kinetic]").count(), 0);
+      assert.equal(await p.locator(".jd-kinetic-motion").count(), 0);
+      assert.equal(await p.locator("#experience").getByRole("heading").count(), 6);
       assert.equal(await p.locator(".jd").getAttribute("lang"), lang);
-      assert.equal(
-        await p.locator("html").getAttribute("dir"),
-        lang === "ar" ? "rtl" : "ltr",
-      );
-      assert.equal(
-        await p.locator(".jd-scene canvas").count(),
-        0,
-        "Reduced motion loads no WebGL",
-      );
+      assert.equal(await p.locator("html").getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
       const fits = await p.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       );
@@ -347,52 +218,82 @@ try {
       report.push({ locale: lang, width, reducedMotion: true, pass: true });
       await context.close();
     }
-  for (const lang of ["ar", "fr", "nl"])
-  for (const width of [320, 390, 768, 1440]) {
-    const context = await browser.newContext({
-      viewport: { width, height: 900 },
-      reducedMotion: "no-preference",
-    });
-    await consent(context);
-    const p = await context.newPage();
-    await p.goto(base + "/" + lang);
-    await p.waitForSelector(".jd-scene[data-ready=true]");
-    const distance = await p.locator("#experience").evaluate((e) => e.offsetHeight - innerHeight + document.querySelector(".jd-header").getBoundingClientRect().height);
-    for (const [stage, progress] of [["phone", 0], ["taxi", .43], ["cockpit", .68], ["printer", .85], ["receipt", .99], ["reverse-cockpit", .68], ["reverse-taxi", .43], ["reverse-phone", 0]]) {
-      await p.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), distance * progress);
-      await p.waitForFunction((value) => Math.abs(Number(document.querySelector(".jd-scene").dataset.progress) - value) < .015, progress);
-      await p.waitForTimeout(450);
-      const overlaps = await p.evaluate(() => {
-        const a = document.querySelector(".jd-narrative").getBoundingClientRect();
-        const b = document.querySelector(".jd-scene").getBoundingClientRect();
-        return a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1;
-      });
-      assert.equal(overlaps, false, "Mobile narrative stays outside scene");
-      const textOverScene = await p.evaluate(() => {
-        const scene = document.querySelector(".jd-scene").getBoundingClientRect();
-        return [...document.querySelectorAll(".jd-narrative h1, .jd-narrative h2, .jd-lead, .jd-narrative .jd-button, .jd-skip")].some((e) => {
-          const r = e.getBoundingClientRect();
-          return r.right > scene.left + 1 && scene.right > r.left + 1 && r.bottom > scene.top + 1 && scene.bottom > r.top + 1;
+  const moods = ["arrival", "company", "fleet", "accounts", "belgium", "future"];
+  for (const lang of ["ar", "fr", "nl"]) {
+    for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
+      const context = await browser.newContext({ viewport: { width, height } });
+      await consent(context);
+      if (portal) await context.route(portal + "/**", (route) =>
+        route.fulfill({ contentType: "text/html", body: "<h1>Isolated registration handoff</h1>" }));
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.goto(base + "/" + lang);
+      const cinema = page.locator("#experience[data-kinetic]");
+      await cinema.waitFor();
+      const distance = await cinema.evaluate((node) =>
+        node.offsetHeight - node.querySelector(".jd-kinetic-stage").offsetHeight);
+      const active = cinema.locator("[data-active]");
+      const motion = cinema.locator(".jd-kinetic-motion");
+      const orbit = cinema.locator(".jd-kinetic-orbit i").first();
+      let finalPosition;
+      for (const [index, mood] of moods.entries()) {
+        const y = distance * (index + 0.4) / moods.length;
+        await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), y);
+        await page.waitForFunction((name) => {
+          const article = document.querySelector(".jd-kinetic-beat[data-active]");
+          const title = article?.querySelector(".jd-kinetic-title");
+          const drops = [...(article?.querySelectorAll("[data-drop]") ?? [])];
+          return article?.dataset.mood === name && title && drops.length > 0 &&
+            drops.every((node) => !node.style.transform && !node.style.opacity);
+        }, mood);
+        assert.equal(await active.getByRole("heading").count(), 1);
+        assert.equal(await cinema.getByRole("heading").count(), 1);
+        const metrics = await active.evaluate((node) => {
+          const stage = node.parentElement.getBoundingClientRect();
+          const copy = node.querySelector(".jd-kinetic-copy").getBoundingClientRect();
+          const control = node.parentElement.querySelector(".jd-kinetic-controls").getBoundingClientRect();
+          return { top: stage.top, header: document.querySelector(".jd-header").getBoundingClientRect().bottom,
+            fits: copy.top >= stage.top && copy.bottom <= control.top && copy.left >= 0 && copy.right <= innerWidth };
         });
-      });
-      assert.equal(textOverScene, false, "Copy and actions never cover the model");
-      if (!stage.startsWith("reverse")) await p.screenshot({ path: output + "/animated-" + lang + "-" + width + "-" + stage + ".png" });
+        assert.ok(Math.abs(metrics.top - metrics.header) <= 1, "The stage stays under the fixed header");
+        assert.ok(metrics.fits, lang + "/" + width + "/" + height + "/" + mood + " content fits");
+        if (mood === "fleet") {
+          const colors = await active.locator(".jd-kinetic-title > span").evaluateAll((nodes) =>
+            nodes.map((node) => getComputedStyle(node).color));
+          assert.deepEqual(colors, ["rgb(255, 255, 255)", "rgb(125, 159, 255)", "rgb(196, 160, 255)"]);
+          assert.equal(await active.locator(".jd-kinetic-light").evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(8, 15, 38)");
+        }
+        if ([390, 1440].includes(width)) {
+          await page.screenshot({path: output + "/kinetic-" + lang + "-" + width + "-" + mood + ".png"});
+        }
+        finalPosition = y;
+      }
+      const firstTransform = await orbit.evaluate((node) => getComputedStyle(node).transform);
+      await page.waitForFunction((transform) => getComputedStyle(document.querySelector(".jd-kinetic-orbit i")).transform !== transform, firstTransform);
+      assert.ok(Math.abs(await page.evaluate(() => scrollY) - finalPosition) < 1, "Ambient motion runs with stationary scroll");
+
+      await motion.click();
+      assert.equal(await cinema.getAttribute("data-motion"), "paused");
+      const frozen = await orbit.evaluate((node) => getComputedStyle(node).transform);
+      await page.waitForTimeout(140);
+      assert.equal(await orbit.evaluate((node) => getComputedStyle(node).transform), frozen);
+      await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), distance / 2 - 20);
+      await page.waitForSelector('.jd-kinetic-beat[data-mood="fleet"][data-active]');
+      await motion.click();
+      assert.equal(await cinema.getAttribute("data-motion"), "playing");
+
+      await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), finalPosition);
+      const action = active.getByRole("button");
+      await action.waitFor();
+      assert.ok(await active.getByRole("img", { name: "JOUW DRIVER" }).isVisible());
+      await action.click();
+      if (portal) await page.waitForURL(portal + "/register-company?lang=" + lang);
+      else await page.getByRole("dialog").waitFor();
+      assert.deepEqual(errors, [], "No cinematic page errors");
+      await context.close();
+      report.push({ locale: lang, width, height, animated: true, pass: true });
     }
-    assert.ok(
-      await p.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth + 1,
-      ),
-    );
-    await p.screenshot({ path: output + "/animated-" + lang + "-" + width + ".png" });
-    await p.locator(".jd-motion").click();
-    await p.waitForSelector(".jd-static");
-    assert.equal(
-      await p.locator("canvas").count(),
-      0,
-      "Toggle disposes canvas",
-    );
-    await context.close();
-    report.push({ locale: lang, width, animated: true, reverse: true, toggle: true, pass: true });
   }
   for (const width of [390, 1440]) {
     const context = await browser.newContext({viewport: {width, height: 900}});
@@ -459,22 +360,16 @@ try {
     report.push({publicInfo:'/privacy-policy',width,locales:4,pass:true});
     await context.close();
   }
-  const fail = await browser.newContext();
-  await fail.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
-      return /webgl/.test(type) ? null : original.call(this, type, ...args);
-    };
-  });
-  const p = await fail.newPage();
-  await p.goto(base + "/nl");
-  await p.waitForSelector(".jd-static");
-  assert.ok(await p.locator(".jd-price button").isVisible());
-  await fail.close();
-  report.push({ webglFailure: true, pass: true });
+  const staticContext = await browser.newContext({ javaScriptEnabled: false });
+  const staticPage = await staticContext.newPage();
+  await staticPage.goto(base + "/nl");
+  assert.equal(await staticPage.locator("#experience").getByRole("heading").count(), 6);
+  assert.ok(await staticPage.locator('a[href="#platform"]').first().count());
+  await staticContext.close();
+  report.push({ noJavaScript: true, pass: true });
   fs.writeFileSync(output + "/report.json", JSON.stringify(report, null, 2));
   console.log(
-    "PASS cinematic stages, reverse scroll, 3 locales × 4 widths, keyboard, registration, SEO, reduced motion, WebGL fallback",
+    "PASS kinetic scenes, stationary motion, pause and reverse scroll, 3 locales × 4 viewports, registration, SEO and reduced motion",
   );
 } finally {
   fs.writeFileSync(output + "/report.json", JSON.stringify(report, null, 2));

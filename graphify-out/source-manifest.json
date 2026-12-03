@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "335fd3228709254f6f2afdc7a33dd5f0036c52a6",
+  "source_commit_context": "2f712b7a15bf4a88e4f868232f0d2a64fabb7732",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -493,15 +493,14 @@
     "src/components/landing/MarketingEditorial.tsx": "d65a89b9cf4ef063bf2378e39eade17993b5184744e8f5d78bd8a9716338fa9a",
     "src/components/landing/MarketingExplore.tsx": "3810f91725d43c5f76f4c55f3c9cc8aac64d71900e6dbf735be8b3c3e4315981",
     "src/components/landing/ParallaxSection.tsx": "8b09cd46492c731317d6dd9f2f9f40fc727fc7f632c56149afefa64729d1fec7",
-    "src/components/landing/PlatformLanding.tsx": "d7a260043888fbb43e29df2138cc9876dd426a816f43b1db56cdc224123c7d67",
+    "src/components/landing/PlatformLanding.tsx": "174e993d699468f89f9734617a3a575be800bb0a0e688b5a93da96211c61156e",
     "src/components/landing/SettlementStudioImport.tsx": "e3f2b05f7ce436b351709e4b47fa3e666e54adcc656aca61e09d7e2e4a97a031",
     "src/components/landing/SettlementStudioPreview.tsx": "38f3425bf05e5eb74a1f2677bc3bd72ced29b5d272a48fd4ad49bcd4a6b71b17",
     "src/components/landing/StatCounter.tsx": "3575c910ec95914bad39d24c10d09df3675997547a09398c740cd1820b3eef93",
-    "src/components/landing/cinematic/Cinema.tsx": "e151e61fc9a7116d5c1a70d9a464ba6b892c3b19c8a3e8cbe8374f2e2a991b6a",
-    "src/components/landing/cinematic/cinematic.css": "e8f0550b81c90db82c245ce1684a3926ad88003d96669c2100bcd10b6bc27069",
-    "src/components/landing/cinematic/copy.ts": "3872dfecf89a0ba1e3b9cdd9f987f76b00f8374389fcd7e22b87db33fe302e07",
-    "src/components/landing/cinematic/engine.ts": "8bf05eb1e7ab2e8f7caa93de1642764fd1de4b68082bcf68b79820e62f941a03",
-    "src/components/landing/cinematic/models.ts": "a9e99a4b8fe9151ccbcf5661d21a2252776f59533b52b2c8688c7bf83a271188",
+    "src/components/landing/cinematic/Cinema.tsx": "b20c7889caa101f96e290e6abc936398521ee67be526a72e6364b35bf23fdaa2",
+    "src/components/landing/cinematic/cinematic.css": "ce33a4fe5f26910d3ad8f339144d36ffd3322e73a9c4e0619da831c192f08ec1",
+    "src/components/landing/cinematic/copy.ts": "3115d2a6b7443e399036dcc02a391203a33b2e4cc5fd2a4816dbe251586864cc",
+    "src/components/landing/cinematic/engine.ts": "6714e3fd159b66b79e3aa4dd80291ecadaa03f43d7e40a9e6fcc8eb3d90f00a5",
     "src/components/landing/cinematic/seo.ts": "e3dd50813196777c6cc9e53b0426148ffdda946c8a6768890f23768a2cfe7d2a",
     "src/components/landing/features/FeatureDetailCard.tsx": "1787998451cad09de10e6b4beb5dccce856a3c4f5879abbf383773aeca83120e",
     "src/components/landing/features/FeaturePageLayout.tsx": "ca82fb8f3ba7d3d361649a77b1f148cb811fa900e8fffd6aafa19cdfbfa7fc8d",
@@ -731,18 +730,18 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "GRAPH_TREE.html": "6330711d6ecc6d406f88bc1f64048761148426d43fa3168df18ea2665879a806",
-    "health.json": "24aa482fcce30a20e01e037cc71179bd3718bd60d8fc310c3fd31878947ff870",
-    "SOURCE_INDEX.md": "1b808358cde68e9cf5f68976ad1aee313c6e28457629f8d6cca7711d6aa05f7c",
-    "GRAPH_REPORT.md": "e4e1af225ce94447cdb30df7c89b5ceface5ab90a5fe9d98d80507a7024922d4",
-    "graph.json": "ddf82af3cec10c984122bb3240cf1b8dd6099a5cb646ae8994448c74409755e5"
+    "GRAPH_TREE.html": "40c1b0b6e781c39dae16a45b0001ffe010b35aca7af5ec11252555952a041be0",
+    "health.json": "4e09582103cba32eebc39fff4542371a1a089aa14c32032f7e4701b0ca6850e9",
+    "SOURCE_INDEX.md": "8948f7bab5d8eb199327214e379bc9b4fbc2e88d23586f3595875d6d3fa420c6",
+    "GRAPH_REPORT.md": "2cdad6c6b82e0c917c7d01a6d2632d8cd251c32d5a246109cc63ee28f871a8b4",
+    "graph.json": "e46c78bf6e34a5d96b0e743fcad60ff2e8ee5cbeffac0a75fe6342ddb5e3f424"
   },
-  "nodes": 4240,
-  "edges": 14205,
-  "raw_edges": 14534,
-  "communities": 222,
+  "nodes": 4230,
+  "edges": 14170,
+  "raw_edges": 14497,
+  "communities": 223,
   "confidence_counts": {
-    "EXTRACTED": 14282,
-    "INFERRED": 252
+    "EXTRACTED": 14246,
+    "INFERRED": 251
   }
 }
