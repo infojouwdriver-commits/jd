@@ -1310,3 +1310,128 @@ html:has(.jd), body:has(.jd) { background-color: #060b12; }
   body:has(.jd) .cr-steps li > span { width: 24px; height: 24px; }
   body:has(.jd) .cr-steps b { font-size: 10px; }
 }
+
+
+/* Beyond the Journey — cinematic art direction, isolated to the homepage hero. */
+.jd-cinema {
+  background: radial-gradient(ellipse at 74% 44%, #142c41 0%, #091522 38%, #060b12 72%);
+}
+.jd-cinema .jd-stage {
+  isolation: isolate;
+  grid-template-columns: 39% 61%;
+}
+.jd-cinema .jd-narrative {
+  position: relative;
+  padding-inline-end: 1.5vw;
+}
+.jd-cinema .jd-eyebrow {
+  letter-spacing: .19em;
+  align-items: center;
+}
+.jd-cinema .jd-eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: #eac080;
+  box-shadow: 0 0 12px #eac08088;
+}
+.jd-cinema .jd-chapter-copy {
+  animation: jd-film-copy .55s cubic-bezier(.2,.75,.2,1) both;
+}
+.jd-cinema .jd-narrative h1,
+.jd-cinema .jd-narrative h2 {
+  font-size: clamp(32px, 3.8vw, 66px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.jd[dir="rtl"] .jd-cinema .jd-narrative h1,
+.jd[dir="rtl"] .jd-cinema .jd-narrative h2 { letter-spacing: 0; line-height: 1.3; }
+.jd-cinema .jd-narrative h1 em {
+  color: #f0cc92;
+}
+.jd-cinema .jd-narrative .jd-button {
+  border-radius: 999px;
+  background: linear-gradient(115deg,#f6d8a4,#d6a35c);
+  border-color: #efc98c;
+  box-shadow: 0 8px 36px #dca35c19;
+}
+.jd-cinema .jd-visual {
+  margin: clamp(12px, 2vw, 32px) clamp(12px, 3vw, 48px) clamp(12px, 2vw, 32px) 0;
+  border: 1px solid #7693ae30;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 55% 43%,#19344d80,transparent 65%), #08111c80;
+  overflow: hidden;
+  isolation: isolate;
+}
+.jd[dir="rtl"] .jd-cinema .jd-visual { margin-inline: 0 clamp(12px, 3vw, 48px); }
+.jd-cinema .jd-visual::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(#eac08088,#eac08088) top left / 22px 1px no-repeat,
+    linear-gradient(#eac08088,#eac08088) top left / 1px 22px no-repeat,
+    linear-gradient(#eac08066,#eac08066) bottom right / 22px 1px no-repeat,
+    linear-gradient(#eac08066,#eac08066) bottom right / 1px 22px no-repeat;
+}
+.jd-cinema .jd-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 70px 10px #060b1255;
+  pointer-events: none;
+  z-index: 1;
+}
+.jd-cinema .jd-scene-label, .jd-cinema .jd-motion { z-index: 2; }
+.jd-cinema .jd-scene-label {
+  bottom: 22px;
+  color: #bdcddd;
+  font-variant-numeric: tabular-nums;
+}
+.jd-cinema .jd-motion {
+  border-radius: 999px;
+  background: #07121ddd;
+  border-color: #52677b;
+  color: #e3eaf1;
+}
+.jd-cinema .jd-chapter-nav { gap: 12px; }
+.jd-cinema .jd-chapter-nav a {
+  position: relative;
+  padding: 0 0 8px;
+  border-bottom: 1px solid #34495b;
+}
+.jd-cinema .jd-chapter-nav a[aria-current] {
+  border-color: #f0c98b;
+}
+.jd-cinema .jd-chapter-nav i { height: 2px; }
+.jd-cinema .jd-chapter-nav [aria-current] i { box-shadow: 0 0 9px #eac08080; }
+@keyframes jd-film-copy {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .jd-cinema .jd-stage { grid-template-columns: 45% 55%; }
+  .jd-cinema .jd-narrative h1, .jd-cinema .jd-narrative h2 { font-size: clamp(30px,4vw,40px); }
+}
+@media (max-width: 700px) {
+  .jd-cinema .jd-stage { grid-template-columns: 1fr; }
+  .jd-cinema .jd-narrative h1, .jd-cinema .jd-narrative h2 { font-size: clamp(23px,6vw,28px); }
+  .jd-cinema .jd-narrative { padding-inline-end: 22px; }
+  .jd-cinema .jd-visual, .jd[dir="rtl"] .jd-cinema .jd-visual {
+    margin: 4px 14px 48px;
+    border-radius: 16px;
+  }
+  .jd-cinema .jd-scene-label { bottom: 14px; inset-inline: 14px; }
+  .jd-cinema .jd-motion { top: 10px; inset-inline-end: 10px; min-height: 44px; }
+  .jd-cinema .jd-chapter-nav { top: auto; bottom: 0; }
+  .jd-cinema.jd-static .jd-visual { margin-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jd-cinema .jd-chapter-copy { animation: none; }
+}
+@media (forced-colors: active) {
+  .jd-cinema .jd-narrative .jd-button { background: ButtonFace; color: ButtonText !important; }
+  .jd-cinema .jd-visual::before, .jd-cinema .jd-visual::after { display: none; }
+}
