@@ -11,8 +11,17 @@ const reports = {
   en:{title:'Driver statement',name:'Driver',period:'Financial period',message:'The attached statement summarizes income, expenses and the balance for the period.'},
 };
 
-export function driverReportDesign(language:EmailLanguage, driver:string, period:string, filename:string): EmailDesign {
+export function driverReportDesign(language:EmailLanguage, driver:string, period:string, file:string | {url:string}): EmailDesign {
   const w=reports[language];
-  return {id:'driver-report', language, subject:`JOUW DRIVER — ${w.title}`, title:w.title, message:w.message,
-    fields:[{label:w.name,value:driver},{label:w.period,value:period,ltr:true}], filenames:[filename]};
+  const access = {
+    ar: ['فتح الكشف', 'يمكن تنزيل كشف الحساب بصيغ PDF وHTML وExcel من الرابط المؤقت.'],
+    fr: ['Ouvrir le relevé', 'Le lien temporaire permet de télécharger le relevé en PDF, HTML et Excel.'],
+    nl: ['Afrekening openen', 'Via de tijdelijke link kunt u de afrekening als PDF, HTML en Excel downloaden.'],
+    en: ['Open the statement', 'The temporary link lets you download the statement as PDF, HTML and Excel.'],
+  }[language];
+  return {id:'driver-report', language, subject:`JOUW DRIVER — ${w.title}`, title:w.title,
+    fields:[{label:w.name,value:driver},{label:w.period,value:period,ltr:true}],
+    ...(typeof file === 'string' ? { message:w.message, filenames:[file] } : {
+      message:access[1], action:{label:access[0],url:file.url},
+    })};
 }

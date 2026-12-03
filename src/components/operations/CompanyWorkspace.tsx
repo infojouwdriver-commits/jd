@@ -1,6 +1,8 @@
 "use client";
 import { Suspense, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import { studioCopy } from "@/lib/settlement-studio-copy";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { api } from "@/lib/api-client";
@@ -14,6 +16,8 @@ import CompanyLifecycleAction from "./CompanyLifecycleAction";
 import BillingPanel from "./BillingPanel";
 import StaffPanel from "./StaffPanel";
 import { OperationForm } from "./OperationForm";
+const DriverSettlementsPanel = dynamic(() => import("@/components/company/DriverSettlementsPanel"));
+
 interface Company {
   id: number;
   name: string;
@@ -35,6 +39,7 @@ const tabKeys = [
   "invoices",
   "contracts",
   "staff",
+  "settlements",
   "audit",
 ] as const;
 const columns: Record<string, string[]> = {
@@ -236,9 +241,9 @@ function Workspace({ id }: { id: number }) {
           >
             <div className="overflow-x-auto pb-2">
               <TabsList className="h-auto min-w-max justify-start gap-1 p-1">
-                {tabKeys.map((k) => (
+                {tabKeys.filter(k => k !== "settlements" || !data.company.archived_at).map((k) => (
                   <TabsTrigger className="min-h-11" key={k} value={k}>
-                    {c[k]}
+                    {k === "settlements" ? studioCopy(language)("history") : c[k]}
                   </TabsTrigger>
                 ))}
               </TabsList>
@@ -283,6 +288,9 @@ function Workspace({ id }: { id: number }) {
                 archived={!!data.company.archived_at}
               />
             </TabsContent>
+            {!data.company.archived_at && <TabsContent value="settlements">
+              <DriverSettlementsPanel key={id} company={data.company} locale={language} canApprove />
+            </TabsContent>}
             <TabsContent value="staff">
               <StaffPanel
                 companyId={id}

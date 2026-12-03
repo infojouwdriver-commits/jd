@@ -1,0 +1,268 @@
+name: Publish Smart Settlement Studio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-settlement-studio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+env:
+  BASELINE: b3dffd369b64e9f784dc843912124c81abdc249c
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+    with:
+      force_native_db: true
+  domain:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/domain-candidate.yml
+  image:
+    needs: [checks, domain]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.build.outputs.image }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Build and verify immutable candidate provenance
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$MAPBOX_PUBLIC_TOKEN"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          repo=ghcr.io/infojouwdriver-commits/jd
+          tag="$repo:settlement-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          docker build --build-arg NEXT_PUBLIC_PORTAL_ORIGIN=https://app.jouww.com \
+            --build-arg NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN="$MAPBOX_PUBLIC_TOKEN" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "com.jouwdriver.portal-origin=https://app.jouww.com" \
+            --label "com.jouwdriver.build-run=$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" \
+            --tag "$tag" .
+          docker push "$tag"
+          image=$(docker inspect --format='{{index .RepoDigests 0}}' "$tag")
+          [[ "$image" =~ ^ghcr\.io/infojouwdriver-commits/jd@sha256:[a-f0-9]{64}$ ]]
+          printf 'image=%s\n' "$image" >> "$GITHUB_OUTPUT"
+  acceptance:
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '22.18.0'
+          package-manager-cache: false
+      - name: Install checksum-verified age
+        run: bash .github/scripts/install-age-linux.sh
+      - name: Verify the exact candidate with native PostgreSQL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACCEPTANCE_APP_IMAGE: ${{ needs.image.outputs.image }}
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          docker pull "$ACCEPTANCE_APP_IMAGE"
+          test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ACCEPTANCE_APP_IMAGE")" = "$GITHUB_SHA"
+          node --experimental-strip-types tests/run-database-stack.mjs
+  backup:
+    needs: acceptance
+    uses: ./.github/workflows/backup-foundation.yml
+    secrets: inherit
+  publish:
+    needs: [image, acceptance, backup]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Apply the settlement migration and publish the accepted image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          IMAGE: ${{ needs.image.outputs.image }}
+          BACKUP: ${{ github.run_id }}-${{ github.run_attempt }}
+          BUILD_ATTEMPT: ${{ github.run_attempt }}
+          BUILD_RUN: ${{ github.run_id }}
+          REVISION: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$IMAGE" =~ ^ghcr\.io/infojouwdriver-commits/jd@sha256:[a-f0-9]{64}$ ]]
+          [[ "$BACKUP" =~ ^[0-9]+-[0-9]+$ && "$BUILD_ATTEMPT" =~ ^[0-9]+$ && "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          [[ "$REVISION" =~ ^[a-f0-9]{40}$ && "$BASELINE" =~ ^[a-f0-9]{40}$ ]]
+          test -n "$DEPLOY_KEY" && test -n "$KNOWN_HOSTS"
+          transfer=$(mktemp -d)
+          trap 'rm -rf "$transfer"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$transfer/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$transfer/known_hosts"
+          args=(-i "$transfer/key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$transfer/known_hosts" -o ConnectTimeout=20)
+          target="$DEPLOY_USER@$DEPLOY_HOST"
+          migration=migrations/20261203_driver_settlement_studio.sql
+          migration_sha=$(sha256sum "$migration" | cut -d' ' -f1)
+          dest="/srv/jouw-driver/releases/$REVISION/settlement-studio-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ssh "${args[@]}" "$target" "umask 077; mkdir -p '/srv/jouw-driver/releases/$REVISION'; mkdir '$dest'"
+          scp "${args[@]}" "$migration" "$target:$dest/"
+          printf '%s\n' "$GH_TOKEN" | ssh "${args[@]}" "$target" "set -eu; umask 077; read -r token; config=\$(mktemp -d); export DOCKER_CONFIG=\"\$config\"; trap 'rm -rf \"\$config\"' EXIT; printf '%s' \"\$token\" | docker login ghcr.io -u infojouwdriver-commits --password-stdin >/dev/null 2>&1; unset token; docker pull '$IMAGE'"
+          ssh "${args[@]}" "$target" "bash -s -- '$IMAGE' '$REVISION' '$BASELINE' '$BACKUP' '$BUILD_RUN/$BUILD_ATTEMPT' '$migration_sha' '$dest'" <<'REMOTE'
+          set -euo pipefail
+          umask 077
+          export IMAGE=$1 REVISION=$2 BASELINE=$3 BACKUP=$4 BUILD=$5 MIGRATION_SHA=$6 TRANSFER=$7
+          cd /srv/jouw-driver/foundation
+          backup_file="/srv/jouw-driver/backups/foundation-$BACKUP.tar.age"
+          test "$(sha256sum "$backup_file" | cut -d' ' -f1)" = "$(cat "/srv/jouw-driver/backups/foundation-$BACKUP.sha256")"
+          test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$REVISION"
+          test "$(docker inspect --format '{{index .Config.Labels "com.jouwdriver.portal-origin"}}' "$IMAGE")" = https://app.jouww.com
+          test "$(docker inspect --format '{{index .Config.Labels "com.jouwdriver.build-run"}}' "$IMAGE")" = "$BUILD"
+          test "$(sha256sum "$TRANSFER/20261203_driver_settlement_studio.sql" | cut -d' ' -f1)" = "$MIGRATION_SHA"
+          grep -qx 'APP_ORIGIN=https://app.jouww.com' .app-staging.env
+          mkdir /srv/jouw-driver/.deployment-lock
+          work=''
+          changed=false
+          succeeded=false
+          cleanup(){
+            status=$?
+            trap - EXIT
+            if test "$changed" = true && test "$succeeded" = false; then
+              cp "$work/private-app.yaml" private-app.yaml
+              cp "$work/runtime-mode.json" runtime-mode.json
+              cp "$work/release.json" /srv/jouw-driver/release.json
+              cat "$work/Caddyfile" > Caddyfile
+              docker compose --env-file .database.env --project-name jouw-driver --file compose.yaml exec -T edge caddy reload --config /etc/caddy/Caddyfile </dev/null || printf 'Caddy rollback requires operator recovery\n' >&2
+              docker compose --env-file .app-staging.env --project-name jouw-driver --file private-app.yaml up -d --no-deps --wait --wait-timeout 180 app </dev/null || printf 'Previous application requires operator recovery\n' >&2
+            fi
+            test -z "$work" || rm -rf "$work"
+            rmdir /srv/jouw-driver/.deployment-lock
+            exit "$status"
+          }
+          trap cleanup EXIT
+          work=$(mktemp -d .settlement-release.XXXXXX)
+          cp private-app.yaml runtime-mode.json Caddyfile "$work/"
+          cp /srv/jouw-driver/release.json "$work/release.json"
+          sha256sum .app-staging.env .database.env compose.yaml > "$work/preserved.sha256"
+          node --input-type=module <<'BEFORE'
+          import fs from 'node:fs';
+          const state=JSON.parse(fs.readFileSync('runtime-mode.json')),release=JSON.parse(fs.readFileSync('/srv/jouw-driver/release.json'));
+          if(state.mode!=='public'||state.image!==release.image||state.revision!==release.revision||state.revision!==process.env.BASELINE) throw Error('Live application revision is outside the approved scope');
+          const backup=fs.statSync('/srv/jouw-driver/backups/foundation-'+process.env.BACKUP+'.tar.age');
+          if(backup.mtimeMs<Date.parse(state.deployedAt)) throw Error('Backup must cover live application');
+          const compose=fs.readFileSync('private-app.yaml','utf8');
+          const images=compose.match(/ghcr\.io\/infojouwdriver-commits\/jd@sha256:[a-f0-9]{64}/g);
+          if(images?.length!==1||images[0]!==state.image||!compose.includes('/app/cbe-open-data/companies.sqlite')||!compose.includes(':/app/cbe-open-data:ro')) throw Error('Unexpected existing app configuration');
+          BEFORE
+          node --env-file=.database.env --input-type=module <<'MIGRATE'
+          import fs from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const {POSTGREST_SCHEMA,POSTGRES_DB,SCHEMA_ADMIN_USER,SCHEMA_USER,TRANSFER}=process.env;
+          if(POSTGREST_SCHEMA!=='public'||POSTGRES_DB!=='jouw_driver'||![SCHEMA_ADMIN_USER,SCHEMA_USER].every(x=>/^[a-z_][a-z0-9_]{0,62}$/.test(x||''))) throw Error('Unexpected database scope');
+          const read=name=>{
+            const source=fs.readFileSync(TRANSFER+'/'+name,'utf8');
+            if(!/^BEGIN;\s/m.test(source)||!/COMMIT;\s*$/.test(source)) throw Error('Unexpected migration transaction');
+            return source.replace(/^BEGIN;\s/m,'').replace(/COMMIT;\s*$/,'').replaceAll(':"schema"','"public"').replaceAll(':"admin_role"','"'+SCHEMA_ADMIN_USER+'"').replaceAll(':"user_role"','"'+SCHEMA_USER+'"');
+          };
+          const sql=["BEGIN; SET LOCAL lock_timeout='5s';",read('20261203_driver_settlement_studio.sql'),
+            "NOTIFY pgrst, 'reload schema';", 'COMMIT;'].join('\n');
+          const result=spawnSync('docker',['compose','--env-file','.database.env','--project-name','jouw-driver','--file','compose.yaml','exec','-T','db','psql','-U','postgres','-d',POSTGRES_DB,'-v','ON_ERROR_STOP=1','-v','VERBOSITY=verbose','-Atq'],{input:sql,encoding:'utf8',timeout:30000});
+          if(result.status!==0) throw Error('Settlement studio migration failed ('+(/ERROR:\s+([0-9A-Z]{5}):/.exec(result.stderr||'')?.[1]||'unknown SQLSTATE')+')');
+          MIGRATE
+          changed=true
+          node --input-type=module <<'CONFIG'
+          import fs from 'node:fs';
+          const file='private-app.yaml';
+          const old=JSON.parse(fs.readFileSync('runtime-mode.json'));
+          const config=fs.readFileSync(file,'utf8').replace(old.image,process.env.IMAGE);
+          fs.writeFileSync(file+'.tmp',config,{mode:0o600});
+          fs.renameSync(file+'.tmp',file);
+          const caddy = fs.readFileSync('Caddyfile','utf8');
+          const start = caddy.indexOf('\njouww.com, www.jouww.com {');
+          const end = caddy.indexOf('\n}', start);
+          const marker = '\n  @unsafe not method GET HEAD';
+          const bodyLimit = '  request_body {\n    max_size 256KB\n  }';
+          const beforeGuard = caddy.indexOf(marker, start);
+          if (start < 0 || end <= start || beforeGuard <= start || beforeGuard >= end ||
+              caddy.indexOf(marker, beforeGuard + 1) !== -1 ||
+              caddy.split(bodyLimit).length !== 2 ||
+              !caddy.slice(start, end).includes('@public_contact') ||
+              caddy.includes('/settlement-extraction')) throw Error('Unexpected live marketing edge policy');
+          const exception = [
+            '  @settlement_extraction {', '    path /settlement-extraction', '    method POST',
+            '  }', '  handle @settlement_extraction {', '    request_body {',
+            '      max_size 6MB', '    }', '    import jouww_proxy', '  }',
+          ].join('\n');
+          const updated = (caddy.slice(0, beforeGuard) + '\n' + exception + caddy.slice(beforeGuard))
+            .replace(bodyLimit, '  @regular_body not path /settlement-extraction\n  request_body @regular_body {\n    max_size 256KB\n  }');
+          fs.writeFileSync('Caddyfile', updated);
+          CONFIG
+          docker compose --env-file .app-staging.env --project-name jouw-driver --file private-app.yaml up -d --no-deps --wait --wait-timeout 180 app </dev/null
+          app=$(docker compose --env-file .app-staging.env --project-name jouw-driver --file private-app.yaml ps -q app)
+          test "$(docker inspect --format '{{.Config.Image}}' "$app")" = "$IMAGE"
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$app")" = true
+          docker exec "$app" node scripts/preflight.mjs
+          docker exec "$app" node scripts/database-readiness.mjs
+          edge=$(docker compose --env-file .database.env --project-name jouw-driver --file compose.yaml ps -q edge)
+          test -n "$edge"
+          docker exec "$edge" caddy validate --config /etc/caddy/Caddyfile
+          docker exec "$edge" caddy reload --config /etc/caddy/Caddyfile
+          sha256sum --status --check "$work/preserved.sha256"
+          node --input-type=module <<'ACCEPT'
+          const portal='https://app.jouww.com', marketing='https://jouww.com';
+          const get=(url,options={})=>fetch(url,{...options,redirect:'error',signal:AbortSignal.timeout(15000)});
+          for(const locale of ['ar','fr','nl']){
+            const path='/'+locale+'/solutions/resources/driver-calculator';
+            const response=await get(marketing+path);
+            const html=await response.text();
+            if(!response.ok||!html.includes('Smart Settlement')||!html.includes('rel="canonical" href="'+marketing+path+'"')||
+              response.headers.get('x-robots-tag')?.includes('noindex')) throw Error('Live localized calculator unavailable');
+          }
+          for(const path of ['/login','/driver-login','/privacy-policy']) if(!(await get(portal+path)).ok) throw Error('Portal smoke check failed');
+          const protectedRoute=await get(portal+'/next_api/company-portal/settlements?company_id=1');
+          if(protectedRoute.status!==401) throw Error('Settlement list must require authentication');
+          const proposal=await get(marketing+'/settlement-extraction',{method:'POST',headers:{Origin:marketing,'Content-Type':'text/plain'},body:'synthetic'});
+          if(proposal.status!==403) throw Error('Extraction consent guard or edge routing failed');
+          const sitemap=await get(marketing+'/sitemap.xml');
+          if(!sitemap.ok||!(await sitemap.text()).includes('/ar/solutions/resources/driver-calculator')) throw Error('Calculator sitemap link unavailable');
+          console.log('Verified the live calculator, guarded extraction and private settlement history.');
+          ACCEPT
+          node --input-type=module <<'STATE'
+          import fs from 'node:fs';
+          const old=JSON.parse(fs.readFileSync('runtime-mode.json'));
+          const state={...old,image:process.env.IMAGE,revision:process.env.REVISION,deployedAt:new Date().toISOString(),previousImage:old.image,verifiedPrelaunchBackup:process.env.BACKUP};
+          for(const file of ['runtime-mode.json','/srv/jouw-driver/release.json']){
+            fs.writeFileSync(file+'.tmp',JSON.stringify(state,null,2)+'\n',{mode:0o600});
+            fs.renameSync(file+'.tmp',file);
+          }
+          STATE
+          succeeded=true
+          printf 'Smart Settlement Studio deployed and checked live.\n'
+          REMOTE
