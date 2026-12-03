@@ -146,7 +146,6 @@ jobs:
           cp private-app.yaml runtime-mode.json "$work/"
           cp /srv/jouw-driver/release.json "$work/release.json"
           sha256sum .app-staging.env .database.env compose.yaml Caddyfile > "$work/preserved.sha256"
-          changed=true
           node --input-type=module <<'UPDATE_IMAGE'
           import fs from 'node:fs';
           const state = JSON.parse(fs.readFileSync('runtime-mode.json'));
@@ -160,6 +159,7 @@ jobs:
           fs.writeFileSync('private-app.yaml.tmp', config.replace(state.image, process.env.IMAGE), { mode: 0o600 });
           fs.renameSync('private-app.yaml.tmp', 'private-app.yaml');
           UPDATE_IMAGE
+          changed=true
           "${compose[@]}" up -d --no-deps --wait --wait-timeout 180 app </dev/null
           app=$("${compose[@]}" ps -q app)
           test "$(docker inspect --format '{{.Config.Image}}' "$app")" = "$IMAGE"
