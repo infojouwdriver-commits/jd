@@ -6,91 +6,43 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   packages: read
 env:
   BASELINE: b3dffd369b64e9f784dc843912124c81abdc249c
+  ACCEPTED_REVISION: dbcd86a8f1614cc38186c8c94838c863ed937723
+  ACCEPTED_IMAGE: ghcr.io/infojouwdriver-commits/jd@sha256:287ca1c2d4d1a1ed90aa774bd2404dc97973f0f88dc035d4d558897dbdf23318
+  ACCEPTED_RUN: '47080914706'
+  ACCEPTED_ATTEMPT: '1'
 jobs:
-  checks:
+  verified:
     if: github.ref == 'refs/heads/main'
-    uses: ./.github/workflows/ci.yml
-    with:
-      force_native_db: true
-  domain:
-    if: github.ref == 'refs/heads/main'
-    uses: ./.github/workflows/domain-candidate.yml
-  image:
-    needs: [checks, domain]
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    permissions:
-      contents: read
-      packages: write
-    outputs:
-      image: ${{ steps.build.outputs.image }}
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
-        with:
-          persist-credentials: false
-      - name: Build and verify immutable candidate provenance
-        id: build
+      - name: Confirm the accepted source and image before retrying only the edge rollout
         env:
           GH_TOKEN: ${{ github.token }}
-          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
         run: |
           set -euo pipefail
-          test -n "$MAPBOX_PUBLIC_TOKEN"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          repo=ghcr.io/infojouwdriver-commits/jd
-          tag="$repo:settlement-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          [[ "$ACCEPTED_IMAGE" =~ ^ghcr\.io/infojouwdriver-commits/jd@sha256:[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ACCEPTED_RUN" |
+            jq -e --arg revision "$ACCEPTED_REVISION" --arg attempt "$ACCEPTED_ATTEMPT" '.head_sha == $revision and (.run_attempt | tostring) == $attempt and .status == "completed" and .path == ".github/workflows/publish-settlement-studio.yml"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ACCEPTED_RUN/attempts/$ACCEPTED_ATTEMPT/jobs?per_page=50" |
+            jq -e '["checks / verify","checks / native-database","domain / candidate","image","acceptance","backup / backup"] - [.jobs[] | select(.conclusion=="success") | .name] == []' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/compare/$ACCEPTED_REVISION...$GITHUB_SHA" |
+            jq -e --arg revision "$ACCEPTED_REVISION" '.status == "ahead" and .merge_base_commit.sha == $revision and [.files[].filename] == [".github/workflows/publish-settlement-studio.yml"]' >/dev/null
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
           trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
-          docker build --build-arg NEXT_PUBLIC_PORTAL_ORIGIN=https://app.jouww.com \
-            --build-arg NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN="$MAPBOX_PUBLIC_TOKEN" \
-            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
-            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            --label "com.jouwdriver.portal-origin=https://app.jouww.com" \
-            --label "com.jouwdriver.build-run=$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" \
-            --tag "$tag" .
-          docker push "$tag"
-          image=$(docker inspect --format='{{index .RepoDigests 0}}' "$tag")
-          [[ "$image" =~ ^ghcr\.io/infojouwdriver-commits/jd@sha256:[a-f0-9]{64}$ ]]
-          printf 'image=%s\n' "$image" >> "$GITHUB_OUTPUT"
-  acceptance:
-    needs: image
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    permissions:
-      contents: read
-      packages: read
-    steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
-        with:
-          node-version: '22.18.0'
-          package-manager-cache: false
-      - name: Install checksum-verified age
-        run: bash .github/scripts/install-age-linux.sh
-      - name: Verify the exact candidate with native PostgreSQL
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ACCEPTANCE_APP_IMAGE: ${{ needs.image.outputs.image }}
-        run: |
-          set -euo pipefail
-          npm install --global pnpm@11.25.0
-          pnpm install --frozen-lockfile
-          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
-          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
-          docker pull "$ACCEPTANCE_APP_IMAGE"
-          test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ACCEPTANCE_APP_IMAGE")" = "$GITHUB_SHA"
-          node --experimental-strip-types tests/run-database-stack.mjs
+          docker pull "$ACCEPTED_IMAGE"
+          test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ACCEPTED_IMAGE")" = "$ACCEPTED_REVISION"
+          test "$(docker inspect --format '{{index .Config.Labels "com.jouwdriver.build-run"}}' "$ACCEPTED_IMAGE")" = "$ACCEPTED_RUN/$ACCEPTED_ATTEMPT"
   backup:
-    needs: acceptance
+    needs: verified
     uses: ./.github/workflows/backup-foundation.yml
     secrets: inherit
   publish:
-    needs: [image, acceptance, backup]
+    needs: [verified, backup]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -110,11 +62,11 @@ jobs:
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-          IMAGE: ${{ needs.image.outputs.image }}
+          IMAGE: ${{ env.ACCEPTED_IMAGE }}
           BACKUP: ${{ github.run_id }}-${{ github.run_attempt }}
-          BUILD_ATTEMPT: ${{ github.run_attempt }}
-          BUILD_RUN: ${{ github.run_id }}
-          REVISION: ${{ github.sha }}
+          BUILD_ATTEMPT: ${{ env.ACCEPTED_ATTEMPT }}
+          BUILD_RUN: ${{ env.ACCEPTED_RUN }}
+          REVISION: ${{ env.ACCEPTED_REVISION }}
         run: |
           set -euo pipefail
           umask 077
@@ -207,22 +159,28 @@ jobs:
           const caddy = fs.readFileSync('Caddyfile','utf8');
           const start = caddy.indexOf('\njouww.com, www.jouww.com {');
           const end = caddy.indexOf('\n}', start);
+          const headerStart = caddy.indexOf('\n(jouww_headers) {');
+          const headerEnd = caddy.indexOf('\n}', headerStart);
+          if (start < 0 || end <= start || headerStart < 0 || headerEnd <= headerStart || headerEnd >= start)
+            throw Error('Expected separate marketing TLS site and shared header block');
+          const site = caddy.slice(start, end);
+          const headers = caddy.slice(headerStart, headerEnd);
           const marker = '\n  @unsafe not method GET HEAD';
           const bodyLimit = '  request_body {\n    max_size 256KB\n  }';
-          const beforeGuard = caddy.indexOf(marker, start);
-          if (start < 0 || end <= start || beforeGuard <= start || beforeGuard >= end ||
-              caddy.indexOf(marker, beforeGuard + 1) !== -1 ||
-              caddy.split(bodyLimit).length !== 2 ||
-              !caddy.slice(start, end).includes('@public_contact') ||
-              caddy.includes('/settlement-extraction')) throw Error('Unexpected live marketing edge policy');
+          if (site.split(marker).length !== 2 || !site.includes('@public_contact') || !site.includes(' /fr/solutions/* ') ||
+              !site.includes('import jouww_headers') || caddy.includes('/settlement-extraction'))
+            throw Error('Unexpected rules inside the marketing TLS site');
+          if (headers.split(bodyLimit).length !== 2 || headers.includes('@regular_body'))
+            throw Error('Unexpected body limit inside the shared site headers');
           const exception = [
             '  @settlement_extraction {', '    path /settlement-extraction', '    method POST',
             '  }', '  handle @settlement_extraction {', '    request_body {',
             '      max_size 6MB', '    }', '    import jouww_proxy', '  }',
           ].join('\n');
-          const updated = (caddy.slice(0, beforeGuard) + '\n' + exception + caddy.slice(beforeGuard))
-            .replace(bodyLimit, '  @regular_body not path /settlement-extraction\n  request_body @regular_body {\n    max_size 256KB\n  }');
-          fs.writeFileSync('Caddyfile', updated);
+          const updatedHeaders = headers.replace(bodyLimit,
+            '  @regular_body not path /settlement-extraction\n  request_body @regular_body {\n    max_size 256KB\n  }');
+          const updatedSite = site.replace(marker, '\n' + exception + marker);
+          fs.writeFileSync('Caddyfile', caddy.slice(0, headerStart) + updatedHeaders + caddy.slice(headerEnd, start) + updatedSite + caddy.slice(end));
           CONFIG
           docker compose --env-file .app-staging.env --project-name jouw-driver --file private-app.yaml up -d --no-deps --wait --wait-timeout 180 app </dev/null
           app=$(docker compose --env-file .app-staging.env --project-name jouw-driver --file private-app.yaml ps -q app)
