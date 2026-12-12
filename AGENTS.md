@@ -34,3 +34,7 @@ Do not enable model-based extraction or paid services for this reference.
 The official Graphify Codex skill and references are installed under
 `.codex/skills/graphify/` for compatible Codex hosts. A host must support local
 skills/CLI access; committing these files does not install tools on every machine.
+
+## Project-specific agent skills
+
+Use [docs/AGENT_SKILLS.md](docs/AGENT_SKILLS.md) to select the relevant `jd-*` skills under `.agents/skills/<name>/SKILL.md` before planning or editing. If automatic discovery is unavailable, read the files directly. Combine domain skills with security, localization and release checks when relevant. Existing Graphify and nested instructions remain in force. Skills are navigation and validation guidance, not authorization to access production, change billing, transmit customer data or assume requested features are implemented. Verify current source and report conflicts with historical requirements.
