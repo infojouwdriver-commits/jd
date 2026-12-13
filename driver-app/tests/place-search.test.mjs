@@ -94,7 +94,7 @@ test('a bilingual exact street and number beat a nearer similarly named street w
  const house=(street,lon)=>({geometry:{type:'Point',coordinates:[lon,50.85]},properties:{street,housenumber:'12',city:'Molenbeek-Saint-Jean',countrycode:'BE'}});
  const provider=createPlaceSearch(undefined,()=>'',async url=>{
   assert.equal(new URL(url).searchParams.get('q'),'rue de la carpe 12');
-  return Response.json({features:[house('Rue du Pont de la Carpe - Karperbrug',4.352),house('Rue de la Carpe - Karperstraat',4.332)]});
+  return {ok:true,json:async()=>({features:[house('Rue du Pont de la Carpe - Karperbrug',4.352),house('Rue de la Carpe - Karperstraat',4.332)]})};
  });
  const saved=Object.hasOwn;
  try{
