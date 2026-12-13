@@ -1,65 +1,37 @@
 "use client";
+import {useEffect,useState} from 'react';
+import {createPlaceSearch,idleSearch,placeField,placeCopy,reverseBelgianAddress,type NativeAddress,type Place} from '../../driver-app/src/native-addresses';
+import type {Coordinate} from '@/lib/mapbox-route';
 
-import { useState, useRef, useCallback, useEffect } from "react";
-import { buildBelgianSearchUrl, parseBelgianAddresses } from "../../driver-app/src/native-addresses";
-import type { AddressSuggestion } from "@/lib/address-search";
-export type { AddressSuggestion } from "@/lib/address-search";
+const token=process.env.NEXT_PUBLIC_SEARCH_STORAGE_ALLOWED==='true'?process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN:undefined;
 
-interface UseAddressSearchOptions {
-  countryCode?: string;
-  language?: string;
-  limit?: number;
-  debounceMs?: number;
-  currentLocation?: { lat: number; lon: number } | null;
+export function useAddressSearch({language,currentLocation}:{language:'fr'|'nl'|'ar';currentLocation?:Coordinate|null}){
+ const [state,publish]=useState(idleSearch);
+ const [field]=useState(()=>placeField(createPlaceSearch(token,()=>crypto.randomUUID()),publish));
+ useEffect(()=>{field.clear();return field.cancel;},[field,language]);
+ return {
+  suggestions:state.rows,isSearching:state.status==='busy',
+  message:state.status==='failed'?placeCopy[language][3]:state.status==='empty'?placeCopy[language][4]:'',
+  search:(text:string)=>field.search(text,language,currentLocation??null),
+  pick:(row:Place,select:(point:NativeAddress)=>void)=>field.pick(row,language,select),
+  clear:field.clear
+ };
 }
 
-export function useAddressSearch(options: UseAddressSearchOptions = {}) {
-  const { limit = 8, debounceMs = 400, currentLocation, language = "fr" } = options;
-  const [results, setResults] = useState<AddressSuggestion[]>([]);
-  const [isSearching, setIsSearching] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const controller = useRef<AbortController | null>(null);
-  const generation = useRef(0);
-  const location = useRef(currentLocation);
-  location.current = currentLocation;
-  const suggestions = results.slice(0,limit);
-  const cancel = useCallback(() => {
-    generation.current++;
-    if (timer.current) clearTimeout(timer.current);
-    controller.current?.abort();
-  }, []);
-  useEffect(() => cancel, [cancel]);
-  const clear = useCallback(() => {
-    cancel();
-    setResults([]);
-    setIsSearching(false);
-  }, [cancel]);
-  const search = useCallback((input: string) => {
-    cancel();
-    setResults([]);
-    const query = input.trim();
-    if (query.length < 3) { setIsSearching(false); return; }
-    const version = generation.current;
-    setIsSearching(true);
-    timer.current = setTimeout(async () => {
-      const requestController = new AbortController();
-      controller.current = requestController;
-      try {
-        const point = location.current;
-        const url = buildBelgianSearchUrl(query,language,point);
-        const response = await fetch(url,{signal:requestController.signal,credentials:'omit',redirect:'error'});
-        if (!response.ok) throw Error('Search failed');
-        const data: unknown = await response.json();
-        const rows = parseBelgianAddresses(data,point,query);
-        if (generation.current === version) setResults(rows.map(row=>({
-          display_name:row.label, title:row.title, subtitle:row.subtitle, lat:String(row.lat),lon:String(row.lon),
-        })));
-      } catch {
-        if (generation.current === version) setResults([]);
-      } finally {
-        if (generation.current === version) setIsSearching(false);
-      }
-    }, debounceMs);
-  }, [cancel, debounceMs, language]);
-  return { suggestions, isSearching, search, clear };
+export function usePickupLabel(point:Coordinate|null,language:string,setLabel:(text:string)=>void){
+ const [busy,setBusy]=useState(false);
+ useEffect(()=>{
+  if(!point){setBusy(false);return;}
+  const controller=new AbortController();
+  const timer=setTimeout(()=>{controller.abort();setBusy(false);},6500);
+  setBusy(true);
+  reverseBelgianAddress(point,language,controller.signal).then(result=>{
+   if(result&&!controller.signal.aborted)setLabel(result.label);
+  }).catch(()=>undefined).finally(()=>{
+   clearTimeout(timer);
+   if(!controller.signal.aborted)setBusy(false);
+  });
+  return ()=>{clearTimeout(timer);controller.abort();};
+ },[point,language,setLabel]);
+ return busy;
 }

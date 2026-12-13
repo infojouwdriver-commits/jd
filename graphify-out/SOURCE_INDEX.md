@@ -475,8 +475,9 @@ Links target the working tree, so line positions can move after changes.
 ## [driver-app/src/experience/ActiveTrip.tsx](../driver-app/src/experience/ActiveTrip.tsx)
 
 - `ActiveTrip.tsx` — [L1](../driver-app/src/experience/ActiveTrip.tsx#L1)
-- `ActiveTrip()` — [L14](../driver-app/src/experience/ActiveTrip.tsx#L14)
-- `invoice()` — [L23](../driver-app/src/experience/ActiveTrip.tsx#L23)
+- `ActiveTrip()` — [L15](../driver-app/src/experience/ActiveTrip.tsx#L15)
+- `destination()` — [L20](../driver-app/src/experience/ActiveTrip.tsx#L20)
+- `invoice()` — [L31](../driver-app/src/experience/ActiveTrip.tsx#L31)
 
 ## [driver-app/src/experience/ActiveTripMap.tsx](../driver-app/src/experience/ActiveTripMap.tsx)
 
@@ -500,8 +501,7 @@ Links target the working tree, so line positions can move after changes.
 ## [driver-app/src/experience/AddressField.tsx](../driver-app/src/experience/AddressField.tsx)
 
 - `AddressField.tsx` — [L1](../driver-app/src/experience/AddressField.tsx#L1)
-- `AddressField()` — [L8](../driver-app/src/experience/AddressField.tsx#L8)
-- `search()` — [L14](../driver-app/src/experience/AddressField.tsx#L14)
+- `AddressField()` — [L12](../driver-app/src/experience/AddressField.tsx#L12)
 
 ## [driver-app/src/experience/BillingReminder.tsx](../driver-app/src/experience/BillingReminder.tsx)
 
@@ -585,7 +585,7 @@ Links target the working tree, so line positions can move after changes.
 - `messages` — [L8](../driver-app/src/experience/PickupLocation.tsx#L8)
 - `Failure` — [L14](../driver-app/src/experience/PickupLocation.tsx#L14)
 - `PickupLocation()` — [L16](../driver-app/src/experience/PickupLocation.tsx#L16)
-- `locate()` — [L27](../driver-app/src/experience/PickupLocation.tsx#L27)
+- `locate()` — [L40](../driver-app/src/experience/PickupLocation.tsx#L40)
 
 ## [driver-app/src/experience/Revenues.tsx](../driver-app/src/experience/Revenues.tsx)
 
@@ -814,11 +814,32 @@ Links target the working tree, so line positions can move after changes.
 - `normalize()` — [L7](../driver-app/src/native-addresses.ts#L7)
 - `categories` — [L8](../driver-app/src/native-addresses.ts#L8)
 - `rank()` — [L13](../driver-app/src/native-addresses.ts#L13)
-- `parseBelgianAddresses()` — [L19](../driver-app/src/native-addresses.ts#L19)
-- `buildBelgianSearchUrl()` — [L43](../driver-app/src/native-addresses.ts#L43)
-- `createAddressSearch()` — [L50](../driver-app/src/native-addresses.ts#L50)
-- `searchBelgianAddresses` — [L61](../driver-app/src/native-addresses.ts#L61)
-- `reverseBelgianAddress()` — [L63](../driver-app/src/native-addresses.ts#L63)
+- `parseBelgianAddresses()` — [L29](../driver-app/src/native-addresses.ts#L29)
+- `buildBelgianSearchUrl()` — [L53](../driver-app/src/native-addresses.ts#L53)
+- `createAddressSearch()` — [L60](../driver-app/src/native-addresses.ts#L60)
+- `searchBelgianAddresses` — [L71](../driver-app/src/native-addresses.ts#L71)
+- `reverseBelgianAddress()` — [L73](../driver-app/src/native-addresses.ts#L73)
+- `Place` — [L89](../driver-app/src/native-addresses.ts#L89)
+- `countries` — [L91](../driver-app/src/native-addresses.ts#L91)
+- `clean()` — [L92](../driver-app/src/native-addresses.ts#L92)
+- `createPlaceSearch()` — [L93](../driver-app/src/native-addresses.ts#L93)
+- `reset()` — [L95](../driver-app/src/native-addresses.ts#L95)
+- `json()` — [L96](../driver-app/src/native-addresses.ts#L96)
+- `endpoint()` — [L111](../driver-app/src/native-addresses.ts#L111)
+- `suggest()` — [L118](../driver-app/src/native-addresses.ts#L118)
+- `resolve()` — [L153](../driver-app/src/native-addresses.ts#L153)
+- `airportPlaces` — [L170](../driver-app/src/native-addresses.ts#L170)
+- `airportQueries` — [L177](../driver-app/src/native-addresses.ts#L177)
+- `localAirports()` — [L178](../driver-app/src/native-addresses.ts#L178)
+- `rememberPlace()` — [L185](../driver-app/src/native-addresses.ts#L185)
+- `SearchState` — [L189](../driver-app/src/native-addresses.ts#L189)
+- `idleSearch` — [L190](../driver-app/src/native-addresses.ts#L190)
+- `placeField()` — [L191](../driver-app/src/native-addresses.ts#L191)
+- `cancel()` — [L193](../driver-app/src/native-addresses.ts#L193)
+- `clear()` — [L194](../driver-app/src/native-addresses.ts#L194)
+- `search()` — [L195](../driver-app/src/native-addresses.ts#L195)
+- `pick()` — [L207](../driver-app/src/native-addresses.ts#L207)
+- `placeCopy` — [L218](../driver-app/src/native-addresses.ts#L218)
 
 ## [driver-app/src/native-crypto-preflight.ts](../driver-app/src/native-crypto-preflight.ts)
 
@@ -2351,23 +2372,26 @@ Links target the working tree, so line positions can move after changes.
 ## [src/app/driver/taximeter/page.tsx](../src/app/driver/taximeter/page.tsx)
 
 - `driver/taximeter/page.tsx` — [L1](../src/app/driver/taximeter/page.tsx#L1)
-- `PricingConfig` — [L36](../src/app/driver/taximeter/page.tsx#L36)
-- `TripData` — [L42](../src/app/driver/taximeter/page.tsx#L42)
-- `SavedTrip` — [L53](../src/app/driver/taximeter/page.tsx#L53)
-- `LocationPoint` — [L54](../src/app/driver/taximeter/page.tsx#L54)
-- `RouteCoords` — [L55](../src/app/driver/taximeter/page.tsx#L55)
-- `RideType` — [L62](../src/app/driver/taximeter/page.tsx#L62)
-- `calculateDistance()` — [L64](../src/app/driver/taximeter/page.tsx#L64)
-- `calculateActualDistance()` — [L71](../src/app/driver/taximeter/page.tsx#L71)
-- `buildWazeUrl()` — [L78](../src/app/driver/taximeter/page.tsx#L78)
-- `buildGoogleMapsUrl()` — [L83](../src/app/driver/taximeter/page.tsx#L83)
-- `GlassCard()` — [L88](../src/app/driver/taximeter/page.tsx#L88)
-- `DriverActionButton()` — [L103](../src/app/driver/taximeter/page.tsx#L103)
-- `MapPickerSheet()` — [L133](../src/app/driver/taximeter/page.tsx#L133)
-- `NavigateButton()` — [L300](../src/app/driver/taximeter/page.tsx#L300)
-- `BottomSheetModal()` — [L366](../src/app/driver/taximeter/page.tsx#L366)
-- `TaximeterPage()` — [L457](../src/app/driver/taximeter/page.tsx#L457)
-- `TaximeterWorkspace()` — [L461](../src/app/driver/taximeter/page.tsx#L461)
+- `PricingConfig` — [L38](../src/app/driver/taximeter/page.tsx#L38)
+- `TripData` — [L44](../src/app/driver/taximeter/page.tsx#L44)
+- `SavedTrip` — [L55](../src/app/driver/taximeter/page.tsx#L55)
+- `LocationPoint` — [L56](../src/app/driver/taximeter/page.tsx#L56)
+- `RouteCoords` — [L57](../src/app/driver/taximeter/page.tsx#L57)
+- `RideType` — [L64](../src/app/driver/taximeter/page.tsx#L64)
+- `calculateDistance()` — [L66](../src/app/driver/taximeter/page.tsx#L66)
+- `calculateActualDistance()` — [L73](../src/app/driver/taximeter/page.tsx#L73)
+- `buildWazeUrl()` — [L80](../src/app/driver/taximeter/page.tsx#L80)
+- `buildGoogleMapsUrl()` — [L85](../src/app/driver/taximeter/page.tsx#L85)
+- `GlassCard()` — [L90](../src/app/driver/taximeter/page.tsx#L90)
+- `DriverActionButton()` — [L105](../src/app/driver/taximeter/page.tsx#L105)
+- `MapPickerSheet()` — [L135](../src/app/driver/taximeter/page.tsx#L135)
+- `NavigateButton()` — [L302](../src/app/driver/taximeter/page.tsx#L302)
+- `BottomSheetModal()` — [L368](../src/app/driver/taximeter/page.tsx#L368)
+- `TaximeterPage()` — [L459](../src/app/driver/taximeter/page.tsx#L459)
+- `TaximeterWorkspace()` — [L463](../src/app/driver/taximeter/page.tsx#L463)
+- `invalidateEstimate()` — [L616](../src/app/driver/taximeter/page.tsx#L616)
+- `chooseStart()` — [L621](../src/app/driver/taximeter/page.tsx#L621)
+- `chooseEnd()` — [L629](../src/app/driver/taximeter/page.tsx#L629)
 
 ## [src/app/driver/test/page.tsx](../src/app/driver/test/page.tsx)
 
@@ -3398,8 +3422,8 @@ Links target the working tree, so line positions can move after changes.
 ## [src/app/taximeter/page.tsx](../src/app/taximeter/page.tsx)
 
 - `app/taximeter/page.tsx` — [L1](../src/app/taximeter/page.tsx#L1)
-- `TripData` — [L26](../src/app/taximeter/page.tsx#L26)
-- `TaximeterPage()` — [L38](../src/app/taximeter/page.tsx#L38)
+- `TripData` — [L28](../src/app/taximeter/page.tsx#L28)
+- `TaximeterPage()` — [L40](../src/app/taximeter/page.tsx#L40)
 
 ## [src/app/trips/page.tsx](../src/app/trips/page.tsx)
 
@@ -3439,9 +3463,11 @@ Links target the working tree, so line positions can move after changes.
 
 - `GpsLocationButton.tsx` — [L1](../src/components/GpsLocationButton.tsx#L1)
 - `GpsLocationButtonProps` — [L10](../src/components/GpsLocationButton.tsx#L10)
-- `GpsStatus` — [L17](../src/components/GpsLocationButton.tsx#L17)
-- `LABELS` — [L19](../src/components/GpsLocationButton.tsx#L19)
-- `GpsLocationButton()` — [L49](../src/components/GpsLocationButton.tsx#L49)
+- `GpsStatus` — [L18](../src/components/GpsLocationButton.tsx#L18)
+- `LABELS` — [L20](../src/components/GpsLocationButton.tsx#L20)
+- `GpsLocationButton()` — [L50](../src/components/GpsLocationButton.tsx#L50)
+- `cleanup()` — [L72](../src/components/GpsLocationButton.tsx#L72)
+- `finish()` — [L77](../src/components/GpsLocationButton.tsx#L77)
 
 ## [src/components/LiveMap.tsx](../src/components/LiveMap.tsx)
 
@@ -3461,6 +3487,12 @@ Links target the working tree, so line positions can move after changes.
 - `PWAInstallPrompt.tsx` — [L1](../src/components/PWAInstallPrompt.tsx#L1)
 - `BeforeInstallPromptEvent` — [L11](../src/components/PWAInstallPrompt.tsx#L11)
 - `PWAInstallPrompt()` — [L16](../src/components/PWAInstallPrompt.tsx#L16)
+
+## [src/components/PinPicker.tsx](../src/components/PinPicker.tsx)
+
+- `PinPicker.tsx` — [L1](../src/components/PinPicker.tsx#L1)
+- `center` — [L7](../src/components/PinPicker.tsx#L7)
+- `PinPicker()` — [L8](../src/components/PinPicker.tsx#L8)
 
 ## [src/components/RouteMap.tsx](../src/components/RouteMap.tsx)
 
@@ -4845,8 +4877,8 @@ Links target the working tree, so line positions can move after changes.
 ## [src/hooks/useAddressSearch.ts](../src/hooks/useAddressSearch.ts)
 
 - `useAddressSearch.ts` — [L1](../src/hooks/useAddressSearch.ts#L1)
-- `UseAddressSearchOptions` — [L8](../src/hooks/useAddressSearch.ts#L8)
-- `useAddressSearch()` — [L16](../src/hooks/useAddressSearch.ts#L16)
+- `useAddressSearch()` — [L8](../src/hooks/useAddressSearch.ts#L8)
+- `usePickupLabel()` — [L21](../src/hooks/useAddressSearch.ts#L21)
 
 ## [src/hooks/useGeolocation.ts](../src/hooks/useGeolocation.ts)
 
