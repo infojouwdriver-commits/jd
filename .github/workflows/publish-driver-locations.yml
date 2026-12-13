@@ -1,0 +1,250 @@
+name: Publish driver location search
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-driver-locations.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+env:
+  BASELINE: b82277ced7d1945a8263f850e5f505a86422f683
+jobs:
+  scope:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Confirm the release only changes driver locations, build dependencies and documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/compare/$BASELINE...$GITHUB_SHA" |
+            jq -e --arg baseline "$BASELINE" '
+              .status == "ahead" and .merge_base_commit.sha == $baseline and
+              ([.files[].filename] | sort) == [
+                ".agents/skills/jd-ai-settlement/SKILL.md",
+                ".agents/skills/jd-architecture/SKILL.md",
+                ".agents/skills/jd-bce-kbo/SKILL.md",
+                ".agents/skills/jd-billing-stripe/SKILL.md",
+                ".agents/skills/jd-car-integration/SKILL.md",
+                ".agents/skills/jd-chiron/SKILL.md",
+                ".agents/skills/jd-devops-infrastructure/SKILL.md",
+                ".agents/skills/jd-documents/SKILL.md",
+                ".agents/skills/jd-engineering-control-center/SKILL.md",
+                ".agents/skills/jd-financial-accounting/SKILL.md",
+                ".agents/skills/jd-fleet-management/SKILL.md",
+                ".agents/skills/jd-github-engineering/SKILL.md",
+                ".agents/skills/jd-localization/SKILL.md",
+                ".agents/skills/jd-maps-traffic/SKILL.md",
+                ".agents/skills/jd-mobile-engineering/SKILL.md",
+                ".agents/skills/jd-monitoring/SKILL.md",
+                ".agents/skills/jd-odoo/SKILL.md",
+                ".agents/skills/jd-platform-integrations/SKILL.md",
+                ".agents/skills/jd-postgresql/SKILL.md",
+                ".agents/skills/jd-premium-ui/SKILL.md",
+                ".agents/skills/jd-security-gdpr/SKILL.md",
+                ".agents/skills/jd-taximeter-shifts/SKILL.md",
+                ".github/workflows/publish-driver-locations.yml",
+                "AGENTS.md",
+                "docs/AGENT_SKILLS.md",
+                "docs/DRIVER_LOCATION_SEARCH_AR.md",
+                "driver-app/src/experience/ActiveTrip.tsx",
+                "driver-app/src/experience/AddressField.tsx",
+                "driver-app/src/experience/PickupLocation.tsx",
+                "driver-app/src/experience/copy.ts",
+                "driver-app/src/native-addresses.ts",
+                "driver-app/tests/native-addresses.test.mjs",
+                "driver-app/tests/place-search.test.mjs",
+                "driver-app/visual-review/review.cjs",
+                "graphify-out/GRAPH_REPORT.md",
+                "graphify-out/GRAPH_TREE.html",
+                "graphify-out/SOURCE_INDEX.md",
+                "graphify-out/graph.json",
+                "graphify-out/health.json",
+                "graphify-out/source-manifest.json",
+                "next.config.ts",
+                "package.json",
+                "pnpm-lock.yaml",
+                "pnpm-workspace.yaml",
+                "src/app/driver/taximeter/page.tsx",
+                "src/app/taximeter/page.tsx",
+                "src/components/GpsLocationButton.tsx",
+                "src/components/PinPicker.tsx",
+                "src/hooks/useAddressSearch.ts",
+                "tests/run-mapbox-trip-ui.mjs"
+              ] and all(.files[]; .status == "added" or .status == "modified")
+            ' >/dev/null
+
+  checks:
+    needs: scope
+    uses: ./.github/workflows/ci.yml
+
+  domain:
+    needs: scope
+    uses: ./.github/workflows/domain-candidate.yml
+
+  image:
+    needs: [checks, domain]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Build the tested revision with production routing
+        id: build
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$MAPBOX_PUBLIC_TOKEN"
+          tag="ghcr.io/infojouwdriver-commits/jd:driver-locations-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          docker build \
+            --build-arg NEXT_PUBLIC_PORTAL_ORIGIN=https://app.jouww.com \
+            --build-arg NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN="$MAPBOX_PUBLIC_TOKEN" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "com.jouwdriver.portal-origin=https://app.jouww.com" \
+            -t "$tag" .
+          docker push "$tag"
+          digest=$(docker inspect --format='{{index .RepoDigests 0}}' "$tag")
+          [[ "$digest" =~ ^ghcr\.io/infojouwdriver-commits/jd@sha256:[a-f0-9]{64}$ ]]
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+
+  backup:
+    needs: image
+    uses: ./.github/workflows/backup-foundation.yml
+    secrets: inherit
+
+  publish:
+    needs: [image, backup]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Roll out the new app image and verify the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          IMAGE: ${{ needs.image.outputs.digest }}
+          BACKUP: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$IMAGE" =~ ^ghcr\.io/infojouwdriver-commits/jd@sha256:[a-f0-9]{64}$ ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ && "$BASELINE" =~ ^[a-f0-9]{40}$ && "$BACKUP" =~ ^[0-9]+-[0-9]+$ ]]
+          test -n "$DEPLOY_KEY" && test -n "$KNOWN_HOSTS"
+          transfer=$(mktemp -d)
+          trap 'rm -rf "$transfer"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$transfer/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$transfer/known_hosts"
+          args=(-i "$transfer/key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$transfer/known_hosts" -o ConnectTimeout=20)
+          target="$DEPLOY_USER@$DEPLOY_HOST"
+          printf '%s\n' "$GH_TOKEN" | ssh "${args[@]}" "$target" "set -eu; umask 077; read -r token; config=\$(mktemp -d); export DOCKER_CONFIG=\$config; trap 'rm -rf \"\$config\"' EXIT; printf '%s' \"\$token\" | docker login ghcr.io -u infojouwdriver-commits --password-stdin >/dev/null 2>&1; unset token; docker pull '$IMAGE'"
+          ssh "${args[@]}" "$target" "bash -s -- '$IMAGE' '$GITHUB_SHA' '$BASELINE' '$BACKUP'" <<'REMOTE'
+          set -euo pipefail
+          umask 077
+          export IMAGE=$1 REVISION=$2 BASELINE=$3 BACKUP=$4
+          cd /srv/jouw-driver/foundation
+          backup_file="/srv/jouw-driver/backups/foundation-$BACKUP.tar.age"
+          test "$(sha256sum "$backup_file" | cut -d' ' -f1)" = "$(cat "/srv/jouw-driver/backups/foundation-$BACKUP.sha256")"
+          test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$REVISION"
+          test "$(docker inspect --format '{{index .Config.Labels "com.jouwdriver.portal-origin"}}' "$IMAGE")" = https://app.jouww.com
+          compose=(docker compose --env-file .app-staging.env --project-name jouw-driver --file private-app.yaml)
+          mkdir /srv/jouw-driver/.deployment-lock
+          work=''
+          changed=false
+          succeeded=false
+          cleanup() {
+            status=$?
+            trap - EXIT
+            if test "$changed" = true && test "$succeeded" = false; then
+              cp "$work/private-app.yaml" private-app.yaml
+              cp "$work/runtime-mode.json" runtime-mode.json
+              cp "$work/release.json" /srv/jouw-driver/release.json
+              "${compose[@]}" up -d --no-deps --wait --wait-timeout 180 app </dev/null || printf 'Previous app requires operator recovery\n' >&2
+            fi
+            test -z "$work" || rm -rf "$work"
+            rmdir /srv/jouw-driver/.deployment-lock
+            exit "$status"
+          }
+          trap cleanup EXIT
+          work=$(mktemp -d .driver-locations-release.XXXXXX)
+          cp private-app.yaml runtime-mode.json "$work/"
+          cp /srv/jouw-driver/release.json "$work/release.json"
+          sha256sum .app-staging.env .database.env compose.yaml Caddyfile > "$work/preserved.sha256"
+          node --input-type=module <<'UPDATE_IMAGE'
+          import fs from 'node:fs';
+          const state = JSON.parse(fs.readFileSync('runtime-mode.json'));
+          const release = JSON.parse(fs.readFileSync('/srv/jouw-driver/release.json'));
+          if (state.mode !== 'public' || state.revision !== process.env.BASELINE || state.revision !== release.revision || state.image !== release.image)
+            throw Error('Live application revision is outside the approved scope');
+          const backup = fs.statSync('/srv/jouw-driver/backups/foundation-' + process.env.BACKUP + '.tar.age');
+          if (backup.mtimeMs < Date.parse(state.deployedAt)) throw Error('Backup must cover the current deployment');
+          const config = fs.readFileSync('private-app.yaml', 'utf8');
+          if (config.split(state.image).length !== 2) throw Error('Expected exactly one current app image');
+          fs.writeFileSync('private-app.yaml.tmp', config.replace(state.image, process.env.IMAGE), { mode: 0o600 });
+          fs.renameSync('private-app.yaml.tmp', 'private-app.yaml');
+          UPDATE_IMAGE
+          changed=true
+          "${compose[@]}" up -d --no-deps --wait --wait-timeout 180 app </dev/null
+          app=$("${compose[@]}" ps -q app)
+          test "$(docker inspect --format '{{.Config.Image}}' "$app")" = "$IMAGE"
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$app")" = true
+          docker exec "$app" node scripts/preflight.mjs
+          docker exec "$app" node scripts/database-readiness.mjs
+          sha256sum --status --check "$work/preserved.sha256"
+          # Verify the portal serves the exact driver page bundle from the new image.
+          chunk=$(docker exec "$app" sh -ec 'cd /app/.next/static/chunks/app/driver/taximeter; set -- page-*.js; test "$#" -eq 1; test -f "$1"; echo "$1"')
+          [[ "$chunk" =~ ^page-[a-f0-9]+\.js$ ]]
+          expected=$(docker exec "$app" sha256sum "/app/.next/static/chunks/app/driver/taximeter/$chunk" | cut -d' ' -f1)
+          curl -fsS --retry 2 --max-time 25 "https://app.jouww.com/_next/static/chunks/app/driver/taximeter/$chunk" -o "$work/driver.js"
+          test "$(sha256sum "$work/driver.js" | cut -d' ' -f1)" = "$expected"
+          node --input-type=module <<'VERIFY_LIVE'
+          const marketing = 'https://jouww.com';
+          const portal = 'https://app.jouww.com';
+          const get = (url) => fetch(url, {redirect:'error', signal:AbortSignal.timeout(15000)});
+          for (const [path, phrase] of [['/', 'JOUW DRIVER'], ['/ar', 'قُد المستقبل'], ['/fr', 'Conduisez l’avenir'], ['/nl', 'Stuur je toekomst']]) {
+            const response = await get(marketing + path);
+            const html = await response.text();
+            if (!response.ok || !html.includes('jd-cinema jd-kinetic') || !html.includes(phrase) ||
+                !html.includes('application/ld+json') || response.headers.get('x-robots-tag')?.includes('noindex'))
+              throw Error('Kinetic homepage verification failed: ' + path);
+          }
+          const logo = await get(marketing + '/cinematic/kinetic-logo.webp');
+          if (!logo.ok || logo.headers.get('content-type')?.split(';')[0] !== 'image/webp') throw Error('Finale logo unavailable');
+          for (const path of ['/login', '/driver-login', '/register-company?lang=fr']) {
+            if (!(await get(portal + path)).ok) throw Error('Portal smoke check failed: ' + path);
+          }
+          if (!(await get(marketing + '/fr/solutions/resources/driver-calculator')).ok) throw Error('Calculator smoke check failed');
+          if (!(await get(marketing + '/sitemap.xml')).ok) throw Error('Sitemap smoke check failed');
+          VERIFY_LIVE
+          node --input-type=module <<'RECORD_RELEASE'
+          import fs from 'node:fs';
+          const old = JSON.parse(fs.readFileSync('runtime-mode.json'));
+          const state = {...old, image: process.env.IMAGE, revision: process.env.REVISION,
+            deployedAt: new Date().toISOString(), previousImage: old.image, verifiedPrelaunchBackup: process.env.BACKUP};
+          for (const file of ['runtime-mode.json', '/srv/jouw-driver/release.json']) {
+            fs.writeFileSync(file + '.tmp', JSON.stringify(state, null, 2) + '\n', {mode:0o600});
+            fs.renameSync(file + '.tmp', file);
+          }
+          RECORD_RELEASE
+          succeeded=true
+          printf 'Driver locations deployed and verified on app.jouww.com.\n'
+          REMOTE

@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Keep the Node Excel reader and its optional S3 adapter out of Webpack.
+  serverExternalPackages: ["exceljs"],
   poweredByHeader: false,
   distDir: process.env.NEXT_DIST_DIR || ".next",
   eslint: {

@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "edd1a93a6dd394f868fe6e21e56aa3f38eaa4787",
+  "source_commit_context": "b9db67acd1427bc97426e28d06caf285ce56193e",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -180,7 +180,7 @@
     "mobile/plugins/background-geolocation/ios/Plugin/Swift/TripPointJournal.swift": "253f1cacd004f161ead1048545ad0735419c6b21c5b8590a3a6a3cd503950642",
     "mobile/scripts/configure.mjs": "0e193908b5eb052442f0de05db3da412f2a9506e623b76efce4d0a914bb9c5e5",
     "mobile/scripts/native-permissions.mjs": "b4f45791f4def7873ad98e19a1e56e3c48e937f756fe448598835e5b54e72d14",
-    "next.config.ts": "4ea61b454328ca867b817e2b30481d6386025b8bac9b95e9269b93fa5b271467",
+    "next.config.ts": "3fc39f4e4a3ce11329c675acb4d4da487700452b5cebbe4dfdf8882c7b1fb13f",
     "package.json": "e27f5735efdde69ec67bd6395e7971452cfa077d2d504192f1d5636f0e62e617",
     "pnpm-workspace.yaml": "a8fa17bf2ce0ece6caef18d797034efc2875c777227c192151618e1e46fc2660",
     "scripts/apply-release.mjs": "3a128fc208959e05de2e01c03689da993c2d16e642a28afe764d867f273c1d56",
@@ -734,8 +734,8 @@
     "GRAPH_TREE.html": "0d4d71ca6a427c5894845e4f3c6272fbdf52aff6e12297d1dcaf9a26ff93a4ef",
     "health.json": "f387a9b8c70a3bb3351c1c90061bade5f14fb062905c8a596f3dbe5c92c202c6",
     "SOURCE_INDEX.md": "9b52aae7fe95cd3f8e8fc3d14ff9a5a71fd909203fb7789c6db0387ecc1f949c",
-    "GRAPH_REPORT.md": "49074a04ae823f8eeed805bacfbda0f313b4b25a805cb43a2711913baf3ddc85",
-    "graph.json": "f90b55aef0de5717e1a553968df73b6f1cf673c22ff84782b6e273fccd820445"
+    "GRAPH_REPORT.md": "95bbacb65197a6835866fa1c95ce0de294a3d2d829d858bc4a617af4f2003cbc",
+    "graph.json": "dd451f2ed30cc7e3a3529e8e93615636636df77f904e9cf2a9ab391cedfe8175"
   },
   "nodes": 4259,
   "edges": 14272,
