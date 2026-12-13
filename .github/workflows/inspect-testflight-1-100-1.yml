@@ -1,0 +1,71 @@
+name: Inspect internal TestFlight build 1.100.1
+on:
+  push:
+    branches: ['ops/inspect-testflight-1-100-1']
+    paths: ['.github/workflows/inspect-testflight-1-100-1.yml']
+permissions:
+  contents: read
+concurrency:
+  group: testflight-1-100-1
+  cancel-in-progress: false
+jobs:
+  complete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      IOS_SIGNING_JSON: ${{ secrets.IOS_TESTFLIGHT_SIGNING_JSON }}
+    steps:
+      - name: Check prior and current encryption settings without changing Apple records
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {sign} from 'node:crypto';
+
+          const {key, key_id, issuer_id} = JSON.parse(process.env.IOS_SIGNING_JSON);
+          const origin = 'https://api.appstoreconnect.apple.com';
+          const encode = data => Buffer.from(JSON.stringify(data)).toString('base64url');
+          const previousVersion = '1.97.1';
+          const currentVersion = '1.100.1';
+
+          async function request(path, {params, method = 'GET', body} = {}) {
+            const url = new URL(path, origin);
+            assert.equal(url.origin, origin);
+            if (params) url.search = new URLSearchParams(params).toString();
+            const time = Math.floor(Date.now() / 1000);
+            const header = encode({alg: 'ES256', kid: key_id, typ: 'JWT'});
+            const claims = encode({iss: issuer_id, iat: time, exp: time + 120, aud: 'appstoreconnect-v1'});
+            const message = header + '.' + claims;
+            const signature = sign('sha256', Buffer.from(message), {key, dsaEncoding: 'ieee-p1363'}).toString('base64url');
+            const response = await fetch(url, {
+              method, headers: {Authorization: 'Bearer ' + message + '.' + signature, 'Content-Type': 'application/json'},
+              body: body ? JSON.stringify(body) : undefined, redirect: 'error', signal: AbortSignal.timeout(15000),
+            });
+            if (!response.ok) {
+              const error = await response.json().catch(() => ({}));
+              const codes = (error.errors ?? []).map(item => item.code).filter(code => /^[A-Z0-9_.-]+$/.test(code)).join(', ');
+              throw Error(method + ' ' + url.pathname.replace(/\/[a-f0-9-]{32,}/gi, '/[id]') + ' returned HTTP ' + response.status + ' ' + codes);
+            }
+            return response.status === 204 ? undefined : response.json();
+          }
+
+          const {data: apps} = await request('/v1/apps', {params: {'filter[bundleId]': 'be.jouwdriver.driver'}});
+          assert.equal(apps.length, 1);
+
+          async function exactBuild(version) {
+            const {data: builds} = await request('/v1/builds', {params: {'filter[app]': apps[0].id, 'filter[version]': version}});
+            const matches = builds.filter(build => build.attributes.version === version);
+            assert.equal(matches.length, 1, 'Expected one build for ' + version);
+            assert.equal(matches[0].attributes.processingState, 'VALID', 'Build must be processed');
+            return matches[0];
+          }
+
+          const [previous, current] = await Promise.all([exactBuild(previousVersion), exactBuild(currentVersion)]);
+          const oldSetting = previous.attributes.usesNonExemptEncryption;
+          const newSetting = current.attributes.usesNonExemptEncryption;
+          console.log('Previous build encryption exemption status: ' + (oldSetting === false ? 'EXEMPT' : 'REVIEW_REQUIRED'));
+          console.log('Current setting: '+String(newSetting));
+          for (const build of [previous,current]){
+            const {data} = await request('/v1/builds/'+build.id+'/buildBetaDetail');
+            console.log('Build '+build.attributes.version+' status: '+data.attributes.internalBuildState);
+          }
+          NODE
