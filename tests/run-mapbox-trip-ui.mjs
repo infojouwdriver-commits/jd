@@ -39,6 +39,12 @@ try {
         assert.equal(request.headers().referer,base+'/');
         return route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({message:'Forbidden'})});
       }
+      if(url.hostname==='photon.komoot.io'){
+        const reverse=url.pathname==='/reverse';
+        if(reverse)await new Promise(resolve=>setTimeout(resolve,900));
+        const name=reverse?'Late pickup':url.searchParams.get('q');
+        return route.fulfill({json:{features:[{geometry:{type:'Point',coordinates:[name.includes('Destination')?4.36:4.35,50.85]},properties:{name,city:'Bruxelles',countrycode:'BE'}}]}}).catch(()=>{});
+      }
       if(url.hostname==='nominatim.openstreetmap.org'){
         const name=url.searchParams.get('q')||'Synthetic start';
         return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify([{display_name:name,lat:'50.85',lon:name.includes('Destination')?'4.36':'4.35',address:{country_code:'be'}}])});
@@ -92,7 +98,14 @@ try {
     assert.equal(fleetWrites[0].shift_active,true);assert.equal(fleetWrites[0].sharing_enabled,true);assert.equal(fleetWrites[0].latitude,50.85);
     assert.equal(await page.getByTestId('fleet-sharing-indicator').getByRole('button').count(),0);
     assert.equal(await page.getByRole('button',{name:'Commencer le service et partager',exact:true}).count(),0);
-    await page.getByPlaceholder("Entrez l'adresse de départ").fill('Synthetic start');
+    const origin=page.getByPlaceholder("Entrez l'adresse de départ");
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('input')).some(el=>el.value==='50.85000, 4.35000'||el.value.startsWith('Late pickup')));
+    await origin.fill('Synthetic start');
+    await page.getByRole('button',{name:/Synthetic start.*Bruxelles/}).click();
+    await page.getByRole('button',{name:'Brussels Airport P1',exact:true}).click();
+    await page.getByRole('button',{name:/P1 Front Park.*Zaventem/}).click();
+    assert.match(await page.getByPlaceholder("Entrez l'adresse d'arrivée").inputValue(),/P1 Front Park/);
+    assert.equal(await origin.inputValue(),'Synthetic start, Bruxelles');
     await page.getByPlaceholder("Entrez l'adresse d'arrivée").fill('Destination test');
     await page.getByRole('combobox').click();
     await page.getByRole('option',{name:'Espèces',exact:true}).click();

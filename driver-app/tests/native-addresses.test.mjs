@@ -56,7 +56,7 @@ test('reverse lookup rejects invalid input and provider failures and leaves miss
  const unused = () => assert.fail('Unexpected network request');
  await assert.rejects(reverseBelgianAddress({...near, lat:100}, 'fr', controller.signal, unused));
  assert.equal(await reverseBelgianAddress(near, 'fr', controller.signal,
-  async () => Response.json({features:[feature('Foreign', 4.351, 50.851, 'NL')]})), null);
+  async () => Response.json({features:[feature('Foreign', 4.351, 50.851, 'GB')]})), null);
  await assert.rejects(reverseBelgianAddress(near, 'fr', controller.signal, async () => new Response(null, {status:503})));
  await assert.rejects(reverseBelgianAddress(near, 'fr', controller.signal, async () => {
   controller.abort();

@@ -1,14 +1,15 @@
 
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Target, Loader2, CheckCircle2, AlertCircle, Wifi } from "lucide-react";
+import { Target, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface GpsLocationButtonProps {
   onLocationFound: (lat: number, lon: number) => void;
+  auto?:boolean;
   language?: "nl" | "fr" | "ar";
   className?: string;
   size?: "sm" | "md" | "lg";
@@ -47,6 +48,7 @@ const LABELS = {
 };
 
 export default function GpsLocationButton({
+  auto=false,
   onLocationFound,
   language = "nl",
   className,
@@ -54,109 +56,51 @@ export default function GpsLocationButton({
 }: GpsLocationButtonProps) {
   const [status, setStatus] = useState<GpsStatus>("idle");
   const [accuracy, setAccuracy] = useState<number | null>(null);
-  const [isNetworkFallback, setIsNetworkFallback] = useState(false);
   const labels = LABELS[language] ?? LABELS["nl"];
 
-  const getLocation = useCallback(async () => {
-    if (!navigator?.geolocation) return;
-
-    setStatus("locating");
+  const stop=useRef(()=>{});
+  const started=useRef(false);
+  const getLocation = useCallback(() => {
+    stop.current();
+    started.current=true;
+    if(!navigator.geolocation){setStatus('error');return;}
+    setStatus('locating');
     setAccuracy(null);
-    setIsNetworkFallback(false);
-
-    let resolved = false;
-
-    const handleSuccess = (pos: GeolocationPosition, isNetwork = false) => {
-      if (resolved) return;
-      resolved = true;
-      setAccuracy(Math.round(pos.coords.accuracy));
-      setIsNetworkFallback(isNetwork);
-      setStatus("success");
-      onLocationFound(pos.coords.latitude, pos.coords.longitude);
-
-      // Reset to idle after 3 seconds
-      setTimeout(() => {
-        setStatus("idle");
-        setAccuracy(null);
-        setIsNetworkFallback(false);
-      }, 3000);
-    };
-
-    const handleError = () => {
-      if (resolved) return;
-      resolved = true;
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 3000);
-    };
-
-    // Step 1: Try cached position immediately (< 1 min old)
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        if (pos.coords.accuracy < 200) {
-          handleSuccess(pos, false);
-        }
-        // If cached but inaccurate, continue to better strategies
-      },
-      () => {},
-      { enableHighAccuracy: false, timeout: 1500, maximumAge: 60000 }
-    );
-
-    if (resolved) return;
-
-    // Step 2: Race between GPS and watchPosition trick
-    let watchId: number | null = null;
-    let gpsTimer: ReturnType<typeof setTimeout> | null = null;
-
-    // watchPosition trick (works better on Android)
-    watchId = navigator.geolocation.watchPosition(
-      (pos) => {
-        if (watchId !== null) {
-          navigator.geolocation.clearWatch(watchId);
-          watchId = null;
-        }
-        if (gpsTimer) clearTimeout(gpsTimer);
-        handleSuccess(pos, false);
-      },
-      () => {
-        if (watchId !== null) {
-          navigator.geolocation.clearWatch(watchId);
-          watchId = null;
-        }
-      },
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-    );
-
-    // GPS getCurrentPosition in parallel
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        if (watchId !== null) {
-          navigator.geolocation.clearWatch(watchId);
-          watchId = null;
-        }
-        handleSuccess(pos, false);
-      },
-      () => {},
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 }
-    );
-
-    // Step 3: Network fallback after 4 seconds
-    gpsTimer = setTimeout(() => {
-      if (!resolved) {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => handleSuccess(pos, true),
-          () => {
-            // Step 4: Very permissive last resort
-            navigator.geolocation.getCurrentPosition(
-              (pos) => handleSuccess(pos, true),
-              handleError,
-              { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
-            );
-          },
-          { enableHighAccuracy: false, timeout: 6000, maximumAge: 30000 }
-        );
+    let active=true;
+    let watcher:number|undefined;
+    let timer:ReturnType<typeof setTimeout>;
+    function cleanup(){
+      active=false;
+      clearTimeout(timer);
+      if(watcher!==undefined)navigator.geolocation.clearWatch(watcher);
+    }
+    function finish(pos?:GeolocationPosition){
+      if(!active)return;
+      cleanup();
+      setStatus(pos?'success':'error');
+      timer=setTimeout(()=>setStatus('idle'),3000);
+      if(pos){
+        setAccuracy(Math.round(pos.coords.accuracy));
+        onLocationFound(pos.coords.latitude,pos.coords.longitude);
       }
-    }, 4000);
-  }, [onLocationFound]);
+    }
+    stop.current=cleanup;
+    timer=setTimeout(()=>finish(),13000);
+    watcher=navigator.geolocation.watchPosition(pos=>{
+      const {latitude,longitude,accuracy}=pos.coords;
+      const age=Date.now()-pos.timestamp;
+      if(Number.isFinite(latitude)&&Number.isFinite(longitude)&&Math.abs(latitude)<=90&&Math.abs(longitude)<=180&&Number.isFinite(accuracy)&&accuracy>=0&&accuracy<=50&&age>=-5000&&age<=10000)finish(pos);
+    },error=>{if(error.code===1)finish();},{enableHighAccuracy:true,maximumAge:10000,timeout:12000});
+  },[onLocationFound]);
+  useEffect(()=>()=>stop.current(),[]);
+  useEffect(()=>{
+    if(!auto||started.current||!navigator.permissions)return;
+    let cancelled=false;
+    navigator.permissions.query({name:'geolocation'}).then(permission=>{
+      if(!cancelled&&!started.current&&permission.state==='granted')getLocation();
+    }).catch(()=>undefined);
+    return ()=>{cancelled=true;};
+  },[auto,getLocation]);
 
   const sizeClasses = {
     sm: "h-10 px-3",
@@ -233,9 +177,6 @@ export default function GpsLocationButton({
             exit={{ opacity: 0, y: -5 }}
             className="flex items-center gap-1"
           >
-            {isNetworkFallback && (
-              <Wifi className="w-3 h-3 text-orange-500" />
-            )}
             <span
               className={cn(
                 "text-xs font-semibold px-2 py-0.5 rounded-full",

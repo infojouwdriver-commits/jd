@@ -24,7 +24,9 @@ import type { AppLanguage } from '@/contexts/LanguageContext';
 import { driverTranslations } from '@/locales/driver';
 import Image from 'next/image';
 import { useGeolocation, GeolocationPoint } from '@/hooks/useGeolocation';
-import { useAddressSearch } from '@/hooks/useAddressSearch';
+import {airportQueries,placeCopy,rememberPlace,type NativeAddress} from '../../../../driver-app/src/native-addresses';
+import PinPicker from '@/components/PinPicker';
+import { useAddressSearch,usePickupLabel } from '@/hooks/useAddressSearch';
 import GpsLocationButton from '@/components/GpsLocationButton';
 import RouteMap from '@/components/RouteMap';
 import LiveMap from '@/components/LiveMap';
@@ -505,7 +507,12 @@ function TaximeterWorkspace() {
   const [actualTripDistance, setActualTripDistance] = useState(0);
   const [elapsedSeconds,setElapsedSeconds] = useState(0);
   useEffect(()=>{if(!tripActive||!tripData?.startTime){setElapsedSeconds(0);return;}const update=()=>setElapsedSeconds(Math.max(0,Math.floor((Date.now()-Date.parse(tripData.startTime))/1000)));update();const timer=setInterval(update,1000);return()=>clearInterval(timer);},[tripActive,tripData?.startTime]);
-  const [isReverseGeocoding, setIsReverseGeocoding] = useState(false);
+  const [pickup,setPickup]=useState<Coordinate|null>(null);
+  const isReverseGeocoding=usePickupLabel(tripActive?null:pickup,language,setStartAddress);
+  const [recent,setRecent]=useState<NativeAddress[]>([]);
+  const [favorites,setFavorites]=useState<NativeAddress[]>([]);
+  const [gpsVersion,resetGps]=useState(0);
+  const copy=placeCopy[language];
   const [routeCoords, setRouteCoords] = useState<RouteCoords | null>(null);
   const [showMap, setShowMap] = useState(true);
   const locationHistoryRef = useRef<LocationPoint[]>([]);
@@ -517,8 +524,8 @@ function TaximeterWorkspace() {
 
   const replayingForEndRef = useRef(false);
   const { location: currentLocation, error: gpsError, permissionState: gpsPermissionState, isLocating: gpsIsLocating, accuracy: gpsAccuracy, getLocation, startWatching, stopWatching, replayWatching } = useGeolocation({ language });
-  const startSearch = useAddressSearch({ countryCode: 'be', limit: 8, debounceMs: 450, currentLocation, language });
-  const endSearch = useAddressSearch({ countryCode: 'be', limit: 8, debounceMs: 450, currentLocation, language });
+  const startSearch = useAddressSearch({ currentLocation:currentLocation&&isFreshAccurateLocation(currentLocation)?currentLocation:null, language });
+  const endSearch = useAddressSearch({ currentLocation:selectedStartCoords, language });
 
   useEffect(() => { if (!authLoading && !user) router.push('/driver-login'); }, [user, authLoading, router]);
 
@@ -605,28 +612,28 @@ function TaximeterWorkspace() {
     return () => { stopWatching(); };
   }, [tripActive, selectedRideType, user?.sub, startWatching, stopWatching]);
 
-  // Obtain location when the driver explicitly starts a trip or requests location.
-
-  const reverseGeocode = async (lat: number, lon: number): Promise<string | null> => {
-    try {
-      setIsReverseGeocoding(true);
-      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${language === 'fr' ? 'fr' : language === 'ar' ? 'ar' : 'nl'}`);
-      const data = await response.json();
-      return data?.display_name || null;
-    } catch { return null; } finally { setIsReverseGeocoding(false); }
-  };
-
-  const handleGpsLocationFound = async (lat: number, lon: number) => {
-    const address = await reverseGeocode(lat, lon);
-    setSelectedStartCoords({ lat, lon });
-    setStartAddress(address || `${lat.toFixed(5)}, ${lon.toFixed(5)}`);
-    startSearch.clear(); setShowStartSuggestions(false);
-    if (address) {
-      toast.success(language === 'nl' ? 'Huidige locatie gebruikt' : language === 'ar' ? 'تم استخدام الموقع الحالي' : 'Localisation actuelle utilisée');
-    } else {
-      toast.error(language === 'nl' ? 'Adres ophalen mislukt' : language === 'ar' ? 'فشل جلب العنوان' : "Échec de la récupération de l'adresse");
-    }
-  };
+  const addressRevision=useRef(0);
+  function invalidateEstimate(){
+    addressRevision.current++;
+    setShowPriceProposal(false);
+    setRouteCoords(null);
+  }
+  function chooseStart(point:Coordinate,label?:string){
+    resetGps(n=>n+1);
+    setPickup(label?null:point);
+    setSelectedStartCoords(point);
+    setStartAddress(label??point.lat.toFixed(5)+', '+point.lon.toFixed(5));
+    startSearch.clear();setShowStartSuggestions(false);
+    invalidateEstimate();
+  }
+  function chooseEnd(point:NativeAddress){
+    setSelectedEndCoords(point);
+    setEndAddress(point.label);
+    endSearch.clear();setShowEndSuggestions(false);
+    setRecent(list=>rememberPlace(list,point));
+    invalidateEstimate();
+  }
+  const saved=favorites.some(p=>p.lat===selectedEndCoords?.lat&&p.lon===selectedEndCoords?.lon);
 
   const calculateRouteDetails = async (startAddr: string, endAddr: string, selectedStart: Coordinate | null, selectedEnd: Coordinate | null) => {
     if (!startAddr || !endAddr) return null;
@@ -645,7 +652,7 @@ function TaximeterWorkspace() {
   };
 
   const geocodeAddress = async (address: string): Promise<Coordinate | null> => {
-    const response = await fetch(`https://nominatim.openstreetmap.org/search?countrycodes=be&format=json&q=${encodeURIComponent(address)}&limit=1`);
+    const response = await fetch(`https://nominatim.openstreetmap.org/search?countrycodes=be,nl,fr,lu,de&format=json&q=${encodeURIComponent(address)}&limit=1`);
     if (!response.ok) throw new Error('route_address_lookup_failed');
     const results = await response.json();
     if (!results[0]) return null;
@@ -663,6 +670,7 @@ function TaximeterWorkspace() {
 
   const chosenTariff=pricingConfig?.tariffs?.find(tariff=>tariff.code===tariffCode)??pricingConfig?.tariffs?.[0];
   const showPriceEstimate = async () => {
+    const revision=addressRevision.current;
     setLoading(true);
     setRouteUnavailable(false);
     setAgreedPriceEdited(false);
@@ -677,10 +685,12 @@ function TaximeterWorkspace() {
           return;
         }
         const routeDetails = await calculateRouteDetails(startAddress, endAddress, selectedStartCoords, selectedEndCoords);
+        if(revision!==addressRevision.current)return;
         if (!routeDetails) throw new Error('route_address_not_found');
         setEstimatedDistance(routeDetails.distance);
         setEstimatedDuration(routeDetails.duration);
         const quoted=chosenTariff ? await api.post<{price:number;token:string}>('/drivers/pricing',{code:chosenTariff.code,km:routeDetails.distance,minutes:routeDetails.duration}) : null;
+        if(revision!==addressRevision.current)return;
         if(quoted&&chosenTariff)quoteCache.current={code:chosenTariff.code,km:routeDetails.distance,minutes:routeDetails.duration,token:quoted.token};
         setProposedPrice(quoted?quoted.price.toFixed(2):pricingConfig?.tariffs?'':calculateProposedPrice(routeDetails.distance,routeDetails.duration).toFixed(2));
         setRouteCoords({ startLat: routeDetails.startLat, startLon: routeDetails.startLon, endLat: routeDetails.endLat, endLon: routeDetails.endLon, route: routeDetails.route });
@@ -688,6 +698,7 @@ function TaximeterWorkspace() {
       } else { setProposedPrice('0.00'); setRouteCoords(null); }
       setShowPriceProposal(true);
     } catch (error) {
+      if(revision!==addressRevision.current)return;
       const code = error instanceof Error ? error.message : '';
       const message = code === 'mapbox_token_required'
         ? (language === 'nl' ? 'Mapbox is nog niet ingesteld' : language === 'ar' ? 'لم يتم إعداد Mapbox بعد' : "Mapbox n'est pas encore configuré")
@@ -923,7 +934,7 @@ function TaximeterWorkspace() {
       activeTripRef.current = null;
       setPendingTrips((await tripJournal().list(user.sub, 'completed')).length);
       toast.success(language === 'ar' ? 'انتهت الرحلة وحُفظت بأمان على هذا الجهاز' : language === 'fr' ? 'Trajet terminé et enregistré sur cet appareil' : 'Rit beëindigd en op dit apparaat opgeslagen');
-      setTripActive(false); setTripData(null); setStartAddress(''); setEndAddress('');
+      setTripActive(false); setTripData(null); setPickup(null);setSelectedStartCoords(null);setSelectedEndCoords(null);startSearch.clear();endSearch.clear();setStartAddress(''); setEndAddress('');
       window.dispatchEvent(new Event('driver-shift-updated'));
       setPassengerName(''); setProposedPrice(''); setFinalPrice(''); setPaymentMethod('');
       setExternalRideNumber(''); setShowEndTripDialog(false); setEstimatedDistance(0);
@@ -1164,28 +1175,29 @@ function TaximeterWorkspace() {
                       <div className="relative flex-1">
                         <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(240,200,124,0.6)' }} />
                         {(startSearch.isSearching || isReverseGeocoding) && <Loader2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-blue-400 animate-spin" />}
-                        <input value={startAddress} onChange={(e) => { setStartAddress(e.target.value); setSelectedStartCoords(null); startSearch.search(e.target.value); setShowStartSuggestions(true); }}
+                        <input value={startAddress} onChange={(e) => { resetGps(n=>n+1);setPickup(null);invalidateEstimate();setStartAddress(e.target.value); setSelectedStartCoords(null); startSearch.search(e.target.value); setShowStartSuggestions(true); }}
                           onFocus={() => setShowStartSuggestions(true)} onBlur={() => setTimeout(() => setShowStartSuggestions(false), 200)}
                           placeholder={t.enterStartAddress} className="w-full pr-10 pl-4 text-sm outline-none transition-all"
                           style={{ ...inputStyle, color: 'var(--dp-text)' }}
                         />
                       </div>
-                      <GpsLocationButton onLocationFound={handleGpsLocationFound} language={language} size="md" />
+                      <GpsLocationButton key={gpsVersion} auto={!startAddress&&!!user&&storageReady&&!storageError} onLocationFound={(lat,lon)=>chooseStart({lat,lon})} language={language} size="md" />
                     </div>
                     <AnimatePresence>
+                      {startSearch.message&&<p role="status" className="text-sm">{startSearch.message}</p>}
                       {showStartSuggestions && startSearch.suggestions.length > 0 && (
                         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
                           className="absolute z-10 w-full mt-2 rounded-2xl overflow-hidden max-h-60 overflow-y-auto"
                           style={{ background: 'var(--dp-card)', border: '1px solid rgba(240,200,124,0.25)', backdropFilter: 'blur(20px)' }}
                         >
                           {startSearch.suggestions.map((addr, idx) => (
-                            <button key={idx} onMouseDown={() => { setStartAddress(addr.display_name); setSelectedStartCoords({ lat: Number(addr.lat), lon: Number(addr.lon) }); startSearch.clear(); setShowStartSuggestions(false); }}
+                            <button type="button" key={idx} onMouseDown={e=>e.preventDefault()} onClick={()=>void startSearch.pick(addr,p=>chooseStart(p,p.label))}
                               className="w-full px-4 py-3 text-sm text-left transition-colors hover:bg-yellow-500/10 border-b border-white/5 last:border-b-0"
                               style={{ color: 'rgba(255,255,255,0.9)' }}
                             >
                               <div className="flex justify-between items-center gap-2">
-                                <span className="min-w-0 space-y-1"><strong className="block">{addr.title || addr.display_name}</strong>{addr.subtitle && <span className="block text-xs text-slate-300">{addr.subtitle}</span>}</span>
-                                {addr.distance !== undefined && <span className="text-xs shrink-0" style={{ color: 'rgba(240,200,124,0.7)' }}>{addr.distance.toFixed(1)} km</span>}
+                                <span className="min-w-0 space-y-1"><strong className="block">{addr.title || addr.label}</strong>{addr.subtitle && <span className="block text-xs text-slate-300">{addr.subtitle}</span>}</span>
+                                {addr.distanceKm !== undefined && <span className="text-xs shrink-0" style={{ color: 'rgba(240,200,124,0.7)' }}>{addr.distanceKm.toFixed(1)} km</span>}
                               </div>
                             </button>
                           ))}
@@ -1201,26 +1213,27 @@ function TaximeterWorkspace() {
                     <div className="relative">
                       <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(239,68,68,0.7)' }} />
                       {endSearch.isSearching && <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 animate-pulse" />}
-                      <input value={endAddress} onChange={(e) => { setEndAddress(e.target.value); setSelectedEndCoords(null); endSearch.search(e.target.value); setShowEndSuggestions(true); }}
+                      <input value={endAddress} onChange={(e) => { invalidateEstimate();setEndAddress(e.target.value); setSelectedEndCoords(null); endSearch.search(e.target.value); setShowEndSuggestions(true); }}
                         onFocus={() => setShowEndSuggestions(true)} onBlur={() => setTimeout(() => setShowEndSuggestions(false), 200)}
                         placeholder={t.enterEndAddress} className="w-full pr-10 pl-4 text-sm outline-none transition-all"
                         style={{ ...inputStyle, color: 'var(--dp-text)' }}
                       />
                     </div>
                     <AnimatePresence>
+                      {endSearch.message&&<p role="status" className="text-sm">{endSearch.message}</p>}
                       {showEndSuggestions && endSearch.suggestions.length > 0 && (
                         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
                           className="absolute z-10 w-full mt-2 rounded-2xl overflow-hidden max-h-60 overflow-y-auto"
                           style={{ background: 'var(--dp-card)', border: '1px solid rgba(240,200,124,0.25)', backdropFilter: 'blur(20px)' }}
                         >
                           {endSearch.suggestions.map((addr, idx) => (
-                            <button key={idx} onMouseDown={() => { setEndAddress(addr.display_name); setSelectedEndCoords({ lat: Number(addr.lat), lon: Number(addr.lon) }); endSearch.clear(); setShowEndSuggestions(false); }}
+                            <button type="button" key={idx} onMouseDown={e=>e.preventDefault()} onClick={()=>void endSearch.pick(addr,chooseEnd)}
                               className="w-full px-4 py-3 text-sm text-left transition-colors hover:bg-red-500/10 border-b border-white/5 last:border-b-0"
                               style={{ color: 'rgba(255,255,255,0.9)' }}
                             >
                               <div className="flex justify-between items-center gap-2">
-                                <span className="min-w-0 space-y-1"><strong className="block">{addr.title || addr.display_name}</strong>{addr.subtitle && <span className="block text-xs text-slate-300">{addr.subtitle}</span>}</span>
-                                {addr.distance !== undefined && <span className="text-xs shrink-0" style={{ color: 'rgba(240,200,124,0.7)' }}>{addr.distance.toFixed(1)} km</span>}
+                                <span className="min-w-0 space-y-1"><strong className="block">{addr.title || addr.label}</strong>{addr.subtitle && <span className="block text-xs text-slate-300">{addr.subtitle}</span>}</span>
+                                {addr.distanceKm !== undefined && <span className="text-xs shrink-0" style={{ color: 'rgba(240,200,124,0.7)' }}>{addr.distanceKm.toFixed(1)} km</span>}
                               </div>
                             </button>
                           ))}
@@ -1230,6 +1243,15 @@ function TaximeterWorkspace() {
                   </div>
                 )}
 
+                {!isExternalRide&&<>
+                  <div className="flex flex-wrap gap-2 text-xs">
+                    {!endAddress&&airportQueries.map(q=><button type="button" key={q} className="rounded-xl border p-2" onClick={()=>{setEndAddress(q);endSearch.search(q);setShowEndSuggestions(true);}}>{q}</button>)}
+                    {selectedEndCoords&&<button type="button" aria-pressed={saved} className="p-2" onClick={()=>setFavorites(list=>saved?list.filter(p=>p.lat!==selectedEndCoords.lat||p.lon!==selectedEndCoords.lon):rememberPlace(list,{...selectedEndCoords,label:endAddress}))}>{saved?'★':'☆'} {copy[0]}</button>}
+                  </div>
+                  {!endAddress&&[favorites,recent].map((list,i)=>list.length>0&&<div key={i} className="text-sm"><strong>{copy[i]}</strong>{list.map(p=><button key={p.label+p.lat+p.lon} type="button" className="block text-start p-2" onClick={()=>chooseEnd(p)}>{p.label}</button>)}</div>)}
+                  <PinPicker language={language} labels={[t.startAddress,t.endAddress]} start={selectedStartCoords} end={selectedEndCoords} choose={(i,p)=>i===0?chooseStart(p):chooseEnd({...p,label:p.lat.toFixed(5)+', '+p.lon.toFixed(5)})}/>
+                  <a className="text-xs" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Mapbox · Photon · © OpenStreetMap</a>
+                </>}
                 <div>
                   <label className="block mb-2" style={labelStyle}>{t.passengerName}</label>
                   <div className="relative">

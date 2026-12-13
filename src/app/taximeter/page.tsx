@@ -2,6 +2,8 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import {useAddressSearch,usePickupLabel} from '@/hooks/useAddressSearch';
+import GpsLocationButton from '@/components/GpsLocationButton';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { useRouter } from 'next/navigation';
 import { Card } from '@/components/ui/card';
@@ -49,7 +51,10 @@ export default function TaximeterPage() {
   const [currentLon, setCurrentLon] = useState<number | null>(null);
   const [startAddress, setStartAddress] = useState('');
   const [endAddress, setEndAddress] = useState('');
-  const [addressSuggestions, setAddressSuggestions] = useState<any[]>([]);
+  const startSearch=useAddressSearch({language:'ar'});
+  const endSearch=useAddressSearch({language:'ar'});
+  const [pickup,setPickup]=useState<{lat:number;lon:number}|null>(null);
+  usePickupLabel(pickup,'ar',setStartAddress);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
   // Pricing configuration
@@ -153,32 +158,14 @@ export default function TaximeterPage() {
     return START_FEE + (distance * PRICE_PER_KM) + (waitingMinutes * WAITING_FEE_PER_MIN);
   }, []);
 
-  // Search Belgian addresses
-  const searchAddress = async (query: string) => {
-    if (query.length < 3) {
-      setAddressSuggestions([]);
-      return;
-    }
-
-    try {
-      const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?countrycodes=be&format=json&q=${encodeURIComponent(query)}&limit=5`
-      );
-      const data = await response.json();
-      setAddressSuggestions(data);
-      setShowSuggestions(true);
-    } catch (error) {
-      console.error("Operation failed");
-    }
-  };
-
   // Start trip
   const handleStartTrip = async () => {
     if(!user||!journalReady||busy.current||tripActive||!assignment?.vehicle_id)return;
     busy.current=true;
     try {
       const position = await getCurrentPosition();
-      
+
+      setPickup(null);startSearch.clear();setShowSuggestions(false);
       const key=crypto.randomUUID(),startTime=new Date();
       const departure:WebTripDeparture={
         completion_request_key:key,start_time:startTime.toISOString(),start_lat:position.lat,start_lon:position.lon,
@@ -247,13 +234,13 @@ export default function TaximeterPage() {
       });
 
       toast.success(`تم إنهاء الرحلة - المبلغ: €${price.toFixed(2)}`);
-      
+
       // Reset
       setTripActive(false);
       setTripData(null);
-      setStartAddress('');
+      setPickup(null);setStartAddress('');
       setEndAddress('');
-      
+
       void flush().catch(()=>{});
     } catch (error: any) {
       toast.error(error.message || 'فشل إنهاء الرحلة');
@@ -394,26 +381,27 @@ export default function TaximeterPage() {
                     value={startAddress}
                     onChange={(e) => {
                       setStartAddress(e.target.value);
-                      searchAddress(e.target.value);
+                      setPickup(null);startSearch.search(e.target.value);setShowSuggestions(true);
                     }}
                     onFocus={() => setShowSuggestions(true)}
-                    placeholder="ابحث عن عنوان في بلجيكا..."
+                    placeholder="ابحث عن عنوان أو مكان..."
                     className="pr-12 rounded-2xl border-slate-200 dark:border-slate-700"
                   />
                 </div>
-                {showSuggestions && addressSuggestions.length > 0 && (
+                <GpsLocationButton key={startAddress} auto={!startAddress&&!!user} language="ar" onLocationFound={(lat,lon)=>{startSearch.clear();setPickup({lat,lon});setStartAddress(lat.toFixed(5)+", "+lon.toFixed(5));}}/><span role="status">{startSearch.message}</span>
+                {showSuggestions && startSearch.suggestions.length > 0 && (
                   <div className="absolute z-10 w-full mt-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 max-h-60 overflow-y-auto">
-                    {addressSuggestions.map((suggestion, index) => (
+                    {startSearch.suggestions.map((suggestion, index) => (
                       <button
                         key={index}
                         onClick={() => {
-                          setStartAddress(suggestion.display_name);
+                          void startSearch.pick(suggestion,p=>setStartAddress(p.label));
                           setShowSuggestions(false);
-                          setAddressSuggestions([]);
+
                         }}
                         className="w-full text-right px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border-b border-slate-100 dark:border-slate-700 last:border-0"
                       >
-                        <p className="text-sm text-slate-900 dark:text-white">{suggestion.display_name}</p>
+                        <p className="text-sm text-slate-900 dark:text-white"><strong>{suggestion.title}</strong><br/>{suggestion.subtitle}</p>
                       </button>
                     ))}
                   </div>
@@ -436,26 +424,27 @@ export default function TaximeterPage() {
                     value={endAddress}
                     onChange={(e) => {
                       setEndAddress(e.target.value);
-                      searchAddress(e.target.value);
+                      endSearch.search(e.target.value);setShowSuggestions(true);
                     }}
                     onFocus={() => setShowSuggestions(true)}
-                    placeholder="ابحث عن عنوان في بلجيكا..."
+                    placeholder="ابحث عن عنوان أو مكان..."
                     className="pr-12 rounded-2xl border-slate-200 dark:border-slate-700"
                   />
                 </div>
-                {showSuggestions && addressSuggestions.length > 0 && (
+                <span role="status">{endSearch.message}</span>
+                {showSuggestions && endSearch.suggestions.length > 0 && (
                   <div className="absolute z-10 w-full mt-2 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 max-h-60 overflow-y-auto">
-                    {addressSuggestions.map((suggestion, index) => (
+                    {endSearch.suggestions.map((suggestion, index) => (
                       <button
                         key={index}
                         onClick={() => {
-                          setEndAddress(suggestion.display_name);
+                          void endSearch.pick(suggestion,p=>setEndAddress(p.label));
                           setShowSuggestions(false);
-                          setAddressSuggestions([]);
+
                         }}
                         className="w-full text-right px-4 py-3 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors border-b border-slate-100 dark:border-slate-700 last:border-0"
                       >
-                        <p className="text-sm text-slate-900 dark:text-white">{suggestion.display_name}</p>
+                        <p className="text-sm text-slate-900 dark:text-white"><strong>{suggestion.title}</strong><br/>{suggestion.subtitle}</p>
                       </button>
                     ))}
                   </div>
