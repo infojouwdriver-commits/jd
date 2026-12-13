@@ -1,4 +1,4 @@
-name: Inspect internal TestFlight build 1.100.1
+name: Recheck internal TestFlight build 1.100.1
 on:
   push:
     branches: ['ops/inspect-testflight-1-100-1']
