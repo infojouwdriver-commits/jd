@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "1e9a4a2c972eeece17b84690d08ecf7fa778e78c",
+  "source_commit_context": "edd1a93a6dd394f868fe6e21e56aa3f38eaa4787",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -181,8 +181,8 @@
     "mobile/scripts/configure.mjs": "0e193908b5eb052442f0de05db3da412f2a9506e623b76efce4d0a914bb9c5e5",
     "mobile/scripts/native-permissions.mjs": "b4f45791f4def7873ad98e19a1e56e3c48e937f756fe448598835e5b54e72d14",
     "next.config.ts": "4ea61b454328ca867b817e2b30481d6386025b8bac9b95e9269b93fa5b271467",
-    "package.json": "9be84b56328f23fd2e7555a5a6cfbf5d8550c242d6a744bea0a7b0b4f44bbf6f",
-    "pnpm-workspace.yaml": "b247cd0041678b5a7050b045b7c67aabf6dae057189e93d98ba3df8e98c97066",
+    "package.json": "e27f5735efdde69ec67bd6395e7971452cfa077d2d504192f1d5636f0e62e617",
+    "pnpm-workspace.yaml": "a8fa17bf2ce0ece6caef18d797034efc2875c777227c192151618e1e46fc2660",
     "scripts/apply-release.mjs": "3a128fc208959e05de2e01c03689da993c2d16e642a28afe764d867f273c1d56",
     "scripts/audit-independent.mjs": "3e20fc03ad4d58177fb2b70b280206da0a00ae4f65ed5b97caa18c5c608a6ea9",
     "scripts/code-map.py": "a4d5f75b9f7a0b2c7e9ea064a10d9664d5d976fee9fac63a1ecbab9aeb046837",
@@ -734,8 +734,8 @@
     "GRAPH_TREE.html": "0d4d71ca6a427c5894845e4f3c6272fbdf52aff6e12297d1dcaf9a26ff93a4ef",
     "health.json": "f387a9b8c70a3bb3351c1c90061bade5f14fb062905c8a596f3dbe5c92c202c6",
     "SOURCE_INDEX.md": "9b52aae7fe95cd3f8e8fc3d14ff9a5a71fd909203fb7789c6db0387ecc1f949c",
-    "GRAPH_REPORT.md": "7e091d356bd03596685d2670ca6e1c5a76da87d920f943c2cbaaff23ed184189",
-    "graph.json": "720a360b0a05536a719416064bde9b57fc234fbb74a238a71efd3bb72ee8a402"
+    "GRAPH_REPORT.md": "49074a04ae823f8eeed805bacfbda0f313b4b25a805cb43a2711913baf3ddc85",
+    "graph.json": "f90b55aef0de5717e1a553968df73b6f1cf673c22ff84782b6e273fccd820445"
   },
   "nodes": 4259,
   "edges": 14272,
