@@ -61,7 +61,7 @@ export default function PickupLocation({enabled, value, disabled, onSelect, chil
     expected.current=point.lat.toFixed(5)+', '+point.lon.toFixed(5);
     latest.current({...point,label:expected.current});
    };
-   const cached=Location.getLastKnownPositionAsync({maxAge:10000,requiredAccuracy:30}).then(read).catch(()=>null);
+   const cached=automatic?Location.getLastKnownPositionAsync({maxAge:10000,requiredAccuracy:30}).then(read).catch(()=>null):Promise.resolve(null);
    let provisional:ReturnType<typeof read>=null;
    let waiting=true;
    void cached.then(last=>{
@@ -89,6 +89,22 @@ export default function PickupLocation({enabled, value, disabled, onSelect, chil
    } catch { /* The measured coordinates remain available for the route. */ }
    finally {controller.signal.removeEventListener('abort', cancelLookup);}
    if (controller.signal.aborted) return;
+   if(!address){
+    clearTimeout(timer);
+    try{
+     const [item]=await Promise.race([
+      Location.reverseGeocodeAsync({latitude:point.lat,longitude:point.lon}),
+      new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Error()),4000);}),
+     ]);
+     if(item){
+      const street=[item.street,item.streetNumber].filter(Boolean).join(' ');
+      const city=[item.postalCode,item.city].filter(Boolean).join(' ');
+      const label=[street||item.name,city,item.country].filter(Boolean).join(', ');
+      if((street||item.name||city)&&label.length<=500)address={...point,label};
+     }
+    }catch{ /* Keep the measured GPS point when the OS has no address. */ }
+   }
+   if(controller.signal.aborted)return;
    if(address){expected.current=address.label;latest.current(address);}
    else setFailure({kind:'address',value:expected.current});
   } catch {

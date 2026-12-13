@@ -64,3 +64,44 @@ test('a square and city outrank a nearer unrelated shop despite hyphenation',asy
  const rows=await client.suggest('Grand Place Bruxelles','fr',near,signal);
  assert.equal(rows[0].title,'Grand-Place');
 });
+test('live search precedes airport shortcuts and sends the actual query',async()=>{
+ const provider=createPlaceSearch(undefined,()=>'',async url=>{
+  assert.equal(new URL(url).searchParams.get('q'),'Brussels Airport P1');
+  return response();
+ });
+ const rows=await provider.suggest('Brussels Airport P1','fr',near,signal);
+ assert.equal(rows[0].title,'Station');
+ assert.equal(rows.at(-1).title,'P1 Front Park');
+});
+test('empty or unavailable primary falls back without disclosing GPS or account',async()=>{
+ for(const primary of [()=>Response.json({features:[]}),()=>new Response(null,{status:503})]){
+  const provider=createPlaceSearch(undefined,()=>'',async (url,options)=>{
+   const u=new URL(url);
+   if(u.hostname==='photon.komoot.io')return primary();
+   assert.equal(u.origin,'https://geo.api.vlaanderen.be');
+   assert.deepEqual([...u.searchParams],[['q','Wetstraat 16 Brussel'],['c','6']]);
+   assert.equal(options.credentials,'omit');
+   const hit={FormattedAddress:'Wetstraat 16, 1000 Brussel',Location:{Lat_WGS84:50.84616,Lon_WGS84:4.36652}};
+   return Response.json({LocationResult:[null,{...hit,Location:{Lat_WGS84:0,Lon_WGS84:0}},hit,hit]});
+  });
+  const rows=await provider.suggest('Wetstraat 16 Brussel','nl',near,signal);
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].point.lat,50.84616);
+  assert.equal(rows[0].title,'Wetstraat 16');
+ }
+});
+test('a bilingual exact street and number beat a nearer similarly named street without Object.hasOwn',async()=>{
+ const house=(street,lon)=>({geometry:{type:'Point',coordinates:[lon,50.85]},properties:{street,housenumber:'12',city:'Molenbeek-Saint-Jean',countrycode:'BE'}});
+ const provider=createPlaceSearch(undefined,()=>'',async url=>{
+  assert.equal(new URL(url).searchParams.get('q'),'rue de la carpe 12');
+  return Response.json({features:[house('Rue du Pont de la Carpe - Karperbrug',4.352),house('Rue de la Carpe - Karperstraat',4.332)]});
+ });
+ const saved=Object.hasOwn;
+ try{
+  Object.hasOwn=undefined;
+  for(const query of ['rue de la carpe 12','rue de la carpe ١٢']){
+   const rows=await provider.suggest(query,'nl',near,signal);
+   assert.equal(rows[0].point.lon,4.332);
+  }
+ }finally{Object.hasOwn=saved;}
+});

@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ['driver-app/**', '.github/workflows/native-driver.yml']
   push:
-    branches: ['feat/native-driver-app-20261014', 'release/ios-unified-20261115', 'release/location-1-3']
+    branches: ['feat/native-driver-app-20261014', 'release/ios-unified-20261115', 'release/live-addresses-1-3']
     paths: ['driver-app/**', '.github/workflows/native-driver.yml']
   workflow_dispatch:
     inputs:
@@ -32,7 +32,7 @@ jobs:
   android:
     if: github.ref != 'refs/heads/release/ios-unified-20261115' && (github.event_name != 'workflow_dispatch' || !inputs.upload_testflight || inputs.sign_android)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     defaults:
       run:
         working-directory: driver-app
@@ -65,7 +65,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   android-release:
-    if: (github.event_name == 'workflow_dispatch' && inputs.sign_android) || (github.event_name == 'push' && github.ref == 'refs/heads/release/location-1-3')
+    if: github.event_name == 'workflow_dispatch' && inputs.sign_android
     needs: [android, visual-review]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -100,9 +100,9 @@ jobs:
           export JAVA_HOME="${JAVA_HOME_17_X64:?Java 17 is required}"
           export PATH="$JAVA_HOME/bin:$PATH"
           preview="$RUNNER_TEMP/android-preview/app-release.apk"
-          output="$RUNNER_TEMP/JOUW-DRIVER-Android-0.3.4.apk"
+          output="$RUNNER_TEMP/JOUW-DRIVER-Android-0.3.5.apk"
           package_id=$("$(dirname "$tool")/aapt" dump badging "$preview" | sed -n '1p')
-          [[ "$package_id" == "package: name='be.jouwdriver.driver' versionCode='16' versionName='0.3.4'"* ]]
+          [[ "$package_id" == "package: name='be.jouwdriver.driver' versionCode='17' versionName='0.3.5'"* ]]
           "$tool" verify "$preview"
           signing=/srv/jouw-driver/android-release-signing
           ssh "${args[@]}" "$host" "cat '$signing/release.p12'" > "$work/release.p12"
@@ -176,7 +176,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: driver-android-release-${{ github.sha }}
-          path: ${{ runner.temp }}/JOUW-DRIVER-Android-0.3.4.apk
+          path: ${{ runner.temp }}/JOUW-DRIVER-Android-0.3.5.apk
           if-no-files-found: error
           retention-days: 14
   android-publish:
@@ -211,7 +211,7 @@ jobs:
           work=$(mktemp -d)
           trap 'rm -rf "$work"' EXIT
           mkdir "$work/previous" "$work/next"
-          cp "$RUNNER_TEMP/android-release/JOUW-DRIVER-Android-0.3.4.apk" "$work/next/jouw-driver.apk"
+          cp "$RUNNER_TEMP/android-release/JOUW-DRIVER-Android-0.3.5.apk" "$work/next/jouw-driver.apk"
           tag=android-direct
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern jouw-driver.apk --dir "$work/previous"
           download() {
@@ -224,7 +224,7 @@ jobs:
             gh release upload "$tag" "$work/previous/jouw-driver.apk" --repo "$GITHUB_REPOSITORY" --clobber
             exit 1
           fi
-          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --title 'JOUW DRIVER Android · 0.3.4 (16)'
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --title 'JOUW DRIVER Android · 0.3.5 (17)'
           sha256sum "$work/public.apk"
   visual-review:
     if: github.ref != 'refs/heads/release/ios-unified-20261115' && (github.event_name != 'workflow_dispatch' || !inputs.upload_testflight || inputs.sign_android)
@@ -254,9 +254,9 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   ios-simulator:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/release/location-1-3') || (github.event_name == 'workflow_dispatch' && inputs.build_ios) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/release/live-addresses-1-3') || (github.event_name == 'workflow_dispatch' && inputs.build_ios) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     defaults:
       run:
         working-directory: driver-app
@@ -322,7 +322,7 @@ jobs:
     needs: [ios-simulator, visual-review]
     if: >-
       ${{ !cancelled() && (
-        (github.event_name == 'push' && github.ref == 'refs/heads/release/location-1-3' &&
+        (github.event_name == 'push' && github.ref == 'refs/heads/release/live-addresses-1-3' &&
          needs.ios-simulator.result == 'success' && needs.visual-review.result == 'success') ||
         (github.event_name == 'workflow_dispatch' && inputs.upload_testflight &&
          !contains(needs.*.result, 'failure')) ||

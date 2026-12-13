@@ -16,6 +16,9 @@ function rank(row: NativeAddress, query: string, category?: string) {
  if(category)return row.category===category?4:name===phrase?2:0;
  if(!phrase||!name)return 0;
  if(name===phrase)return 6;
+ // Brussels street names can be returned as "French - Dutch 12".
+ const number=name.match(/ (\d+[a-z]?)$/)?.[1];
+ if(number&&row.title?.split(/\s+-\s+/).some(part=>words(part)===phrase||words(part)+' '+number===phrase))return 6;
  const label=words(row.label);
  const terms=phrase.split(' ');
  const matches=terms.filter(term=>label.includes(term)).length;
@@ -46,12 +49,12 @@ export function parseBelgianAddresses(payload:unknown,near?:RouteCoordinate|null
   rows.push({label,title,subtitle,category,lon:c[0],lat:c[1],...(distanceKm!==undefined?{distanceKm}:{})});
  }
  const query = input ? normalize(input) : '';
- const category = categories[query];
+ const category = Object.prototype.hasOwnProperty.call(categories,query)?categories[query]:undefined;
  if (query || near) rows.sort((a,b)=>(query ? rank(b,query,category)-rank(a,query,category) : 0) || (a.distanceKm??0)-(b.distanceKm??0));
  return rows.slice(0,6);
 }
 export function buildBelgianSearchUrl(query:string,language:string,near?:RouteCoordinate|null) {
-  const url=new URL('https://photon.komoot.io/api/');const category=Object.hasOwn(categories,normalize(query))?categories[normalize(query)]:undefined;url.searchParams.set('q',category === 'aerodrome' ? 'airport' : category === 'station' ? 'station' : category || query);url.searchParams.set('countrycode','BE');url.searchParams.set('bbox','2.5,49.49,6.41,51.51');url.searchParams.set('limit','12');if(language!=='nl')url.searchParams.set('lang',language==='en'?'en':'fr');
+  const url=new URL('https://photon.komoot.io/api/');const category=Object.prototype.hasOwnProperty.call(categories,normalize(query))?categories[normalize(query)]:undefined;url.searchParams.set('q',category === 'aerodrome' ? 'airport' : category === 'station' ? 'station' : category || query);url.searchParams.set('countrycode','BE');url.searchParams.set('bbox','2.5,49.49,6.41,51.51');url.searchParams.set('limit','12');if(language!=='nl')url.searchParams.set('lang',language==='en'?'en':'fr');
   if(near&&coordinate(near)){url.searchParams.set('lat',near.lat.toFixed(3));url.searchParams.set('lon',near.lon.toFixed(3));url.searchParams.set('location_bias_scale','0.1');}
  return url;
 }
@@ -98,12 +101,12 @@ export function createPlaceSearch(token:string|undefined, uuid:()=>string, reque
   const controller=new AbortController();
   const abort=()=>controller.abort();
   signal.addEventListener('abort',abort);
-  const timeout=setTimeout(abort,5500);
+  const timeout=setTimeout(abort,10000);
   try{
    const response=await request(url.toString(),{credentials:'omit',signal:controller.signal,redirect:'error'});
    if(!response.ok)throw Error();
    const data=await response.json();
-   if(controller.signal.aborted)throw Error();
+   if(controller.signal.aborted||signal.aborted)throw Error();
    return data;
   }catch{throw Error('Address search unavailable');}
   finally{clearTimeout(timeout);signal.removeEventListener('abort',abort);}
@@ -116,10 +119,10 @@ export function createPlaceSearch(token:string|undefined, uuid:()=>string, reque
   return url;
  }
  async function suggest(input:string,language:string,near:RouteCoordinate|null,signal:AbortSignal):Promise<Place[]>{
-  const q=input.trim();
+  const q=input.trim().replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)%16));
   if(q.length<3||q.length>200||/[\u0000-\u001f]/.test(q)||signal.aborted)return [];
   const local=localAirports(q);
-  if(local.length===1||normalize(q)==='brussels airport'||normalize(q)==='bru')return local;
+
   if(token?.startsWith('pk.')){
    try{
     if(!session||Date.now()-started>150000||count>=45){session=uuid();started=Date.now();count=0;}
@@ -128,7 +131,7 @@ export function createPlaceSearch(token:string|undefined, uuid:()=>string, reque
     const url=endpoint('suggest',language);
     url.searchParams.set('country',countries.join(','));
     url.searchParams.set('types','address,street,poi,place,locality');
-    url.searchParams.set('q',categories[normalize(q)]==='aerodrome'?'airport':Object.hasOwn(categories,normalize(q))?categories[normalize(q)]:q);
+    url.searchParams.set('q',categories[normalize(q)]==='aerodrome'?'airport':Object.prototype.hasOwnProperty.call(categories,normalize(q))?categories[normalize(q)]:q);
     url.searchParams.set('proximity',near&&coordinate(near)?near.lon.toFixed(3)+','+near.lat.toFixed(3):'4.352,50.847');
     const data=await json(url,signal);
     const rows:Place[]=[];
@@ -141,14 +144,36 @@ export function createPlaceSearch(token:string|undefined, uuid:()=>string, reque
     if(rows.length)return [...local.slice(0,1),...rows];
    }catch{if(signal.aborted)throw Error('Cancelled');}
   }
-  const url=buildBelgianSearchUrl(local.length?'airport':q,language,near);
+  const url=buildBelgianSearchUrl(q,language,near);
   url.searchParams.delete('bbox');url.searchParams.delete('countrycode');
   for(const code of countries)url.searchParams.append('countrycode',code);
   if(!near){url.searchParams.set('lat','50.847');url.searchParams.set('lon','4.352');}
+  let primaryFailed=false;
   try{
-   const rows=parseBelgianAddresses(await json(url,signal),near,local.length?'airport':q,countries);
-   return [...local.slice(0,1),...rows.filter(p=>!local.some(l=>'point' in l&&l.point.lat===p.lat&&l.point.lon===p.lon)).map(point=>({...point,point}))];
-  }catch(error){if(local.length&&!signal.aborted)return local;throw error;}
+   const rows=parseBelgianAddresses(await json(url,signal),near,q,countries);
+   if(rows.length)return [...rows.map(point=>({...point,point})),...local.filter(l=>'point' in l&&!rows.some(p=>l.point.lat===p.lat&&l.point.lon===p.lon))];
+  }catch{primaryFailed=true;}
+  if(signal.aborted)throw Error('Cancelled');
+  if(local.length)return local;
+  // Only the typed query goes to the fallback, never GPS coordinates or trip metadata.
+  const backup=new URL('https://geo.api.vlaanderen.be/geolocation/v4/Location');
+  backup.searchParams.set('q',q);
+  backup.searchParams.set('c','6');
+  try{
+   const data=await json(backup,signal);
+   if(!Array.isArray(data?.LocationResult))throw Error();
+   const rows:Place[]=[];
+   for(const hit of data.LocationResult.slice(0,6)){
+    const label=clean(hit?.FormattedAddress);
+    const lat=hit?.Location?.Lat_WGS84,lon=hit?.Location?.Lon_WGS84;
+    if(!label||!coordinate({lat,lon})||lat<49.49||lat>51.51||lon<2.5||lon>6.41||rows.some(r=>r.label===label))continue;
+    const [title,...parts]=label.split(', ');
+    const point={label,title,subtitle:parts.join(', '),lat,lon};
+    rows.push({...point,point});
+   }
+   if(rows.length||!primaryFailed)return rows;
+  }catch{if(!primaryFailed&&!signal.aborted)return [];}
+  throw Error('Address search unavailable');
  }
  async function resolve(row:Place,language:string,signal:AbortSignal):Promise<NativeAddress>{
   if(signal.aborted)throw Error('Cancelled');
