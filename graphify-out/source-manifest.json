@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "b3dffd369b64e9f784dc843912124c81abdc249c",
+  "source_commit_context": "1920c7edae669c36e41a2592bd2aba04a9f9d908",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -29,7 +29,7 @@
     "deploy/update-customer-ui.sh": "21cdb9aa3afe3b95510bde0a05228062ef74cbb1b0d4b7638e9cf45811fda84c",
     "deploy/verify-private-owner.cjs": "620880e81187ee3418b9fa26086ad0ec2a23f8e1426dc250df6714a697c608e4",
     "driver-app/App.tsx": "676b02b35ebf9c379e3d5f7fcb3e87e8cfcd8e02dae6b5a966a7503c747e12b7",
-    "driver-app/app.config.js": "df5e071542318b84e4e0cea1cc3c6e66fac90c39a808e0fc3052f8d6df80dae4",
+    "driver-app/app.config.js": "9859bf81b5e8aad2db6f260ac847b6bf343255bd8cf56efbd83adb63b98a4bac",
     "driver-app/package.json": "b5cbc17b5646f97575812b215791623261dd50c497cee1f9195fb2f062a11577",
     "driver-app/src/DriverMap.tsx": "9e7a8f9cd7fd140101bd865f92b6b05949c5aaa4c02e26a00373a0fc8aa0298d",
     "driver-app/src/FleetLocation.tsx": "f4376a21b1b37a6cdeb5d325304d30c9594a914f4ace53571187cf231324762b",
@@ -55,10 +55,10 @@
     "driver-app/src/driver-balance.ts": "a1ee6618a25a7e3cf60b0e217abdbc10c15aa69f9ae3d4740cc41a64e82a9ce9",
     "driver-app/src/experience/Account.tsx": "647ceed95995ef46867134df16087fdb868b02c6e66c7168d22f08c4a27622e5",
     "driver-app/src/experience/AccountDeletion.tsx": "ef7e8c820d851e318bf095e0ad5422c7a9c0f7cbbff4caef637cd4deef1b647e",
-    "driver-app/src/experience/ActiveTrip.tsx": "7e1d8d0eec35ad1db9283ac393251afd0e5dc8f5e1323fa5b27132b9a4dee90b",
+    "driver-app/src/experience/ActiveTrip.tsx": "af0d693a7f289c4b8730db4e844888c4924e541cf6be6ae9490e62817f571cb7",
     "driver-app/src/experience/ActiveTripMap.tsx": "592ce669f6ddc4e2a4787f499de1014853dce3dbcfec249ccc79e7dbab20a64a",
     "driver-app/src/experience/ActivityFilters.tsx": "2100eb055abb9c5fe506d744fa7f7fac5ebdec713c2ff1a8597a039cd23554a3",
-    "driver-app/src/experience/AddressField.tsx": "f61e2673c865146751420781d951e7fecacd23b5c82e2c0fb83ae30fe3a64f58",
+    "driver-app/src/experience/AddressField.tsx": "9af1fa18c9c5254ab892958b53f7962f66f71fd5e7db514825665c3acf560097",
     "driver-app/src/experience/BillingReminder.tsx": "d06c97110ffaab595cd9b3e854f9f1d906af1e7dc915d37629329b34c5d04a2d",
     "driver-app/src/experience/BrandMark.tsx": "d1676d8b84bc24fe2060bf4e7fdd831d1cc2f70e22b41f6be3d96ba2cccaa4fb",
     "driver-app/src/experience/ClassicFare.tsx": "7260f86f56a876c2f8f2951a01903858341daf2e1c175ea13da7a537128f77d5",
@@ -69,7 +69,7 @@
     "driver-app/src/experience/Messages.tsx": "7bb68cadfd793a9e998de14fd88879a1c4c701c492633ef687bb2b172eee048c",
     "driver-app/src/experience/NavigationBar.tsx": "95d351ac6126a43831e758a333ec0fa5dc4f18d564e691dac8ea43f3af191c2d",
     "driver-app/src/experience/Notifications.tsx": "6478ab78fca7778d6d2a2aa28bbd9b0b72ec8ad269596f36698b9db7f6c036ea",
-    "driver-app/src/experience/PickupLocation.tsx": "a7b2c815cf5dc2538cf087c041fbf20e4edd5214639410fcd33027e9b11accbd",
+    "driver-app/src/experience/PickupLocation.tsx": "65f68a041d605ac0ea193735558a2d5ad79181af7f2117a285ef50faeb618040",
     "driver-app/src/experience/Revenues.tsx": "83c2b6c8735740daa3f41dab3e90555be07b104739eda24367648efe0d9639f9",
     "driver-app/src/experience/Settings.tsx": "96f00556f60241170e0bb17188d4e61f784765892c6c10e98b56ecdd6e3eb7e1",
     "driver-app/src/experience/ShiftCard.tsx": "695f01403441487ad9f9d8b82731ac12abf3034225fa868c4d2c9dfc7a76ce6e",
@@ -82,7 +82,7 @@
     "driver-app/src/experience/app-version.ts": "c7bf5fb49d491423062a96cef4af2734a34f554fe16881a19760d9aa5372b5bd",
     "driver-app/src/experience/art.tsx": "c9488fafbd7e9f97c37f190b812eaf49af2e1db6bd24e9c542133cbaea0ea538",
     "driver-app/src/experience/company-copy.ts": "83c4f84fc376bd512feb06cd776ad10c27cfa1464875d57354011255d07b62cf",
-    "driver-app/src/experience/copy.ts": "24f7e8e27506d6f2bc652bc5302e8136eddc87b11cf4f2d090f18451e2819f95",
+    "driver-app/src/experience/copy.ts": "4e5b66a274e9645d86742b13bb112c92e69e26b476dbb47bc761fc9d17e5f31e",
     "driver-app/src/experience/deletion-copy.ts": "a684b1345056df451a91714f693bfea7545a11652f649537ec0483b1a6fd7e8f",
     "driver-app/src/experience/inbox.tsx": "0e936c912bdef35e66e9851a9ad241f585db54a1612caf4f28412159c4df80e7",
     "driver-app/src/experience/motion.tsx": "48440a41f7c7f72d17d565f75487fc45ff93dbfaa69581feb6dfbb2fd14996aa",
@@ -100,7 +100,7 @@
     "driver-app/src/experience/useRoadReports.ts": "2d89db38d52ee71b1d24a109ee890f5d7c8cdc5d30a4929bb3863d1c220aa07f",
     "driver-app/src/journal-bytes.ts": "efc294953e8a8ef4b084b51e519a9fede8900fc33502674cef30996aa0d4d906",
     "driver-app/src/mapbox-error.ts": "869f43ad278c36b96ecfd6e605a930ebc18a5604d896e38c190fd707a175e27e",
-    "driver-app/src/native-addresses.ts": "11f3ed09f6e8362a9ac7cf3751a09b2e4dad69d2c9613bc1c078bd763aca31fa",
+    "driver-app/src/native-addresses.ts": "9b56daf5b6b6c0930413a24436f2584a53325347c1d348516ca0674c026f7c39",
     "driver-app/src/native-crypto-preflight.ts": "da2aa400ca48aef82f94f82349622727dc85a7f599976fc66177320dc0a7ef89",
     "driver-app/src/native-fleet-runtime.ts": "5628a93932df729207c7a043dff2132f7c75b4667ff24d8c674c12bbb698e792",
     "driver-app/src/native-journal.ts": "becad9ffab6ca6c7b8ad51fd853548a329742fc05ead893edb00318e779bb392",
@@ -717,18 +717,18 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "GRAPH_TREE.html": "c9d11550f6f3d262655f2fe37ae7ca78282adcffe9cd795f733cd869724bd426",
-    "health.json": "3e630d81475e43b219220ceb621a686ca3148841476270ce2f7b8075eb51a0dc",
-    "SOURCE_INDEX.md": "d73e321cf897aa2a3f3a99b47d0c2933440465d646ff9b7383cde6f72f4b9210",
-    "GRAPH_REPORT.md": "dbabf9b316a7fb3398a441fe25a0fc79b7f997c8212c5f7596c6f97e04d3b0a6",
-    "graph.json": "19120be2d1f782624546217364b93c88ba7fcfd82fbd8de67dc08782bd2bcd69"
+    "GRAPH_TREE.html": "d108ab165abba6bc475be37c11301319f7266be26a08d79d9982b06d0963be42",
+    "health.json": "ce51f6db66607c27880412423ad5603bff21b47464fd21fdcecef83ecb88edaf",
+    "SOURCE_INDEX.md": "896c4f233089c6d07c22832f20251a0695eab324729450f6b6ee26536bfcf239",
+    "GRAPH_REPORT.md": "d03d22df2b8550ba5b7561cb75c9ae9cccd7a7e42b73a8ac6fb327abd2c4c07c",
+    "graph.json": "8230305f30d25ed9f73fe255466dcbe0dc4f5de4da069a03716ceda062e468f0"
   },
-  "nodes": 4098,
-  "edges": 13791,
-  "raw_edges": 14094,
-  "communities": 221,
+  "nodes": 4119,
+  "edges": 13852,
+  "raw_edges": 14162,
+  "communities": 216,
   "confidence_counts": {
-    "EXTRACTED": 13845,
-    "INFERRED": 249
+    "EXTRACTED": 13902,
+    "INFERRED": 260
   }
 }

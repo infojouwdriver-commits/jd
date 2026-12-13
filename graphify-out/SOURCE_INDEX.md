@@ -489,8 +489,9 @@ Links target the working tree, so line positions can move after changes.
 ## [driver-app/src/experience/ActiveTrip.tsx](../driver-app/src/experience/ActiveTrip.tsx)
 
 - `ActiveTrip.tsx` — [L1](../driver-app/src/experience/ActiveTrip.tsx#L1)
-- `ActiveTrip()` — [L16](../driver-app/src/experience/ActiveTrip.tsx#L16)
-- `invoice()` — [L25](../driver-app/src/experience/ActiveTrip.tsx#L25)
+- `ActiveTrip()` — [L17](../driver-app/src/experience/ActiveTrip.tsx#L17)
+- `destination()` — [L22](../driver-app/src/experience/ActiveTrip.tsx#L22)
+- `invoice()` — [L33](../driver-app/src/experience/ActiveTrip.tsx#L33)
 
 ## [driver-app/src/experience/ActiveTripMap.tsx](../driver-app/src/experience/ActiveTripMap.tsx)
 
@@ -514,8 +515,7 @@ Links target the working tree, so line positions can move after changes.
 ## [driver-app/src/experience/AddressField.tsx](../driver-app/src/experience/AddressField.tsx)
 
 - `AddressField.tsx` — [L1](../driver-app/src/experience/AddressField.tsx#L1)
-- `AddressField()` — [L8](../driver-app/src/experience/AddressField.tsx#L8)
-- `search()` — [L14](../driver-app/src/experience/AddressField.tsx#L14)
+- `AddressField()` — [L12](../driver-app/src/experience/AddressField.tsx#L12)
 
 ## [driver-app/src/experience/BillingReminder.tsx](../driver-app/src/experience/BillingReminder.tsx)
 
@@ -605,7 +605,7 @@ Links target the working tree, so line positions can move after changes.
 - `messages` — [L8](../driver-app/src/experience/PickupLocation.tsx#L8)
 - `Failure` — [L14](../driver-app/src/experience/PickupLocation.tsx#L14)
 - `PickupLocation()` — [L16](../driver-app/src/experience/PickupLocation.tsx#L16)
-- `locate()` — [L27](../driver-app/src/experience/PickupLocation.tsx#L27)
+- `locate()` — [L40](../driver-app/src/experience/PickupLocation.tsx#L40)
 
 ## [driver-app/src/experience/Revenues.tsx](../driver-app/src/experience/Revenues.tsx)
 
@@ -844,11 +844,32 @@ Links target the working tree, so line positions can move after changes.
 - `normalize()` — [L7](../driver-app/src/native-addresses.ts#L7)
 - `categories` — [L8](../driver-app/src/native-addresses.ts#L8)
 - `rank()` — [L13](../driver-app/src/native-addresses.ts#L13)
-- `parseBelgianAddresses()` — [L19](../driver-app/src/native-addresses.ts#L19)
-- `buildBelgianSearchUrl()` — [L43](../driver-app/src/native-addresses.ts#L43)
-- `createAddressSearch()` — [L50](../driver-app/src/native-addresses.ts#L50)
-- `searchBelgianAddresses` — [L61](../driver-app/src/native-addresses.ts#L61)
-- `reverseBelgianAddress()` — [L63](../driver-app/src/native-addresses.ts#L63)
+- `parseBelgianAddresses()` — [L29](../driver-app/src/native-addresses.ts#L29)
+- `buildBelgianSearchUrl()` — [L53](../driver-app/src/native-addresses.ts#L53)
+- `createAddressSearch()` — [L60](../driver-app/src/native-addresses.ts#L60)
+- `searchBelgianAddresses` — [L71](../driver-app/src/native-addresses.ts#L71)
+- `reverseBelgianAddress()` — [L73](../driver-app/src/native-addresses.ts#L73)
+- `Place` — [L89](../driver-app/src/native-addresses.ts#L89)
+- `countries` — [L91](../driver-app/src/native-addresses.ts#L91)
+- `clean()` — [L92](../driver-app/src/native-addresses.ts#L92)
+- `createPlaceSearch()` — [L93](../driver-app/src/native-addresses.ts#L93)
+- `reset()` — [L95](../driver-app/src/native-addresses.ts#L95)
+- `json()` — [L96](../driver-app/src/native-addresses.ts#L96)
+- `endpoint()` — [L111](../driver-app/src/native-addresses.ts#L111)
+- `suggest()` — [L118](../driver-app/src/native-addresses.ts#L118)
+- `resolve()` — [L153](../driver-app/src/native-addresses.ts#L153)
+- `airportPlaces` — [L170](../driver-app/src/native-addresses.ts#L170)
+- `airportQueries` — [L177](../driver-app/src/native-addresses.ts#L177)
+- `localAirports()` — [L178](../driver-app/src/native-addresses.ts#L178)
+- `rememberPlace()` — [L185](../driver-app/src/native-addresses.ts#L185)
+- `SearchState` — [L189](../driver-app/src/native-addresses.ts#L189)
+- `idleSearch` — [L190](../driver-app/src/native-addresses.ts#L190)
+- `placeField()` — [L191](../driver-app/src/native-addresses.ts#L191)
+- `cancel()` — [L193](../driver-app/src/native-addresses.ts#L193)
+- `clear()` — [L194](../driver-app/src/native-addresses.ts#L194)
+- `search()` — [L195](../driver-app/src/native-addresses.ts#L195)
+- `pick()` — [L207](../driver-app/src/native-addresses.ts#L207)
+- `placeCopy` — [L218](../driver-app/src/native-addresses.ts#L218)
 
 ## [driver-app/src/native-crypto-preflight.ts](../driver-app/src/native-crypto-preflight.ts)
 

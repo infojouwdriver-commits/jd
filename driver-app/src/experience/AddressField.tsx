@@ -1,24 +1,34 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {Linking,Pressable,View} from 'react-native';
-import {freshSearchPoint,searchBelgianAddresses,type NativeAddress} from '../native-addresses';
+import {randomUUID} from 'expo-crypto';
+import {airportQueries,createPlaceSearch,freshSearchPoint,idleSearch,placeField,type NativeAddress} from '../native-addresses';
 import type {MeterPoint} from '../trip-meter';
 import {usePreferences} from './preferences';
 import PickupLocation from './PickupLocation';
 import {Button,Field,Icon,Label,Notice,Row} from './ui';
+
+const token=process.env.EXPO_PUBLIC_SEARCH_STORAGE_ALLOWED==='true'?process.env.EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN:undefined;
+
 export default function AddressField({label,value,onChange,onSelect,selected,position,disabled,locatePickup=false}:{label:string;value:string;onChange:(value:string)=>void;onSelect:(address:NativeAddress)=>void;selected?:NativeAddress|null;position?:MeterPoint|null;disabled:boolean;locatePickup?:boolean}){
- const {t,colors,language}=usePreferences();const [rows,setRows]=useState<NativeAddress[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(false),[searched,setSearched]=useState(false),[scope,setScope]=useState({value:'',language:''});const flight=useRef<AbortController|null>(null),generation=useRef(0);
- const cancel=()=>{generation.current++;flight.current?.abort();flight.current=null;};
- useEffect(()=>()=>{generation.current++;flight.current?.abort();},[]);
- useEffect(()=>()=>{generation.current++;flight.current?.abort();flight.current=null;},[value,language,disabled]);
- const current=scope.value===value&&scope.language===language;const visibleRows=current?rows:[];
- async function search(){if(disabled||flight.current)return;const controller=new AbortController();flight.current=controller;const version=++generation.current;setScope({value,language});setBusy(true);setError(false);setSearched(false);setRows([]);try{const found=await searchBelgianAddresses(value,language,freshSearchPoint(position),controller.signal);if(version===generation.current){setRows(found);setSearched(true);}}catch{if(version===generation.current)setError(true);}finally{if(version===generation.current){flight.current=null;setBusy(false);}}}
- return <View style={{gap:10}}><PickupLocation enabled={locatePickup} value={value} disabled={disabled} onSelect={onSelect}>{accessory=><Field accessory={accessory} label={label} value={value} maxLength={500} editable={!disabled} onChangeText={text=>{cancel();setRows([]);setBusy(false);onChange(text);}} returnKeyType="search" onSubmitEditing={()=>{if(value.trim().length>=3&&value.trim().length<=200)void search();}}/>}</PickupLocation>
- <Button secondary label={t('searchAddress')} icon="search-outline" disabled={disabled||value.trim().length<3||value.trim().length>200} busy={busy&&current} onPress={()=>void search()}/>
- {selected&&selected.label===value&&<Row><Icon name="location" color={colors.icon}/><Label muted size={12}>{t('addressSelected')}</Label></Row>}
- {visibleRows.map((row,index)=><Pressable key={`${row.lat}:${row.lon}:${index}`} accessibilityRole="button" accessibilityLabel={row.label} disabled={disabled} onPress={()=>{cancel();setRows([]);setSearched(false);onSelect(row);}} style={{backgroundColor:colors.raised,padding:14,borderRadius:14,gap:5,borderWidth:1,borderColor:index===0?colors.accent:colors.line}}>
-  <Row><Icon name="location-outline" color={colors.icon}/><View style={{flex:1,minWidth:0,gap:3}}><Label bold size={15}>{row.title || row.label}</Label>{row.subtitle && <Label muted size={13}>{row.subtitle}</Label>}</View></Row>
+ const {t,colors,language}=usePreferences();
+ const [state,setState]=useState(idleSearch);
+ const [field]=useState(()=>placeField(createPlaceSearch(token,randomUUID),setState));
+ useEffect(()=>{field.clear();return field.cancel;},[field,language]);
+ useEffect(()=>{if(disabled||selected)field.clear();},[field,language,disabled,selected]);
+ const search=(text:string,delay?:number)=>field.search(text,language,freshSearchPoint(position),delay);
+ const change=(text:string)=>{onChange(text);search(text);};
+ return <View style={{gap:10}}>
+ <PickupLocation enabled={locatePickup} value={value} disabled={disabled} onSelect={point=>{field.clear();onSelect(point);}}>
+  {accessory=><Field accessory={accessory} label={label} value={value} maxLength={500} editable={!disabled} onChangeText={change} returnKeyType="search" onSubmitEditing={()=>search(value,0)}/>}
+ </PickupLocation>
+ {!value&&!locatePickup&&<Row style={{flexWrap:'wrap'}}>{airportQueries.map(q=><Pressable key={q} accessibilityRole="button" disabled={disabled} onPress={()=>change(q)} style={{padding:10,backgroundColor:colors.raised,borderRadius:12}}><Label size={12}>{q}</Label></Pressable>)}</Row>}
+ {state.rows.map((row,index)=><Pressable key={row.label+index} accessibilityRole="button" accessibilityLabel={row.label} disabled={disabled} onPress={()=>void field.pick(row,language,onSelect)} style={{backgroundColor:colors.raised,padding:14,borderRadius:14,gap:5,borderWidth:1,borderColor:index===0?colors.accent:colors.line}}>
+  <Row><Icon name="location-outline" color={colors.icon}/><View style={{flex:1,minWidth:0,gap:3}}><Label bold size={15}>{row.title || row.label}</Label>{row.subtitle && <Label muted size={13}>{row.subtitle}</Label>}</View>
+  {row.distanceKm!==undefined&&<Label muted size={12}>{row.distanceKm.toFixed(1)} km</Label>}</Row>
  </Pressable>)}
- {current&&searched&&!rows.length&&<Notice>{t('addressEmpty')}</Notice>}{current&&error&&<Notice error>{t('addressError')}</Notice>}
- <Pressable accessibilityRole="link" onPress={()=>{void Linking.openURL('https://www.openstreetmap.org/copyright').catch(()=>setError(true));}}><Label muted size={10}>{t('addressProvider')}</Label></Pressable>
+ {state.status==='empty'&&<Notice>{t('addressEmpty')}</Notice>}{state.status==='failed'&&<Notice error>{t('addressError')}</Notice>}
+ {selected&&selected.label===value?<Row><Icon name="location" color={colors.icon}/><Label muted size={12}>{t('addressSelected')}</Label></Row>:
+ <Button secondary label={t('searchAddress')} icon="search-outline" disabled={disabled||value.trim().length<3||value.trim().length>200} busy={state.status==='busy'} onPress={()=>search(value,0)}/>}
+ <Pressable accessibilityRole="link" onPress={()=>{void Linking.openURL('https://www.openstreetmap.org/copyright').catch(()=>undefined);}}><Label muted size={10}>{token?'Mapbox · ':''}{t('addressProvider')}</Label></Pressable>
  </View>;
 }

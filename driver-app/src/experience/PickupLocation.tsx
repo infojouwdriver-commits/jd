@@ -22,9 +22,23 @@ export default function PickupLocation({enabled, value, disabled, onSelect, chil
  const request = useRef<AbortController | null>(null);
  const [busy, setBusy] = useState(false);
  const [failure, setFailure] = useState<{kind:Failure;value:string} | null>(null);
- useEffect(() => () => request.current?.abort(), [value, language, disabled, enabled]);
+ const expected=useRef(value);
+ const latest=useRef(onSelect);
+ const attempted=useRef(false);
+ useEffect(()=>{latest.current=onSelect;},[onSelect]);
+ useEffect(()=>()=>request.current?.abort(),[language,disabled,enabled]);
+ useEffect(()=>{
+  if(value!==expected.current)request.current?.abort();
+  if(value)attempted.current=true;
+ },[value]);
+ useEffect(()=>{
+  if(!enabled||disabled||value||attempted.current)return;
+  const timer=setTimeout(()=>{attempted.current=true;void locate(true);},100);
+  return ()=>clearTimeout(timer);
+ });
 
- async function locate() {
+ async function locate(automatic=false) {
+  expected.current=value;
   if (request.current || disabled) return;
   const controller = new AbortController();
   request.current = controller;
@@ -37,17 +51,32 @@ export default function PickupLocation({enabled, value, disabled, onSelect, chil
    if (controller.signal.aborted) return;
    const current = await Location.getForegroundPermissionsAsync();
    if (controller.signal.aborted) return;
+   if(automatic&&!current.granted)return;
    const permission = current.granted ? current : await Location.requestForegroundPermissionsAsync();
    if (!permission.granted) {failureKind = 'denied'; throw Error();}
    if (controller.signal.aborted) return;
-   const position = await Promise.race([
-    Location.getCurrentPositionAsync({accuracy:Location.Accuracy.High, mayShowUserSettingsDialog:false}),
-    new Promise<never>((_, reject) => {timer = setTimeout(() => {failureKind = 'timeout'; reject(Error());}, 15000);}),
+   const read=(position:Location.LocationObject|null)=>position&&!position.mocked
+    ? freshSearchPoint({lat:position.coords.latitude,lon:position.coords.longitude,accuracy:position.coords.accuracy,timestamp:position.timestamp}):null;
+   const show=(point:{lat:number;lon:number})=>{
+    expected.current=point.lat.toFixed(5)+', '+point.lon.toFixed(5);
+    latest.current({...point,label:expected.current});
+   };
+   const cached=Location.getLastKnownPositionAsync({maxAge:10000,requiredAccuracy:30}).then(read).catch(()=>null);
+   let provisional:ReturnType<typeof read>=null;
+   let waiting=true;
+   void cached.then(last=>{
+    if(last&&waiting&&!controller.signal.aborted){provisional=last;show(last);}
+   });
+   const position=await Promise.race([
+    Location.getCurrentPositionAsync({accuracy:Location.Accuracy.High,mayShowUserSettingsDialog:!automatic}).catch(()=>null),
+    new Promise<null>(resolve=>{timer=setTimeout(()=>{failureKind='timeout';resolve(null);},12000);}),
    ]);
+   waiting=false;
    clearTimeout(timer);
-   if (controller.signal.aborted) return;
-   const point = !position.mocked && freshSearchPoint({lat:position.coords.latitude, lon:position.coords.longitude, accuracy:position.coords.accuracy, timestamp:position.timestamp});
-   if (!point) {failureKind = 'accuracy'; throw Error();}
+   if(controller.signal.aborted)return;
+   const point=read(position)??provisional;
+   if(!point){if(position)failureKind='accuracy';throw Error();}
+   show(point);
    const lookup = new AbortController();
    const cancelLookup = () => lookup.abort();
    controller.signal.addEventListener('abort', cancelLookup, {once:true});
@@ -60,9 +89,8 @@ export default function PickupLocation({enabled, value, disabled, onSelect, chil
    } catch { /* The measured coordinates remain available for the route. */ }
    finally {controller.signal.removeEventListener('abort', cancelLookup);}
    if (controller.signal.aborted) return;
-   const selection = address ?? {...point, label:`${point.lat.toFixed(5)}, ${point.lon.toFixed(5)}`};
-   onSelect(selection);
-   if (!address) setFailure({kind:'address', value:selection.label});
+   if(address){expected.current=address.label;latest.current(address);}
+   else setFailure({kind:'address',value:expected.current});
   } catch {
    if (!controller.signal.aborted) setFailure({kind:failureKind, value});
   } finally {
