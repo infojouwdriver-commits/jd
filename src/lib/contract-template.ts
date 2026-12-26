@@ -1267,6 +1267,7 @@ export interface ContractData {
   annualFee: number;
   durationMonths: number;
   language?: 'nl' | 'fr';
+  fleet?:{monthly:number;activation:number;driver:number;vehicle:number;first:number;year:number};
   grossBilling?: {vatBps:number;autoRenew:boolean};
 }
 
@@ -1278,6 +1279,14 @@ export function generateContractHTML(data: ContractData): string {
     const tax=Math.round((data.monthlyFee-net)*100)/100;
     const details=fr?`<section class="contract-info"><h3>Prix et facturation</h3><p>${data.monthlyFee.toFixed(2)} EUR par mois, TVA ${rate}% comprise : ${net.toFixed(2)} EUR hors TVA + ${tax.toFixed(2)} EUR de TVA. ${data.durationMonths} mensualités, total ${data.annualFee.toFixed(2)} EUR TVA comprise.</p><p>Facturation après approbation et signature. Chaque facture indique le contrat et sa période. La signature ne confirme aucun paiement.</p></section>`:`<section class="contract-info"><h3>Prijs en facturatie</h3><p>${data.monthlyFee.toFixed(2)} EUR per maand, inclusief ${rate}% btw: ${net.toFixed(2)} EUR excl. btw + ${tax.toFixed(2)} EUR btw. ${data.durationMonths} maandtermijnen, totaal ${data.annualFee.toFixed(2)} EUR inclusief btw.</p><p>Facturatie na goedkeuring en ondertekening. Elke factuur vermeldt het contract en de periode. Ondertekening bevestigt geen betaling.</p></section>`;
     template=template.replace('<!-- Top banner -->',details+'<!-- Top banner -->');
+    if(data.fleet){
+      const f=data.fleet;
+      const eur=(n:number)=>(n/100).toFixed(2)+' EUR';
+      const text=fr?
+        `Montants hors TVA (21 %). Activation unique pour le dépôt des documents auprès des communes ${eur(f.activation)}, facturée avec le premier mois. Abonnement mensuel ${eur(f.monthly)} pour un chauffeur et un véhicule. Par mois, ${eur(f.driver)} par chauffeur supplémentaire et ${eur(f.vehicle)} par véhicule supplémentaire actifs à la facturation. Première facture de base ${eur(f.first)} et première année ${eur(f.year)}, activation comprise, hors suppléments. Les totaux récurrents indiqués ailleurs excluent l’activation et les suppléments. Un mois de base offert par nouveau client parrainé après paiement intégral de sa première facture, déduit à partir du deuxième mois, un par période.`:
+        `Bedragen exclusief btw (21%). Eenmalige activering voor indiening van documenten bij de gemeente ${eur(f.activation)}, samen met de eerste maand gefactureerd. Maandelijks ${eur(f.monthly)} voor één chauffeur en één voertuig. Per maand ${eur(f.driver)} per extra chauffeur en ${eur(f.vehicle)} per extra voertuig actief bij facturatie. Eerste basisfactuur ${eur(f.first)}, eerste jaar ${eur(f.year)} inclusief activering, zonder extra’s. De overige terugkerende totalen zijn zonder activering en extra’s. Eén gratis basismaand per aangebrachte nieuwe klant na volledige betaling van de eerste factuur, vanaf maand twee, één per periode.`;
+      template=template.replace('<!-- Top banner -->','<section class="contract-info"><p>'+text+'</p></section><!-- Top banner -->');
+    }
     if(!data.grossBilling.autoRenew) {
       const heading=fr?'6. Abonnement':'6. Abonnement';
       template=template.replace(new RegExp('<section>\\s*<h3>'+heading+'[\\s\\S]*?</section>'),`<section><h3>${fr?'6. Durée du contrat':'6. Looptijd'}</h3><p>${fr?'Durée déterminée de 12 mois. Pas de renouvellement automatique. La période suivante nécessite un nouveau contrat.':'Bepaalde looptijd van 12 maanden. Geen automatische verlenging. Een volgende periode vereist een nieuw contract.'}</p></section>`);

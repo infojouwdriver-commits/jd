@@ -9,7 +9,7 @@ import ContractDocument from '@/components/contracts/ContractDocument';
 import {OperationForm} from './OperationForm';
 import {operationsCopy} from './operations-copy';
 import {useOperationData} from './useOperationData';
-interface Contract {id:number;contract_number:string;contract_status:string;contract_start_date:string;contract_end_date:string;monthly_fee:number;annual_fee:number;signed_at:string|null;contract_html_template:string;updated_at:string;vat_bps:number|null;}
+interface Contract {referral?:string;id:number;contract_number:string;contract_status:string;contract_start_date:string;contract_end_date:string;monthly_fee:number;annual_fee:number;signed_at:string|null;contract_html_template:string;updated_at:string;vat_bps:number|null;}
 export default function ContractBillingPanel({companyId,admin,linked,onChanged}:{companyId:number;admin:boolean;linked:boolean;onChanged:()=>void}){
  const {language}=useLanguage(),c=operationsCopy[language],t=subscriptionOfferCopy[language];
  const [offset,setOffset]=useState(0),[target,setTarget]=useState<Contract|null>(null);
@@ -24,6 +24,7 @@ export default function ContractBillingPanel({companyId,admin,linked,onChanged}:
    <div className="flex flex-wrap justify-between gap-2"><strong className="break-all" dir="ltr">{k.contract_number}</strong><span>{k.signed_at?t.signed:k.contract_status==='pending_signature'?t.pending:k.contract_status}</span></div>
    <p dir="ltr">{k.contract_start_date} — {k.contract_end_date}</p>
    <p className="font-semibold tabular-nums">{money(k.monthly_fee)} × 12 = {money(k.annual_fee)} {k.vat_bps!=null&&<> · TVA {k.vat_bps/100}%</>}</p>
+   {k.referral&&<p>{{ar:'رمز إحالة صديق',fr:'Code de parrainage',nl:'Verwijzingscode'}[language]} <code dir="ltr">{k.referral}</code></p>}
    <details><summary className="min-h-11 cursor-pointer py-2 font-medium focus-visible:outline focus-visible:outline-2">{t.preview}</summary><div className="max-h-[60vh] overflow-auto rounded-xl border"><ContractDocument html={k.contract_html_template||''}/></div></details>
    {data.can_sign&&!k.signed_at&&k.contract_status==='pending_signature'&&<Button onClick={()=>setTarget(k)}>{t.sign}</Button>}
    {admin&&!linked&&k.signed_at&&k.contract_status==='active'&&<Button variant="outline" onClick={()=>setTarget(k)}>{t.link}</Button>}

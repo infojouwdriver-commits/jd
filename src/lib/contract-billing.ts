@@ -14,7 +14,8 @@ export const contractBillingGET=requestMiddleware(async(request,context)=>{
   if(contracts.error)throw contracts.error;
   const membership=admin?{data:[],error:null}:await client.from('company_users').select('role').eq('company_id',companyId).eq('user_id',actor).eq('is_active',true).limit(10);
   if(membership.error)throw membership.error;
-  return createSuccessResponse({rows:contracts.data,total:contracts.count,can_sign:!admin&&membership.data.some(m=>['owner','portal_owner'].includes(m.role))});
+  const fleet=await client.from('fleet_terms').select('contract_id,code').eq('company_id',companyId).maybeSingle();
+  return createSuccessResponse({rows:contracts.data.map(row=>({...row,referral:row.signed_at&&fleet.data?.contract_id===row.id?fleet.data?.code:null})),total:contracts.count,can_sign:!admin&&membership.data.some(m=>['owner','portal_owner'].includes(m.role))});
  }catch(e){return operationFailure(e);}
 },true);
 export const contractBillingPOST=requestMiddleware(async(request,context)=>{

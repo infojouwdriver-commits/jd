@@ -29,7 +29,7 @@ export const legalSections: Record<LegalLocale, Record<LegalSlug, [string, strin
   ],
   'distance-sales': [
    ['Offre professionnelle', 'L’abonnement logiciel s’adresse aux exploitants professionnels. Il donne accès aux outils décrits dans l’offre et aux fonctions disponibles pour le compte concerné. Consultez les éléments de votre commande puis signez l’offre pour conclure le contrat.'],
-   ['Prix et durée', 'L’offre annuelle standard prévoit douze mensualités de 50 € TTC (TVA belge de 21 %), soit 600 € TTC au total, sans reconduction automatique. La facture indique les modalités de paiement disponibles et l’échéance. Consultez le contrat avant signature pour les conditions d’accès, les dates et la fin de l’abonnement.'],
+   ['Prix et durée', 'Les tarifs hors TVA présentés lors de l’inscription couvrent un chauffeur et un véhicule. L’activation pour le dossier communal est facturée une seule fois. Tout chauffeur ou véhicule supplémentaire est facturé mensuellement. Le contrat est renouvelé chaque année sauf avis écrit reçu au moins trois mois avant son échéance. Le contrat signé fixe les montants applicables.'],
    ['Demandes et rétractation', 'Contactez-nous pour une question de facturation, d’exécution ou de réclamation. Si vous contractez en qualité de consommateur et que le régime légal de vente à distance s’applique, le droit de rétractation légal est en principe de 14 jours après la conclusion d’un contrat de services. Adressez votre décision sans ambiguïté au contact indiqué ci-dessous. Les exceptions et règles de commencement anticipé dépendent du contrat et de la loi.'],
   ],
  },
@@ -52,7 +52,7 @@ export const legalSections: Record<LegalLocale, Record<LegalSlug, [string, strin
   ],
   'distance-sales': [
    ['Zakelijk aanbod', 'Het softwareabonnement is bestemd voor professionele exploitanten. Het geeft toegang tot de aangeboden hulpmiddelen en de functies die voor het account beschikbaar zijn. Controleer uw bestelling en onderteken het aanbod om de overeenkomst te sluiten.'],
-   ['Prijs en looptijd', 'Het standaardjaarabonnement bestaat uit twaalf maandelijkse termijnen van € 50 inclusief 21% Belgische btw, in totaal € 600, zonder automatische verlenging. De factuur vermeldt de beschikbare betaalwijzen en de vervaldatum. Raadpleeg vóór ondertekening de overeenkomst voor toegang, data en afloop.'],
+   ['Prijs en looptijd', 'De tarieven bij inschrijving zijn exclusief btw en omvatten één chauffeur en één voertuig. De activering voor het gemeentedossier wordt eenmaal aangerekend. Extra chauffeurs en voertuigen worden maandelijks aangerekend. Het jaarcontract wordt jaarlijks verlengd tenzij wij minstens drie maanden voor de einddatum een schriftelijke opzegging ontvangen. Het ondertekende contract bepaalt de prijzen.'],
    ['Vragen en herroeping', 'Neem contact op bij vragen over facturatie, uitvoering of klachten. Sluit u als consument een dienstenovereenkomst waarop de wettelijke regels voor verkoop op afstand van toepassing zijn, dan geldt in beginsel een herroepingstermijn van 14 dagen na sluiting. Meld uw besluit ondubbelzinnig via onderstaande contactgegevens. Uitzonderingen en vervroegde uitvoering volgen de overeenkomst en de wet.'],
   ],
  },
@@ -75,7 +75,7 @@ export const legalSections: Record<LegalLocale, Record<LegalSlug, [string, strin
   ],
   'distance-sales': [
    ['العرض المهني', 'اشتراك البرمجيات مخصّص لمشغّلي سيارات الأجرة المهنيين. يتيح استخدام الأدوات الواردة في العرض والوظائف المتاحة للحساب. راجع تفاصيل الطلب ووقّع العرض لإبرام العقد.'],
-   ['السعر والمدة', 'العرض السنوي القياسي 12 قسطًا شهريًا بقيمة 50 يورو شامل ضريبة القيمة المضافة البلجيكية 21٪، بإجمالي 600 يورو، ومن دون تجديد تلقائي. تعرض الفاتورة وسائل الدفع المتاحة وتاريخ الاستحقاق. راجع شروط الوصول والتواريخ وانتهاء الاشتراك قبل التوقيع.'],
+   ['السعر والمدة', 'تشمل الأسعار المعروضة قبل الضريبة عند التسجيل سائقاً وسيارة. تُفرض رسوم التفعيل لتقديم الوثائق للبلديات مرة واحدة وتُحسب الإضافات شهرياً. يتجدد العقد سنوياً ما لم نتلقّ طلباً خطياً بعدم التجديد قبل انتهائه بثلاثة أشهر على الأقل. تُعتمد أسعار العقد الموقّع.'],
    ['الاستفسارات والعدول', 'تواصل معنا بشأن الفوترة أو تنفيذ العقد أو الشكاوى. إذا تعاقدت كمستهلك وانطبقت قواعد البيع عن بُعد، فمهلة العدول عن عقد الخدمات تكون من حيث المبدأ 14 يومًا من إبرامه. أبلغنا بقرارك بوضوح باستخدام بيانات التواصل أدناه. تخضع الاستثناءات والبدء المبكر للعقد والقانون.'],
   ],
  },

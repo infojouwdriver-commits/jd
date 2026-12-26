@@ -19,7 +19,8 @@ import { useLanguage, type AppLanguage } from "@/contexts/LanguageContext";
 import CompanyRegistrationDialog, { type SocialRegistration } from "@/components/registration/CompanyRegistrationDialog";
 import CookiePreferencesButton from "@/components/gdpr/CookiePreferencesButton";
 import { portalHref, registrationHandoff } from "@/lib/portal-origin";
-import { subscriptionOfferCopy } from "@/lib/subscription-offer";
+import {fleetCopy} from '@/lib/fleet-offer';
+import {useFleetPlan} from './useFleetPlan';
 import MarketingExplore from "./MarketingExplore";
 import Cinema from "./cinematic/Cinema";
 import { cinematicCopy } from "./cinematic/copy";
@@ -44,6 +45,7 @@ export default function PlatformLanding({
   setLanguageRef.current = context.setLanguage;
   const language = locale || context.language;
   const t = cinematicCopy[language];
+  const plan=useFleetPlan(), fleet=fleetCopy(language,plan);
   const downloads = downloadCopy[language];
   const rtl = language === "ar";
   const [registration, setRegistration] = useState(startRegistration);
@@ -248,21 +250,39 @@ export default function PlatformLanding({
           <div>
             <p className="jd-eyebrow">{t.subscription}</p>
             <h2>{t.priceTitle}</h2>
-            <p>{subscriptionOfferCopy[language].note}</p>
+            <p>{fleet.base}</p>
+            <dl className="mt-6 divide-y divide-white/20">
+              {[[fleet.setup,fleet.a],[fleet.extra,fleet.d],[fleet.car,fleet.v]].map(([label,amount])=>
+                <div key={label} className="flex items-center justify-between gap-5 py-4">
+                  <dt>{label}</dt><dd className="whitespace-nowrap font-semibold text-amber-200" dir="ltr">{amount}</dd>
+                </div>)}
+            </dl>
+            {plan.discount>0&&<p className="text-amber-200">{fleet.promo}</p>}
           </div>
           <div className="jd-price">
             <p>
-              <strong dir="ltr">50€</strong>
+              <strong dir="ltr">{fleet.m}</strong>
               <span>{t.month}</span>
             </p>
-            <span>{t.vat}</span>
-            <h3>{t.contract}</h3>
-            <p>{t.renewal}</p>
+            <span>{fleet.tax}</span>
+            <h3>{fleet.total}</h3>
+            <p>{fleet.term}</p>
             <small>{t.priceNote}</small>
             <button className="jd-button" onClick={openRegistration}>
               {t.register}
               <ArrowUpRight size={20} />
             </button>
+          </div>
+        </section>
+        <section className="jd-section jd-pricing" id="services">
+          <div>
+            <p className="jd-eyebrow">{fleet.now}</p>
+            <h2>{fleet.referral}</h2><p>{fleet.how}</p>
+          </div>
+          <div className="space-y-5">
+            <h3 className="text-2xl font-semibold">{fleet.updates}</h3>
+            <Link className="jd-button jd-outline" href={resourceHref(language,'driver-calculator')}>{fleet.calc}<ArrowUpRight size={18}/></Link>
+            <p className="jd-eyebrow">{fleet.soon}</p><p>{fleet.fines}</p><p>{fleet.more}</p>
           </div>
         </section>
         <div className="jd-explore">
@@ -287,7 +307,7 @@ export default function PlatformLanding({
           <span className="jd-final-line" aria-hidden="true" />
           <p className="jd-eyebrow">JOUW DRIVER</p>
           <h2>{t.finalTitle}</h2>
-          <p>{t.finalText}</p>
+          <p>{fleet.end}</p>
           <div className="jd-actions">
             <button className="jd-button" onClick={openRegistration}>
               {t.register}
