@@ -70,6 +70,7 @@ try {
  await psql(deploymentSql('migrations/20261128_road_reports.sql'));
  await psql(deploymentSql('migrations/20261203_driver_settlement_studio.sql'));
  await psql(deploymentSql('migrations/20261226_fleet_offer.sql'));
+ await psql(deploymentSql('migrations/20261226_shift_privacy.sql'));
  checks.push('Reconstructed schema and full deployment migration sequence applied on native PostgreSQL');
  // Exercise the exporter against real pg_dump, not the historical app.sql source.
  schemaExportWork=fs.mkdtempSync(path.join(os.tmpdir(),'jd-live-schema-'));
@@ -317,10 +318,17 @@ try {
  const annualContract=(await success('/company_contracts?registration_request_id=eq.'+onboarding.request_id,service))[0];assert.equal(annualContract.monthly_gross_cents,3025);assert.equal(annualContract.auto_renew,true);assert.equal(annualContract.vat_bps,2100);assert.equal(annualContract.contract_status,'pending_signature');
  const annualProfile=(await success('/subscription_billing_profiles?company_id=eq.'+pending.company_id,service))[0];assert.equal(annualProfile.enabled,false);
  const approvedShift={...shiftStart,request_id:randomUUID(),shift_id:randomUUID(),odometer:218345};
+ const fleetPoint=()=>psql('SELECT security_update_driver_fleet_location((SELECT user_id FROM drivers WHERE company_id='+Number(pending.company_id)+'),true,true,50.8,4.3,8,clock_timestamp());');
+ await assert.rejects(fleetPoint(),/23514/);
  const openApprovedShift=await onboardingApi('/next_api/drivers/shifts','POST',approvedShift,onboardedDriverCookie);
  assert.equal(openApprovedShift.status,200,JSON.stringify(openApprovedShift.data));
+ await fleetPoint();
  const closedApprovedShift=await onboardingApi('/next_api/drivers/shifts','POST',{...approvedShift,request_id:randomUUID(),action:'end',expected_version:1,odometer:218346},onboardedDriverCookie);
  assert.equal(closedApprovedShift.status,200,JSON.stringify(closedApprovedShift.data));
+ await assert.rejects(fleetPoint(),/23514/);
+ const clearedPoint=(await success('/driver_fleet_locations?company_id=eq.'+pending.company_id,service))[0];
+ assert.equal(clearedPoint.latitude,null);assert.equal(clearedPoint.longitude,null);assert.equal(clearedPoint.sharing_enabled,false);
+ checks.push('Fleet GPS is refused outside verified shifts and erased at shift close');
  assert.equal((await success('/invoice_service_activation?company_id=eq.'+pending.company_id,service))[0].paid_at,null);
  checks.push('An approved public registration can start and close a shift before contract signature and first invoice payment');
  const ownerLogin=approvedOwnerLogin;const onboardingCookie=ownerLogin.response.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ');

@@ -32,5 +32,5 @@ export default function FleetLocation({owner, registerStop, compact=false, onLoc
     return () => {registerStop(null); void stop();};
   }, [owner, registerStop, onLocation]);
   if(compact)return null;
-  return <Text accessibilityRole="text" accessibilityLabel={`${status}. مشاركة أثناء الجلسة بإذن الهاتف. يُحفظ آخر موقع فقط؛ الشركة ترى سائقيها والإدارة ترى الجميع. مشاركة الخلفية متاحة أثناء رحلة نشطة فقط وتحتاج قبول الجهاز.`} style={{color:'#a6b5c4',fontSize:12,textAlign:'right',lineHeight:20}}>{status} · أثناء الجلسة · للشركة والإدارة · آخر موقع فقط</Text>;
+  return <Text accessibilityRole="text" accessibilityLabel={`${status}. مشاركة أثناء الوردية النشطة بإذن الهاتف. يُحفظ آخر موقع فقط؛ الشركة ترى سائقيها والإدارة ترى الجميع. مشاركة الخلفية متاحة أثناء رحلة نشطة فقط وتحتاج قبول الجهاز.`} style={{color:'#a6b5c4',fontSize:12,textAlign:'right',lineHeight:20}}>{status} · أثناء الجلسة · للشركة والإدارة · آخر موقع فقط</Text>;
 }

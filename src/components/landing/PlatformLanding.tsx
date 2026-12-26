@@ -49,6 +49,7 @@ export default function PlatformLanding({
   const downloads = downloadCopy[language];
   const rtl = language === "ar";
   const [registration, setRegistration] = useState(startRegistration);
+  useEffect(()=>{if(/^#invite-[A-F0-9]{12}$/.test(window.location.hash))setRegistration(true)},[]);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -337,7 +338,7 @@ export default function PlatformLanding({
           })}
           <CookiePreferencesButton />
         </div>
-        <small>© {new Date().getFullYear()} JOUW DRIVER</small>
+        <small dir="ltr">© {new Date().getFullYear()} JOUW DRIVER BV · BE0799499833 · Oude Heerweg 2, 9160 Lokeren · <a href="mailto:jouw2023@gmail.com">jouw2023@gmail.com</a> · <a href="tel:+32465555596">+32 465 55 55 96</a></small>
       </footer>
       {registration && (
         <CompanyRegistrationDialog

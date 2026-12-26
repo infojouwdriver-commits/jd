@@ -83,8 +83,9 @@ export async function POST(request: NextRequest) {
   const local = process.env.NODE_ENV !== 'production' && origin === request.nextUrl.origin;
   if ((!sameSiteOrigin && !local) || request.headers.get('x-settlement-consent') !== 'yes') return response(403);
   const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey || process.env.SETTLEMENT_AI_ENABLED !== 'true') return response(503);
+  if (!apiKey || process.env.SETTLEMENT_AI_ENABLED !== 'true' || process.env.SETTLEMENT_PRIVACY_REVIEWED !== 'true') return response(503);
   const type = request.headers.get('content-type')?.split(';')[0] as AllowedType;
+  if (!['text/plain'].includes(type)) return response(415);
   if (!Object.hasOwn(types, type)) return response(415);
   const limit = type === 'text/plain' ? 24_000 : 6_000_000;
   if (Number(request.headers.get('content-length')) > limit) return response(413);
@@ -95,23 +96,10 @@ export async function POST(request: NextRequest) {
     const bytes = await readBounded(request, limit);
     if (!bytes) return response(413);
     if (!bytes.length || !validSignature(type, bytes)) return response(415);
-    let source: Record<string, string>;
-    if (type.startsWith('audio/')) {
-      const multipart = new FormData();
-      multipart.append('file', new Blob([new Uint8Array(bytes)], { type }), 'recording.' + types[type]);
-      multipart.append('model', 'gpt-4o-mini-transcribe');
-      const audio = await fetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: auth, body: multipart, signal: AbortSignal.timeout(30_000) });
-      if (!audio.ok) return response(502);
-      const transcript = z.object({ text: z.string().min(1).max(24000) }).parse(await audio.json());
-      source = { type: 'input_text', text: transcript.text };
-    } else if (type === 'text/plain') {
-      source = { type: 'input_text', text: new TextDecoder('utf-8', { fatal: true }).decode(bytes) };
-    } else {
-      const data = 'data:' + type + ';base64,' + bytes.toString('base64');
-      source = type === 'application/pdf' ?
-        { type: 'input_file', filename: 'statement.pdf', file_data: data } :
-        { type: 'input_image', image_url: data, detail: 'high' };
-    }
+    // Never forward free text, identities, files or recordings. Accept only labelled totals.
+    const lines = new TextDecoder('utf-8', { fatal: true }).decode(bytes).trim().split(/\r?\n/);
+    if (!lines.every(line => /^(?:uber|bolt|heetch|cash|fuel|parking|taximeter|carburant|brandstof|وقود|نقدي)[: ]{1,4}[0-9]{1,6}(?:[.,][0-9]{1,2})? ?€?$/iu.test(line))) return response(422);
+    const source = { type: 'input_text', text: lines.join('\n') };
     const result = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(35_000),
       body: JSON.stringify({

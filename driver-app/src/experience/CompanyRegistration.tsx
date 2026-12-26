@@ -1,3 +1,4 @@
+import {fleetCopy,initialPlan,type FleetPlan} from '../registration/fleet-offer';
 import React, {useEffect, useRef, useState} from 'react';
 import {Alert, Linking, Modal, Pressable, Text} from 'react-native';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
@@ -13,10 +14,7 @@ const steps = [registrationFields[0],registrationFields[2],registrationFields[3]
 const reviewStep = steps.length;
 const englishOffer = {
   title: 'One-year subscription',
-  price: '€50 per month, including 21% VAT',
-  detail: '12 monthly instalments · €600 total. Each instalment is €41.32 excluding VAT plus €8.68 VAT.',
   ack: 'I have reviewed the price and term. I will review and sign the contract from my company account after approval.',
-  note: 'No payment now. Billing starts after approval and signing. The contract does not renew automatically.',
 };
 const passwordField = (name: RegistrationField) => name.endsWith('_password');
 const privateField = (name: RegistrationField) => passwordField(name) || name.includes('_client_');
@@ -41,6 +39,14 @@ export default function CompanyRegistrationScreen({onClose}: {onClose: () => voi
   const [resendAt, setResendAt] = useState(0);
   const [codeSent, setCodeSent] = useState(false);
   const [acknowledged, setAcknowledged] = useState(false);
+  const [rates,setRates]=useState<FleetPlan|null>(null);
+  const [referral,setReferral]=useState('');
+  const quote=fleetCopy(language,rates||initialPlan);
+  useEffect(()=>{
+    let live=true;
+    driverApi.fleetOffer().then(p=>{if(live&&p?.id){setRates(p);setAcknowledged(false)}}).catch(()=>{});
+    return ()=>{live=false};
+  },[]);
   const [busy, setBusy] = useState<'code' | 'submit' | null>(null);
   const [uncertain, setUncertain] = useState(false);
   const [receipt, setReceipt] = useState<CompanyRegistrationReceipt | null>(null);
@@ -153,7 +159,8 @@ export default function CompanyRegistrationScreen({onClose}: {onClose: () => voi
       return;
     }
     if (!submitted.current && (!validate(true) || !acknowledged || !/^\d{6}$/.test(emailCode))) return;
-    const body = submitted.current ?? {...draft(), email_code: emailCode};
+    if(!rates)return;
+    const body = submitted.current ?? {...draft(),plan_id:rates.id,activation_quote:rates.activation-rates.discount,referral:referral.trim().toUpperCase(),email_code:emailCode};
     submitted.current = body;
     inFlight.current = true;
     setBusy('submit');
@@ -250,9 +257,12 @@ export default function CompanyRegistrationScreen({onClose}: {onClose: () => voi
             </Card>
             <Card>
               <Label bold>{offer.title}</Label>
-              <Label bold>{offer.price}</Label>
-              <Label muted size={14}>{offer.detail}</Label>
-              <Label muted size={14}>{offer.note}</Label>
+              {rates?<><Label bold>{quote.setup} · {quote.a}</Label>
+              <Label muted>{quote.base} · {quote.m} / {{ar:'شهر',fr:'mois',nl:'maand',en:'month'}[language]}</Label>
+              <Label muted>{quote.extra} · {quote.d}</Label><Label muted>{quote.car} · {quote.v}</Label>
+              <Label muted>{quote.tax}</Label><Label muted>{quote.total}</Label><Label muted>{quote.term}</Label>
+              <Label muted>{quote.how}</Label><Field label={quote.code} value={referral} editable={!busy&&!uncertain} onChangeText={setReferral} maxLength={12}/>
+              </>:<Label>{API_ORIGIN}/register-company</Label>}
               <Pressable accessibilityRole="checkbox" accessibilityLabel={offer.ack}
                 accessibilityState={{checked: acknowledged, disabled: !!busy || uncertain}}
                 disabled={!!busy || uncertain} onPress={() => setAcknowledged(value => !value)}>
@@ -280,7 +290,7 @@ export default function CompanyRegistrationScreen({onClose}: {onClose: () => voi
           </>}
           {!!message && <Notice error>{message}</Notice>}
           <Button label={step < reviewStep ? t.next : uncertain ? t.retry : t.submit} icon="arrow-forward" busy={busy === 'submit'}
-            disabled={!!busy || lookupBusy || (step === reviewStep && !uncertain && (!acknowledged || emailCode.length !== 6))}
+            disabled={!!busy || lookupBusy || (step === reviewStep && !uncertain && (!rates || !acknowledged || emailCode.length !== 6))}
             onPress={() => void advance()}/>
           {step > 0 && <Button secondary label={t.back} disabled={!!busy || uncertain}
             onPress={() => {setMessage(''); setInvalid([]); setStep(step - 1);}}/>}

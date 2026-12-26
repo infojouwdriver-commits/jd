@@ -170,6 +170,7 @@ export function SettlementStudioImport({ locale, mode, form, onChange }: {
   if (mode === 'manual') return null;
   const localFile = file && /\.(csv|xlsx|txt)$/i.test(file.name);
   const group = groups[active];
+  const localOnly = {ar:'استخدم النص أو ملف CSV أو XLSX أو TXT للمعالجة المحلية.',nl:'Gebruik tekst, CSV, XLSX of TXT voor lokale verwerking.',fr:'Utilisez du texte, CSV, XLSX ou TXT pour un traitement local.',en:'Use text, CSV, XLSX or TXT for local processing.'};
   return <section className="studio-import">
     {mode === 'text' ? <label>{t('text')}<textarea className="studio-field" rows={5} maxLength={7000} disabled={busy} value={text} placeholder={t('textHint')} onChange={event => setText(event.target.value)} /></label> :
       <label className="studio-upload"><Upload size={19} aria-hidden /> {t(mode)}<input type="file" disabled={busy || recording}
@@ -181,7 +182,8 @@ export function SettlementStudioImport({ locale, mode, form, onChange }: {
     {mode === 'audio' && <button type="button" className="studio-button" disabled={busy} onClick={() => recording ? recorder.current?.stop() : void startRecording()}>
       <Mic size={17} aria-hidden /> {t(recording ? 'stop' : 'record')}
     </button>}
-    {(!localFile || mode === 'text') && <label className="studio-check"><input type="checkbox" checked={consent} disabled={busy} onChange={event => setConsent(event.target.checked)} />{t('consent')}</label>}
+    {mode !== 'text' && !localFile && <p role="status">{localOnly[locale]}</p>}
+    {mode === 'text' && process.env.NEXT_PUBLIC_SETTLEMENT_TEXT_AI === 'true' && <label className="studio-check"><input type="checkbox" checked={consent} disabled={busy} onChange={event => setConsent(event.target.checked)} />{t('consent')}</label>}
     <button className="studio-button studio-primary" type="button" disabled={busy || recording || (mode === 'text' ? !text.trim() : !file || (!localFile && !consent))} onClick={() => void extract()}>
       <ArrowDownToLine size={17} aria-hidden /> {t(busy ? 'processing' : 'process')}
     </button>

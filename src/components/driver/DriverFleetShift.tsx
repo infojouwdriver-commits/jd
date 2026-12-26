@@ -8,9 +8,9 @@ import { registerFleetSharingStopper } from '@/lib/fleet-sharing-runtime';
 import { LocateFixed, WifiOff } from 'lucide-react';
 
 const copy = {
-  ar: { active: 'موقعك مشترك مع الشركة والإدارة', inactive: 'مشاركة الموقع: بانتظار GPS أو الإذن', failed: 'تعذّر تحديث الموقع.', accuracy: 'يلزم موقع GPS أحدث وأدق.', privacy: 'مشاركة تلقائية أثناء تسجيل الدخول، بإذن الموقع. الشركة ترى سائقيها والإدارة ترى الجميع. يُحفظ آخر موقع فقط ويُمسح عند تسجيل الخروج.' },
-  fr: { active: 'Position partagée avec votre société et l’administration', inactive: 'Partage : GPS ou autorisation en attente', failed: 'Position non actualisée.', accuracy: 'Une position GPS récente et plus précise est requise.', privacy: 'Partage automatique pendant la connexion, avec autorisation de localisation. Votre société voit ses chauffeurs et l’administration voit tous les chauffeurs. Seule la dernière position est conservée et effacée à la déconnexion.' },
-  nl: { active: 'Locatie gedeeld met uw bedrijf en de administratie', inactive: 'Delen: wacht op GPS of toestemming', failed: 'Locatie niet bijgewerkt.', accuracy: 'Een recentere en nauwkeurigere GPS-locatie is nodig.', privacy: 'Automatisch delen tijdens het inloggen, met locatietoestemming. Uw bedrijf ziet zijn chauffeurs en de administratie ziet iedereen. Alleen de laatste locatie wordt bewaard en bij uitloggen gewist.' },
+  ar: { active: 'موقعك مشترك مع الشركة والإدارة', inactive: 'مشاركة الموقع: بانتظار GPS أو الإذن', failed: 'تعذّر تحديث الموقع.', accuracy: 'يلزم موقع GPS أحدث وأدق.', privacy: 'مشاركة أثناء وردية نشطة خارج الاستراحة، بإذن الموقع. الشركة ترى سائقيها والإدارة ترى الجميع. يُحفظ آخر موقع فقط ويُمسح عند تسجيل الخروج.' },
+  fr: { active: 'Position partagée avec votre société et l’administration', inactive: 'Partage : GPS ou autorisation en attente', failed: 'Position non actualisée.', accuracy: 'Une position GPS récente et plus précise est requise.', privacy: 'Partage pendant un service actif, hors pauses, avec autorisation de localisation. Votre société voit ses chauffeurs et l’administration voit tous les chauffeurs. Seule la dernière position est conservée et effacée à la déconnexion.' },
+  nl: { active: 'Locatie gedeeld met uw bedrijf en de administratie', inactive: 'Delen: wacht op GPS of toestemming', failed: 'Locatie niet bijgewerkt.', accuracy: 'Een recentere en nauwkeurigere GPS-locatie is nodig.', privacy: 'Delen tijdens een actieve dienst buiten pauzes, met locatietoestemming. Uw bedrijf ziet zijn chauffeurs en de administratie ziet iedereen. Alleen de laatste locatie wordt bewaard en bij uitloggen gewist.' },
 };
 
 export default function DriverFleetShift({ language }: { language: 'ar' | 'fr' | 'nl' }) {
@@ -63,8 +63,23 @@ export default function DriverFleetShift({ language }: { language: 'ar' | 'fr' |
   useEffect(() => registerFleetSharingStopper(stopRuntime), [stopRuntime]);
 
   useEffect(() => {
-    beginWatch();
-    return () => { void stopRuntime(); };
+    let closed=false,checking=false;
+    const sync=async()=>{
+      if(checking||closed)return;
+      checking=true;
+      let permitted=false;
+      try{
+        const {active:shift}=await api.get<{active:null|{ended_at:string|null;work_status:string}}>('/drivers/shifts');
+        permitted=!!shift&&!shift.ended_at&&['available','driving_empty','with_passenger'].includes(shift.work_status);
+      }catch{permitted=false}
+      finally{checking=false}
+      if(closed)return;
+      if(permitted&&!activeRef.current)beginWatch();
+      if(!permitted&&activeRef.current){setActive(false);lastSent.current=null;void stopRuntime()}
+    };
+    void sync();
+    const timer=setInterval(sync,30000);
+    return () => {closed=true;clearInterval(timer);void stopRuntime()};
   }, [beginWatch, stopRuntime]);
 
   return <section data-testid="fleet-sharing-indicator" className="dp-text-soft mx-4 mb-2 flex flex-wrap items-center gap-1.5 text-[10px]" title={words.privacy} aria-label={words.privacy}>

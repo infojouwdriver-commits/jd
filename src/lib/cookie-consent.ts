@@ -2,6 +2,11 @@ export const COOKIE_CONSENT_KEY = 'gdpr_cookie_consent';
 export const COOKIE_CONSENT_VERSION = '1.0';
 export const COOKIE_PREFERENCES_EVENT = 'open-cookie-preferences';
 
+const validAge=(timestamp:string)=>{
+ const age=Date.now()-Date.parse(timestamp);
+ return age>=0 && age<180*86400000;
+};
+
 export interface CookieConsent {
   version: string;
   timestamp: string;
@@ -15,7 +20,7 @@ export function parseCookieConsent(value: string | null): CookieConsent | null {
   try {
     const consent = JSON.parse(value);
     if (consent?.version !== COOKIE_CONSENT_VERSION ||
-        typeof consent.timestamp !== 'string' || !Number.isFinite(Date.parse(consent.timestamp)) ||
+        typeof consent.timestamp !== 'string' || !validAge(consent.timestamp) ||
         !consent.categories || Array.isArray(consent.categories) ||
         consent.categories.essential !== true ||
         Object.values(consent.categories).some(value => typeof value !== 'boolean')) return null;
@@ -25,7 +30,7 @@ export function parseCookieConsent(value: string | null): CookieConsent | null {
 
 export function readCookieConsent(): CookieConsent | null {
   if (typeof window === 'undefined') return null;
-  const candidates: CookieConsent[] = sessionConsent ? [sessionConsent] : [];
+  const candidates: CookieConsent[] = sessionConsent && validAge(sessionConsent.timestamp) ? [sessionConsent] : [];
   try {
     const consent = parseCookieConsent(window.localStorage.getItem(COOKIE_CONSENT_KEY));
     if (consent) candidates.push(consent);
