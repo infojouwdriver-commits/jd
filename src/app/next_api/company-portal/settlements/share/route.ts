@@ -11,7 +11,9 @@ const input = z.object({
   reportId: z.uuid(), version: z.number().int().positive().max(100000),
   locale: z.enum(['ar', 'fr', 'nl']),
   email: z.email().max(254).optional(),
-});
+  confirmedEmail: z.email().max(254).optional(),
+  revoke: z.literal(true).optional(),
+}).strict().refine(v => v.email === v.confirmedEmail && !(v.email && v.revoke));
 
 export const POST = requestMiddleware(async (request, context) => {
   try {
@@ -28,6 +30,15 @@ export const POST = requestMiddleware(async (request, context) => {
       .eq('company_id', companyId).eq('report_id', data.reportId).eq('version', data.version).in('status', ['approved', 'paid']).maybeSingle();
     if (result.error) throw result.error;
     if (!result.data) return createErrorResponse({ status: 404, errorMessage: 'Settlement unavailable' });
+    const key = { company_id: companyId, report_id: data.reportId, version: data.version };
+    if (data.revoke) {
+      const revoked = await client.from('settlement_share_revocations').insert({ ...key, actor });
+      if (revoked.error && revoked.error.code !== '23505') throw revoked.error;
+      return createSuccessResponse({ revoked: true });
+    }
+    const blocked = await client.from('settlement_share_revocations').select('version').match(key).maybeSingle();
+    if (blocked.error) throw blocked.error;
+    if (blocked.data) return createErrorResponse({ status: 409, errorMessage: 'Sharing revoked for this version' });
     const url = 'https://app.jouww.com/documents/settlements/' + signSettlementShare(
       [companyId, data.reportId, data.version, data.locale], process.env.DATA_ENCRYPTION_KEY ?? '',
     );

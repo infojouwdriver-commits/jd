@@ -71,6 +71,7 @@ try {
  await psql(deploymentSql('migrations/20261203_driver_settlement_studio.sql'));
  await psql(deploymentSql('migrations/20261226_fleet_offer.sql'));
  await psql(deploymentSql('migrations/20261226_shift_privacy.sql'));
+ await psql(deploymentSql('migrations/20261226_settlement_privacy.sql'));
  checks.push('Reconstructed schema and full deployment migration sequence applied on native PostgreSQL');
  // Exercise the exporter against real pg_dump, not the historical app.sql source.
  schemaExportWork=fs.mkdtempSync(path.join(os.tmpdir(),'jd-live-schema-'));
@@ -303,6 +304,7 @@ try {
  onboarding.email_code='123456';
  const emailCodeHash=await bcrypt.hash(onboarding.email_code,4);
  await psql(`INSERT INTO user_passcode(pass_object,security_purpose,passcode,valid_until,revoked,retry_count) VALUES ('onboarding@example.invalid','company-registration:${onboarding.request_id}','${emailCodeHash}',clock_timestamp()+interval '3 minutes',false,0);`);
+ assert.equal((await onboardingApi('/next_api/company-registrations','POST',{...onboarding,plan_id:undefined,activation_quote:undefined})).status,409);
  const onboarded=await onboardingApi('/next_api/company-registrations','POST',onboarding);assert.equal(onboarded.status,201,'Native public onboarding must persist atomically');assert.equal(onboarded.data.data.status,'pending');
  const pending=(await success('/company_registrations?request_id=eq.'+onboarding.request_id,service))[0];assert.equal(pending.status,'pending');assert.ok(pending.email_verified_at);assert.equal((await success('/user_passcode?pass_object=eq.onboarding@example.invalid',service))[0].revoked,true);
  const pendingCompany=(await success('/companies?id=eq.'+pending.company_id,service))[0];assert.equal(pendingCompany.subscription_status,'pending_approval');assert.match(pendingCompany.chiron_test_client_secret,/^enc:v1:/);assert.match(pendingCompany.chiron_prod_client_secret,/^enc:v1:/);
@@ -388,11 +390,18 @@ try {
  const studioApproved=await appApi(studioPath,'POST',{reportId:studioSave.reportId,requestId:randomUUID(),expected:1,command:'approve'},companyCookie);
  assert.equal(studioApproved.status,200);assert.equal(studioApproved.data.data.status,'approved');
  const studioMailPath='/next_api/company-portal/settlements/share?company_id='+newCompanyId;
+ const sharePayload={reportId:studioSave.reportId,version:2,locale:'fr'};
+ assert.equal((await appApi(studioMailPath,'POST',{...sharePayload,email:'unconfirmed@example.invalid'},companyCookie)).status,400);
+ assert.equal((await appApi(studioMailPath,'POST',{...sharePayload,revoke:true},cookie)).status,403);
  const studioShare=await appApi(studioMailPath,'POST',{reportId:studioSave.reportId,version:2,locale:'fr'},companyCookie);
  assert.equal(studioShare.status,200);
  const studioDocument=await fetch(appBase+new URL(studioShare.data.data.url).pathname,{redirect:'error',signal:AbortSignal.timeout(10000)});
  assert.equal(studioDocument.status,200);assert.match(studioDocument.headers.get('cache-control'),/no-store/);
  assert.match(await studioDocument.text(),/Synthetic settlement driver/);
+ assert.equal((await appApi(studioMailPath,'POST',{...sharePayload,revoke:true},companyCookie)).status,200);
+ assert.equal((await appApi(studioMailPath,'POST',sharePayload,companyCookie)).status,409);
+ const revokedDoc=await fetch(appBase+new URL(studioShare.data.data.url).pathname,{redirect:'error',signal:AbortSignal.timeout(10000)});
+ assert.doesNotMatch(await revokedDoc.text(),/Synthetic settlement driver/);
  assert.equal((await appApi(studioPath,'POST',{reportId:studioSave.reportId,requestId:randomUUID(),expected:2,command:'paid'},companyCookie)).data.data.status,'paid');
  assert.equal((await appApi(studioPath+'&q=Synthetic&start=2026-11-01','GET',undefined,companyCookie)).data.data[0].version,3);
  checks.push('Native settlement API preserves the 1141.57 EUR balance, isolates company history, issues private links and records payment explicitly');

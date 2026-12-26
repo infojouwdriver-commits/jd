@@ -73,14 +73,21 @@ export default function DriverSettlementsPanel({ company, locale, canApprove }: 
     catch { setFault(true); }
     finally { setBusy(false); }
   }
-  async function share(sendEmail: boolean) {
+  const [revoked, setRevoked] = useState('');
+  const revokeLabel = { ar:'إلغاء كل روابط هذه النسخة نهائيًا', fr:'Révoquer définitivement tous les liens de cette version', nl:'Alle links van deze versie definitief intrekken' }[locale];
+  async function share(sendEmail: boolean, revoke = false) {
     if (!open || busy) return;
+    const recipient = email.trim();
+    const preview = [company.name, open.form.driver, [open.form.start, open.form.end].join(' – '), 'V' + open.version];
+    if (sendEmail && !window.confirm([t('emailReport'), ...preview, t('recipient'), recipient].join('\n'))) return;
+    if (revoke && !window.confirm([revokeLabel, ...preview].join('\n'))) return;
     setBusy(true); setFault(false); setDelivered(false);
     try {
       const result = await api.post<{ url?: string; accepted?: boolean }>(
         '/company-portal/settlements/share?company_id=' + company.id,
-        { reportId: open.report_id, version: open.version, locale, ...(sendEmail ? { email: email.trim() } : {}) },
+        { reportId: open.report_id, version: open.version, locale, ...(sendEmail ? { email: recipient, confirmedEmail: recipient } : revoke ? { revoke: true } : {}) },
       );
+      if (revoke) { setLink(''); setRevoked(open.report_id + '/' + open.version); return; }
       if (result.url) setLink(result.url);
       if (result.accepted) setDelivered(true);
       else if (sendEmail) setFault(true);
@@ -164,8 +171,10 @@ export default function DriverSettlementsPanel({ company, locale, canApprove }: 
         <Input id="settlement-mail" type="email" value={email} required maxLength={254} onChange={event => setEmail(event.target.value)} />
         <p>{t('temporaryFormats')}</p>
         <div className="flex flex-wrap gap-2">
+          {revoked === open.report_id + '/' + open.version ? <p role="status">{{ar:'أُلغيت الروابط',fr:'Liens révoqués',nl:'Links ingetrokken'}[locale]}</p> : <>
           <Button type="submit" disabled={busy || !email.trim()}>{t('emailReport')}</Button>
           <Button type="button" disabled={busy} variant="outline" onClick={() => void share(false)}>{t('temporaryLink')}</Button>
+          <Button type="button" disabled={busy} variant="outline" onClick={() => void share(false,true)}>{revokeLabel}</Button></>}
         </div>
         {link && <Input aria-label={t('temporaryLink')} dir="ltr" readOnly value={link} onFocus={event => event.target.select()} />}
         {delivered && <p role="status">{t('mailAccepted')}</p>}

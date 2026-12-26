@@ -90,7 +90,7 @@ BEGIN
  IF p_data->>'subscription_offer' IS DISTINCT FROM 'annual-50-v1' OR p_data->>'subscription_acknowledged' IS DISTINCT FROM 'true' THEN RAISE EXCEPTION 'Subscription offer acknowledgement required' USING ERRCODE='22023';END IF;
  result=security_submit_company_registration(p_request,p_fingerprint,p_data);
  IF EXISTS(SELECT FROM company_registrations WHERE request_id=p_request AND offer_acknowledged_at IS NOT NULL) THEN RETURN result;END IF;
- IF p_data->>'plan_id' IS NOT NULL THEN
+ IF p_data->>'plan_id' IS NULL THEN RAISE EXCEPTION 'Offer required' USING ERRCODE='22023'; ELSE
   SELECT * INTO rate FROM fleet_rates ORDER BY id DESC LIMIT 1;
   IF rate.until IS NULL OR rate.until<(now() AT TIME ZONE 'Europe/Brussels')::date THEN rate.discount=0;END IF;
   IF rate.id IS DISTINCT FROM (p_data->>'plan_id')::int OR rate.activation-rate.discount IS DISTINCT FROM (p_data->>'activation_quote')::int THEN RAISE EXCEPTION 'Offer changed' USING ERRCODE='40001';END IF;

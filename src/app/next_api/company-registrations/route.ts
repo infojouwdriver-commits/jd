@@ -17,6 +17,7 @@ import {consumeRateLimit} from '@/lib/rate-limit';
 export const POST=requestMiddleware(async request=>{
  const parsed=webCompanyRegistrationSchema.safeParse(await validateRequestBody(request));
  if(!parsed.success)return createErrorResponse({status:400,errorMessage:'Check the registration fields'});
+ if(parsed.data.plan_id==null || parsed.data.activation_quote==null)return createErrorResponse({status:409,errorCode:'OFFER_CHANGED',errorMessage:'Update the app and confirm the current offer'});
  const identity=parsed.data.company_password === '' ? await companySocialIdentity(request.cookies.get(companySocialProofCookie)?.value) : null;
  if (parsed.data.company_password === '' && (!identity || identity.email !== parsed.data.company_email)) {
   return createErrorResponse({status:403,errorCode:'COMPANY_IDENTITY_EXPIRED',errorMessage:'Reconnect your company sign-in'});
