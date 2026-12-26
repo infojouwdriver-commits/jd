@@ -1516,6 +1516,11 @@ Links target the working tree, so line positions can move after changes.
 - `"schema".security_guard_contract_profile()` — [L238](../migrations/20261226_fleet_offer.sql#L238)
 - `"schema".security_fleet_start()` — [L248](../migrations/20261226_fleet_offer.sql#L248)
 
+## [migrations/20261226_settlement_privacy.sql](../migrations/20261226_settlement_privacy.sql)
+
+- `20261226_settlement_privacy.sql` — [source](../migrations/20261226_settlement_privacy.sql#)
+- `"schema".settlement_share_revocations` — [L2](../migrations/20261226_settlement_privacy.sql#L2)
+
 ## [migrations/20261226_shift_privacy.sql](../migrations/20261226_shift_privacy.sql)
 
 - `20261226_shift_privacy.sql` — [source](../migrations/20261226_shift_privacy.sql#)
@@ -2834,7 +2839,7 @@ Links target the working tree, so line positions can move after changes.
 
 - `share/route.ts` — [L1](../src/app/next_api/company-portal/settlements/share/route.ts#L1)
 - `input` — [L10](../src/app/next_api/company-portal/settlements/share/route.ts#L10)
-- `POST` — [L16](../src/app/next_api/company-portal/settlements/share/route.ts#L16)
+- `POST` — [L18](../src/app/next_api/company-portal/settlements/share/route.ts#L18)
 
 ## [src/app/next_api/company-portal/staff/route.ts](../src/app/next_api/company-portal/staff/route.ts)
 
@@ -2872,9 +2877,9 @@ Links target the working tree, so line positions can move after changes.
 
 - `company-registrations/route.ts` — [L1](../src/app/next_api/company-registrations/route.ts#L1)
 - `POST` — [L17](../src/app/next_api/company-registrations/route.ts#L17)
-- `GET` — [L42](../src/app/next_api/company-registrations/route.ts#L42)
-- `review` — [L49](../src/app/next_api/company-registrations/route.ts#L49)
-- `PUT` — [L50](../src/app/next_api/company-registrations/route.ts#L50)
+- `GET` — [L43](../src/app/next_api/company-registrations/route.ts#L43)
+- `review` — [L50](../src/app/next_api/company-registrations/route.ts#L50)
+- `PUT` — [L51](../src/app/next_api/company-registrations/route.ts#L51)
 
 ## [src/app/next_api/company-registrations/service/route.ts](../src/app/next_api/company-registrations/service/route.ts)
 
@@ -3777,8 +3782,8 @@ Links target the working tree, so line positions can move after changes.
 - `choose()` — [L52](../src/components/company/DriverSettlementsPanel.tsx#L52)
 - `send()` — [L57](../src/components/company/DriverSettlementsPanel.tsx#L57)
 - `status()` — [L69](../src/components/company/DriverSettlementsPanel.tsx#L69)
-- `share()` — [L76](../src/components/company/DriverSettlementsPanel.tsx#L76)
-- `downloadGroup()` — [L90](../src/components/company/DriverSettlementsPanel.tsx#L90)
+- `share()` — [L78](../src/components/company/DriverSettlementsPanel.tsx#L78)
+- `downloadGroup()` — [L97](../src/components/company/DriverSettlementsPanel.tsx#L97)
 
 ## [src/components/company/DriversTab.tsx](../src/components/company/DriversTab.tsx)
 
@@ -5314,9 +5319,9 @@ Links target the working tree, so line positions can move after changes.
 ## [src/lib/contract-billing.ts](../src/lib/contract-billing.ts)
 
 - `contract-billing.ts` — [L1](../src/lib/contract-billing.ts#L1)
-- `command` — [L5](../src/lib/contract-billing.ts#L5)
-- `contractBillingGET` — [L9](../src/lib/contract-billing.ts#L9)
-- `contractBillingPOST` — [L21](../src/lib/contract-billing.ts#L21)
+- `command` — [L6](../src/lib/contract-billing.ts#L6)
+- `contractBillingGET` — [L10](../src/lib/contract-billing.ts#L10)
+- `contractBillingPOST` — [L28](../src/lib/contract-billing.ts#L28)
 
 ## [src/lib/contract-document-style.ts](../src/lib/contract-document-style.ts)
 
