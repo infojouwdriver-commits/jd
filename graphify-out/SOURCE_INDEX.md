@@ -4013,10 +4013,10 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/landing/PlatformLanding.tsx](../src/components/landing/PlatformLanding.tsx)
 
 - `PlatformLanding.tsx` — [L1](../src/components/landing/PlatformLanding.tsx#L1)
-- `downloadCopy` — [L29](../src/components/landing/PlatformLanding.tsx#L29)
-- `PlatformLanding()` — [L35](../src/components/landing/PlatformLanding.tsx#L35)
-- `openRegistration()` — [L73](../src/components/landing/PlatformLanding.tsx#L73)
-- `closeRegistration()` — [L87](../src/components/landing/PlatformLanding.tsx#L87)
+- `downloadCopy` — [L31](../src/components/landing/PlatformLanding.tsx#L31)
+- `PlatformLanding()` — [L37](../src/components/landing/PlatformLanding.tsx#L37)
+- `openRegistration()` — [L75](../src/components/landing/PlatformLanding.tsx#L75)
+- `closeRegistration()` — [L89](../src/components/landing/PlatformLanding.tsx#L89)
 
 ## [src/components/landing/SettlementStudioImport.tsx](../src/components/landing/SettlementStudioImport.tsx)
 
