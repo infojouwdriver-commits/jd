@@ -38,6 +38,7 @@ export default function CompanyRegistrationDialog({open,onClose,social}:{open:bo
  const {language}=useLanguage(),t=registrationCopy[language],w=webSteps[language],offer=subscriptionOfferCopy[language],rtl=language==='ar';const titles=[t.steps[0],t.steps[2],t.steps[3],t.steps[4]];const [useEmail,setUseEmail]=useState(false);const verifiedEmail=useEmail?undefined:social?.email;const [acknowledged,setAcknowledged]=useState(false);const [step,setStep]=useState(0),[values,setValues]=useState(()=>({...blank(),company_email:verifiedEmail??''})),[errors,setErrors]=useState<Record<string,string>>({}),[error,setError]=useState(''),[busy,setBusy]=useState(false),[uncertain,setUncertain]=useState(false),[discard,setDiscard]=useState(false),[receipt,setReceipt]=useState<{request_id:string;status:string}|null>(null);const [requestId]=useState(()=>crypto.randomUUID());const form=useRef<HTMLFormElement>(null),heading=useRef<HTMLHeadingElement>(null),flight=useRef(false),sent=useRef<CompanyRegistration|null>(null),alive=useRef(true);
  const plan=useFleetPlan(),pricing=fleetCopy(language,plan);
  const [referral,setReferral]=useState('');
+ useEffect(()=>{setAcknowledged(false)},[plan.id,plan.discount]);
  const m=minimalRegistrationCopy[language];
  const [sameCompanyPhone,setSameCompanyPhone]=useState(false);
  const [showChiron,setShowChiron]=useState(false);
