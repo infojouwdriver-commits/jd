@@ -1490,6 +1490,18 @@ Links target the working tree, so line positions can move after changes.
 - `"schema".driver_settlement_list()` — [L73](../migrations/20261203_driver_settlement_studio.sql#L73)
 - `"schema".security_reserve_mail()` — [L95](../migrations/20261203_driver_settlement_studio.sql#L95)
 
+## [migrations/20261226_fleet_offer.sql](../migrations/20261226_fleet_offer.sql)
+
+- `20261226_fleet_offer.sql` — [source](../migrations/20261226_fleet_offer.sql#)
+- `"schema".fleet_rates` — [L3](../migrations/20261226_fleet_offer.sql#L3)
+- `"schema".fleet_terms` — [L15](../migrations/20261226_fleet_offer.sql#L15)
+- `"schema".fleet_notices` — [L20](../migrations/20261226_fleet_offer.sql#L20)
+- `"schema".fleet_rewards` — [L24](../migrations/20261226_fleet_offer.sql#L24)
+- `"schema".security_fleet_notice()` — [L29](../migrations/20261226_fleet_offer.sql#L29)
+- `"schema".security_submit_company_subscription()` — [L70](../migrations/20261226_fleet_offer.sql#L70)
+- `"schema".security_review_company_subscription()` — [L92](../migrations/20261226_fleet_offer.sql#L92)
+- `"schema".security_prepare_subscription_invoice()` — [L123](../migrations/20261226_fleet_offer.sql#L123)
+
 ## [mobile/config.mjs](../mobile/config.mjs)
 
 - `config.mjs` — [L1](../mobile/config.mjs#L1)
@@ -2818,13 +2830,25 @@ Links target the working tree, so line positions can move after changes.
 - `unavailable()` — [L10](../src/app/next_api/company-registrations/company-lookup/route.ts#L10)
 - `POST` — [L14](../src/app/next_api/company-registrations/company-lookup/route.ts#L14)
 
+## [src/app/next_api/company-registrations/pricing/route.ts](../src/app/next_api/company-registrations/pricing/route.ts)
+
+- `company-registrations/pricing/route.ts` — [L1](../src/app/next_api/company-registrations/pricing/route.ts#L1)
+- `dynamic` — [L7](../src/app/next_api/company-registrations/pricing/route.ts#L7)
+- `failure()` — [L8](../src/app/next_api/company-registrations/pricing/route.ts#L8)
+- `db()` — [L9](../src/app/next_api/company-registrations/pricing/route.ts#L9)
+- `GET` — [L10](../src/app/next_api/company-registrations/pricing/route.ts#L10)
+- `cents` — [L18](../src/app/next_api/company-registrations/pricing/route.ts#L18)
+- `edit` — [L19](../src/app/next_api/company-registrations/pricing/route.ts#L19)
+- `notice` — [L20](../src/app/next_api/company-registrations/pricing/route.ts#L20)
+- `POST` — [L21](../src/app/next_api/company-registrations/pricing/route.ts#L21)
+
 ## [src/app/next_api/company-registrations/route.ts](../src/app/next_api/company-registrations/route.ts)
 
 - `company-registrations/route.ts` — [L1](../src/app/next_api/company-registrations/route.ts#L1)
-- `POST` — [L16](../src/app/next_api/company-registrations/route.ts#L16)
-- `GET` — [L41](../src/app/next_api/company-registrations/route.ts#L41)
-- `review` — [L48](../src/app/next_api/company-registrations/route.ts#L48)
-- `PUT` — [L49](../src/app/next_api/company-registrations/route.ts#L49)
+- `POST` — [L17](../src/app/next_api/company-registrations/route.ts#L17)
+- `GET` — [L42](../src/app/next_api/company-registrations/route.ts#L42)
+- `review` — [L49](../src/app/next_api/company-registrations/route.ts#L49)
+- `PUT` — [L50](../src/app/next_api/company-registrations/route.ts#L50)
 
 ## [src/app/next_api/company-registrations/service/route.ts](../src/app/next_api/company-registrations/service/route.ts)
 
@@ -4013,10 +4037,10 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/landing/PlatformLanding.tsx](../src/components/landing/PlatformLanding.tsx)
 
 - `PlatformLanding.tsx` — [L1](../src/components/landing/PlatformLanding.tsx#L1)
-- `downloadCopy` — [L31](../src/components/landing/PlatformLanding.tsx#L31)
-- `PlatformLanding()` — [L37](../src/components/landing/PlatformLanding.tsx#L37)
-- `openRegistration()` — [L75](../src/components/landing/PlatformLanding.tsx#L75)
-- `closeRegistration()` — [L89](../src/components/landing/PlatformLanding.tsx#L89)
+- `downloadCopy` — [L32](../src/components/landing/PlatformLanding.tsx#L32)
+- `PlatformLanding()` — [L38](../src/components/landing/PlatformLanding.tsx#L38)
+- `openRegistration()` — [L77](../src/components/landing/PlatformLanding.tsx#L77)
+- `closeRegistration()` — [L91](../src/components/landing/PlatformLanding.tsx#L91)
 
 ## [src/components/landing/SettlementStudioImport.tsx](../src/components/landing/SettlementStudioImport.tsx)
 
@@ -4153,6 +4177,11 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/landing/settlement-studio.css](../src/components/landing/settlement-studio.css)
 
 - Tracked source; no structural symbols extracted.
+
+## [src/components/landing/useFleetPlan.ts](../src/components/landing/useFleetPlan.ts)
+
+- `useFleetPlan.ts` — [L1](../src/components/landing/useFleetPlan.ts#L1)
+- `useFleetPlan()` — [L4](../src/components/landing/useFleetPlan.ts#L4)
 
 ## [src/components/navigation/ManagementShell.tsx](../src/components/navigation/ManagementShell.tsx)
 
@@ -4340,28 +4369,28 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/registration/CompanyRegistrationApprovals.tsx](../src/components/registration/CompanyRegistrationApprovals.tsx)
 
 - `CompanyRegistrationApprovals.tsx` — [L1](../src/components/registration/CompanyRegistrationApprovals.tsx#L1)
-- `Request` — [L11](../src/components/registration/CompanyRegistrationApprovals.tsx#L11)
-- `statusText` — [L12](../src/components/registration/CompanyRegistrationApprovals.tsx#L12)
-- `serviceStates` — [L13](../src/components/registration/CompanyRegistrationApprovals.tsx#L13)
-- `CompanyServiceActions()` — [L24](../src/components/registration/CompanyRegistrationApprovals.tsx#L24)
-- `check()` — [L26](../src/components/registration/CompanyRegistrationApprovals.tsx#L26)
-- `CompanyRegistrationApprovals()` — [L47](../src/components/registration/CompanyRegistrationApprovals.tsx#L47)
-- `review()` — [L51](../src/components/registration/CompanyRegistrationApprovals.tsx#L51)
+- `Request` — [L12](../src/components/registration/CompanyRegistrationApprovals.tsx#L12)
+- `statusText` — [L13](../src/components/registration/CompanyRegistrationApprovals.tsx#L13)
+- `serviceStates` — [L14](../src/components/registration/CompanyRegistrationApprovals.tsx#L14)
+- `CompanyServiceActions()` — [L25](../src/components/registration/CompanyRegistrationApprovals.tsx#L25)
+- `check()` — [L27](../src/components/registration/CompanyRegistrationApprovals.tsx#L27)
+- `CompanyRegistrationApprovals()` — [L48](../src/components/registration/CompanyRegistrationApprovals.tsx#L48)
+- `review()` — [L52](../src/components/registration/CompanyRegistrationApprovals.tsx#L52)
 
 ## [src/components/registration/CompanyRegistrationDialog.tsx](../src/components/registration/CompanyRegistrationDialog.tsx)
 
 - `CompanyRegistrationDialog.tsx` — [L1](../src/components/registration/CompanyRegistrationDialog.tsx#L1)
-- `SocialRegistration` — [L21](../src/components/registration/CompanyRegistrationDialog.tsx#L21)
-- `webSteps` — [L22](../src/components/registration/CompanyRegistrationDialog.tsx#L22)
-- `steps` — [L27](../src/components/registration/CompanyRegistrationDialog.tsx#L27)
-- `RegistrationField()` — [L31](../src/components/registration/CompanyRegistrationDialog.tsx#L31)
-- `CompanyRegistrationDialog()` — [L35](../src/components/registration/CompanyRegistrationDialog.tsx#L35)
-- `sendEmailCode()` — [L42](../src/components/registration/CompanyRegistrationDialog.tsx#L42)
-- `close()` — [L48](../src/components/registration/CompanyRegistrationDialog.tsx#L48)
-- `validate()` — [L49](../src/components/registration/CompanyRegistrationDialog.tsx#L49)
-- `submit()` — [L50](../src/components/registration/CompanyRegistrationDialog.tsx#L50)
-- `applyRegistryCompany()` — [L55](../src/components/registration/CompanyRegistrationDialog.tsx#L55)
-- `changeField()` — [L71](../src/components/registration/CompanyRegistrationDialog.tsx#L71)
+- `SocialRegistration` — [L23](../src/components/registration/CompanyRegistrationDialog.tsx#L23)
+- `webSteps` — [L24](../src/components/registration/CompanyRegistrationDialog.tsx#L24)
+- `steps` — [L29](../src/components/registration/CompanyRegistrationDialog.tsx#L29)
+- `RegistrationField()` — [L33](../src/components/registration/CompanyRegistrationDialog.tsx#L33)
+- `CompanyRegistrationDialog()` — [L37](../src/components/registration/CompanyRegistrationDialog.tsx#L37)
+- `sendEmailCode()` — [L47](../src/components/registration/CompanyRegistrationDialog.tsx#L47)
+- `close()` — [L53](../src/components/registration/CompanyRegistrationDialog.tsx#L53)
+- `validate()` — [L54](../src/components/registration/CompanyRegistrationDialog.tsx#L54)
+- `submit()` — [L55](../src/components/registration/CompanyRegistrationDialog.tsx#L55)
+- `applyRegistryCompany()` — [L60](../src/components/registration/CompanyRegistrationDialog.tsx#L60)
+- `changeField()` — [L76](../src/components/registration/CompanyRegistrationDialog.tsx#L76)
 
 ## [src/components/registration/CompanyRegistryLookup.tsx](../src/components/registration/CompanyRegistryLookup.tsx)
 
@@ -4377,6 +4406,13 @@ Links target the working tree, so line positions can move after changes.
 - `CompanySignInOptions.tsx` — [L1](../src/components/registration/CompanySignInOptions.tsx#L1)
 - `captions` — [L7](../src/components/registration/CompanySignInOptions.tsx#L7)
 - `CompanySignInOptions()` — [L13](../src/components/registration/CompanySignInOptions.tsx#L13)
+
+## [src/components/registration/FleetPricingAdmin.tsx](../src/components/registration/FleetPricingAdmin.tsx)
+
+- `FleetPricingAdmin.tsx` — [L1](../src/components/registration/FleetPricingAdmin.tsx#L1)
+- `fields` — [L6](../src/components/registration/FleetPricingAdmin.tsx#L6)
+- `FleetPricingAdmin()` — [L7](../src/components/registration/FleetPricingAdmin.tsx#L7)
+- `submit()` — [L10](../src/components/registration/FleetPricingAdmin.tsx#L10)
 
 ## [src/components/registration/copy.ts](../src/components/registration/copy.ts)
 
@@ -5253,7 +5289,7 @@ Links target the working tree, so line positions can move after changes.
 - `contract-billing.ts` — [L1](../src/lib/contract-billing.ts#L1)
 - `command` — [L5](../src/lib/contract-billing.ts#L5)
 - `contractBillingGET` — [L9](../src/lib/contract-billing.ts#L9)
-- `contractBillingPOST` — [L20](../src/lib/contract-billing.ts#L20)
+- `contractBillingPOST` — [L21](../src/lib/contract-billing.ts#L21)
 
 ## [src/lib/contract-document-style.ts](../src/lib/contract-document-style.ts)
 
@@ -5294,7 +5330,7 @@ Links target the working tree, so line positions can move after changes.
 - `CONTRACT_TEMPLATE_HTML_NL` — [L2](../src/lib/contract-template.ts#L2)
 - `CONTRACT_TEMPLATE_HTML_FR` — [L629](../src/lib/contract-template.ts#L629)
 - `ContractData` — [L1256](../src/lib/contract-template.ts#L1256)
-- `generateContractHTML()` — [L1273](../src/lib/contract-template.ts#L1273)
+- `generateContractHTML()` — [L1274](../src/lib/contract-template.ts#L1274)
 
 ## [src/lib/contract-terms.ts](../src/lib/contract-terms.ts)
 
@@ -5492,6 +5528,14 @@ Links target the working tree, so line positions can move after changes.
 - `settings.ts` — [L1](../src/lib/email/settings.ts#L1)
 - `readEmailSettings()` — [L5](../src/lib/email/settings.ts#L5)
 - `emailEdits()` — [L12](../src/lib/email/settings.ts#L12)
+
+## [src/lib/fleet-offer.ts](../src/lib/fleet-offer.ts)
+
+- `FleetPlan` — [L1](../src/lib/fleet-offer.ts#L1)
+- `fleet-offer.ts` — [L1](../src/lib/fleet-offer.ts#L1)
+- `initialPlan` — [L2](../src/lib/fleet-offer.ts#L2)
+- `prices()` — [L3](../src/lib/fleet-offer.ts#L3)
+- `fleetCopy()` — [L7](../src/lib/fleet-offer.ts#L7)
 
 ## [src/lib/fleet-sharing-runtime.ts](../src/lib/fleet-sharing-runtime.ts)
 
