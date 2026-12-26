@@ -88,8 +88,9 @@ try {
       const downloads = p.locator("#driver-app-downloads");
       const android = downloads.getByRole("link", { name: /Android.*APK/ });
       assert.equal(await android.getAttribute("href"), "https://github.com/infojouwdriver-commits/jd/releases/download/android-direct/jouw-driver.apk");
-      assert.ok(await downloads.getByText({ar: "قريبًا على iPhone", fr: "Bientôt sur iPhone", nl: "Binnenkort op iPhone"}[lang], {exact: true}).isVisible());
-      assert.equal(await downloads.getByRole("link", { name: /App Store/ }).count(), 0);
+      const ios = downloads.getByRole("link", { name: /App Store/ });
+      assert.equal(await ios.getAttribute("href"), "https://apps.apple.com/be/app/jouw-driver/id6827506924");
+      assert.ok(await ios.getByText({ar: "تحميل للآيفون", fr: "Télécharger pour iPhone", nl: "Download voor iPhone"}[lang], {exact: true}).isVisible());
       assert.ok(await downloads.evaluate(el => {
         const options = el.querySelector(".jd-app-download-options");
         return options.scrollWidth <= options.clientWidth + 1;
