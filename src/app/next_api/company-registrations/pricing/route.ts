@@ -17,13 +17,18 @@ export const GET=requestMiddleware(async()=>{
 },false);
 const cents=z.number().int().min(0).max(1000000);
 const edit=z.object({activation:cents,monthly:cents.min(100),driver:cents,vehicle:cents,discount:cents,until:z.iso.date().nullable(),previous:z.number().int().positive()}).strict();
+const start=z.object({start:z.number().int().positive(),confirmed:z.literal(true)}).strict();
 const notice=z.object({contract:z.number().int().positive(),received:z.iso.date(),reference:z.string().trim().min(3).max(100)}).strict();
 export const POST=requestMiddleware(async(req,ctx)=>{
  if(!ctx.payload?.isAdmin)return failure(403);
  try{
-  const v=z.union([edit,notice]).safeParse(await validateRequestBody(req));
+  const v=z.union([edit,notice,start]).safeParse(await validateRequestBody(req));
   if(!v.success)return failure(400);
   const c=await db(),actor=Number(ctx.payload.sub);
+  if('start' in v.data){
+   const r=await c.rpc('security_fleet_start',{p_id:v.data.start,p_actor:actor});
+   return r.error?failure(409):createSuccessResponse(r.data);
+  }
   if('contract' in v.data){
    const r=await c.rpc('security_fleet_notice',{p_id:v.data.contract,p_received:v.data.received,p_reference:v.data.reference,p_actor:actor});
    return r.error?failure(409):createSuccessResponse(r.data);
