@@ -276,7 +276,15 @@ try {
 
       await motion.click();
       assert.equal(await cinema.getAttribute("data-motion"), "paused");
-      const frozen = await orbit.evaluate((node) => getComputedStyle(node).transform);
+      // CSS changes immediately, but the compositor can have a pending pause.
+      const frozen = await orbit.evaluate(async (node) => {
+        if (getComputedStyle(node).animationPlayState !== "paused") throw Error("Orbit is still running");
+        const animations = node.getAnimations();
+        if (!animations.length) throw Error("Orbit animation missing");
+        await Promise.all(animations.map(animation => animation.ready));
+        if (animations.some(animation => animation.playState !== "paused")) throw Error("Orbit did not pause");
+        return getComputedStyle(node).transform;
+      });
       await page.waitForTimeout(140);
       assert.equal(await orbit.evaluate((node) => getComputedStyle(node).transform), frozen);
       await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), distance / 2 - 20);
