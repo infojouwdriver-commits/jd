@@ -30,7 +30,7 @@ jobs:
                 IN(".github/workflows/sign-driver-apk-0-3-4.yml",
                    ".github/workflows/sign-driver-apk-0-3-5.yml",
                    ".github/workflows/publish-ios-download.yml",
-                   "src/components/landing/PlatformLanding.tsx", "tests/run-marketing-ui.mjs"))
+                   "src/components/landing/PlatformLanding.tsx", "tests/run-marketing-ui.mjs", "pnpm-lock.yaml"))
               and all(.files[]; .status == "added" or .status == "modified")
             ' >/dev/null
 
