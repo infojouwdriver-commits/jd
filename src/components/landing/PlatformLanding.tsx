@@ -26,11 +26,13 @@ import { cinematicCopy } from "./cinematic/copy";
 const configuredPortal = process.env.NEXT_PUBLIC_PORTAL_ORIGIN;
 const androidDownload = "https://github.com/infojouwdriver-commits/jd/releases/download/android-direct/jouw-driver.apk";
 
+const iosDownload = "https://apps.apple.com/be/app/jouw-driver/id6827506924";
+
 const downloadCopy = {
-  ar: {title: "تطبيق السائق", android: "تحميل Android", apk: "ملف APK مباشر", soon: "قريبًا على iPhone"},
-  fr: {title: "Application chauffeur", android: "Télécharger pour Android", apk: "APK en téléchargement direct", soon: "Bientôt sur iPhone"},
-  nl: {title: "Chauffeursapp", android: "Download voor Android", apk: "Directe APK-download", soon: "Binnenkort op iPhone"},
-} satisfies Record<AppLanguage, {title: string; android: string; apk: string; soon: string}>;
+  ar: {title: "تطبيق السائق", android: "تحميل Android", apk: "ملف APK مباشر", ios: "تحميل للآيفون"},
+  fr: {title: "Application chauffeur", android: "Télécharger pour Android", apk: "APK en téléchargement direct", ios: "Télécharger pour iPhone"},
+  nl: {title: "Chauffeursapp", android: "Download voor Android", apk: "Directe APK-download", ios: "Download voor iPhone"},
+} satisfies Record<AppLanguage, {title: string; android: string; apk: string; ios: string}>;
 
 export default function PlatformLanding({
   startRegistration = false,
@@ -152,10 +154,11 @@ export default function PlatformLanding({
                 <span><strong>{downloads.android}</strong><small>{downloads.apk}</small></span>
                 <Download aria-hidden="true" size={18} />
               </a>
-              <div className="jd-app-download jd-app-download-upcoming">
+              <a className="jd-app-download" href={iosDownload} rel="noreferrer">
                 <Smartphone aria-hidden="true" size={31} />
-                <span><strong>App Store</strong><small>{downloads.soon}</small></span>
-              </div>
+                <span><strong>App Store</strong><small>{downloads.ios}</small></span>
+                <Download aria-hidden="true" size={18} />
+              </a>
             </div>
             <small className="jd-app-credit" lang="en">
               The Android robot is reproduced from work created and shared by Google and used under the{" "}
