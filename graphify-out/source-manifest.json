@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "0fcadd760b5ae54f7c86f2d79b25d9736f46f016",
+  "source_commit_context": "f5c2e06e6c1cb72063bd90cc0aa5ec189f1bfac5",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -713,7 +713,7 @@
     "src/lib/settlement-studio.ts": "9f7b2a773fc7aa1dc6790c8bae55e1ae9152c38b61104b48221e1fb1300fbff2",
     "src/lib/shift-document.ts": "13d1aa4161ca9442abe79046675dbd7f73edc16985c2fc89a813aa985e01ade0",
     "src/lib/stripe-billing-core.ts": "97f14dc3c3ad69765c63e38423f176bcb3b71f7510be7190ed9c2dbccae5fb2f",
-    "src/lib/stripe-billing.ts": "75a0a88d6d61946bb18e6ef5fbf1151f94a46803706dca8bbcc8a17774e67da9",
+    "src/lib/stripe-billing.ts": "be818c957176cede49fb461d1a1ff4cfc8fd07edc455ba896149732f9ae99482",
     "src/lib/subscription-billing.ts": "73b4bcb4457c8ab4a1e95be3b218a336d7482f5d605cb8007138e6159957f122",
     "src/lib/subscription-document.ts": "201c2a1f4c4c397052779e7459d793ee4d4a9439e08bf9aa8d5a5f1446176c6c",
     "src/lib/subscription-offer.ts": "4a0b1e905f22487b22f8e3b3f91f42646d27622ca88e666cb6a1f86cdc94dd99",
@@ -736,8 +736,8 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "graph.json": "160b92996743e9bed6990bd962f8df18cb584da25c2ea449a9cc1a9dea55d739",
-    "GRAPH_REPORT.md": "3cb18479cf8d86c0ccf476baca23a17e5b5fbecf191ed80ef3c42c27dfd7d0ad",
+    "graph.json": "03e7228f2fe64aab08f465e425b819c7bc6c20574290289e374d29b4735740a1",
+    "GRAPH_REPORT.md": "a79b81d2eb4498526f7e16d4ebdcc84f5f5006aee096afc5441e29bfb392d8a9",
     "health.json": "2c42324dc7b567e3d122009d007e9c36d8a3f30980f173dd30fdb2c9fc25177b",
     "SOURCE_INDEX.md": "b393ce3ee14bbe3e4856eaf4e5b415c89ad01ac0abd18f331ae8ff313a297a31",
     "GRAPH_TREE.html": "c2290524821a949db3725b7ebc13a478dda95e5b27897dd8501fb05883a5aa55"
