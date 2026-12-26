@@ -393,7 +393,7 @@ Links target the working tree, so line positions can move after changes.
 - `tripAssignmentBody()` — [L98](../driver-app/src/api.ts#L98)
 - `startTrip()` — [L102](../driver-app/src/api.ts#L102)
 - `downloadPdf()` — [L117](../driver-app/src/api.ts#L117)
-- `driverApi` — [L349](../driver-app/src/api.ts#L349)
+- `driverApi` — [L352](../driver-app/src/api.ts#L352)
 
 ## [driver-app/src/app-origin.ts](../driver-app/src/app-origin.ts)
 
@@ -448,8 +448,8 @@ Links target the working tree, so line positions can move after changes.
 
 - `background-meter.ts` — [L1](../driver-app/src/background-meter.ts#L1)
 - `Context` — [L10](../driver-app/src/background-meter.ts#L10)
-- `enableBackgroundMeter()` — [L38](../driver-app/src/background-meter.ts#L38)
-- `stopBackgroundMeter()` — [L57](../driver-app/src/background-meter.ts#L57)
+- `enableBackgroundMeter()` — [L35](../driver-app/src/background-meter.ts#L35)
+- `stopBackgroundMeter()` — [L54](../driver-app/src/background-meter.ts#L54)
 
 ## [driver-app/src/completed-batch-receipt.ts](../driver-app/src/completed-batch-receipt.ts)
 
@@ -531,20 +531,20 @@ Links target the working tree, so line positions can move after changes.
 ## [driver-app/src/experience/CompanyRegistration.tsx](../driver-app/src/experience/CompanyRegistration.tsx)
 
 - `CompanyRegistration.tsx` — [L1](../driver-app/src/experience/CompanyRegistration.tsx#L1)
-- `steps` — [L12](../driver-app/src/experience/CompanyRegistration.tsx#L12)
-- `englishOffer` — [L14](../driver-app/src/experience/CompanyRegistration.tsx#L14)
-- `passwordField()` — [L21](../driver-app/src/experience/CompanyRegistration.tsx#L21)
-- `privateField()` — [L22](../driver-app/src/experience/CompanyRegistration.tsx#L22)
-- `CompanyRegistrationScreen()` — [L24](../driver-app/src/experience/CompanyRegistration.tsx#L24)
-- `close()` — [L56](../driver-app/src/experience/CompanyRegistration.tsx#L56)
-- `draft()` — [L64](../driver-app/src/experience/CompanyRegistration.tsx#L64)
-- `validate()` — [L68](../driver-app/src/experience/CompanyRegistration.tsx#L68)
-- `change()` — [L86](../driver-app/src/experience/CompanyRegistration.tsx#L86)
-- `lookupCompany()` — [L109](../driver-app/src/experience/CompanyRegistration.tsx#L109)
-- `sendCode()` — [L129](../driver-app/src/experience/CompanyRegistration.tsx#L129)
-- `advance()` — [L148](../driver-app/src/experience/CompanyRegistration.tsx#L148)
-- `field()` — [L183](../driver-app/src/experience/CompanyRegistration.tsx#L183)
-- `openReference()` — [L203](../driver-app/src/experience/CompanyRegistration.tsx#L203)
+- `steps` — [L13](../driver-app/src/experience/CompanyRegistration.tsx#L13)
+- `englishOffer` — [L15](../driver-app/src/experience/CompanyRegistration.tsx#L15)
+- `passwordField()` — [L19](../driver-app/src/experience/CompanyRegistration.tsx#L19)
+- `privateField()` — [L20](../driver-app/src/experience/CompanyRegistration.tsx#L20)
+- `CompanyRegistrationScreen()` — [L22](../driver-app/src/experience/CompanyRegistration.tsx#L22)
+- `close()` — [L62](../driver-app/src/experience/CompanyRegistration.tsx#L62)
+- `draft()` — [L70](../driver-app/src/experience/CompanyRegistration.tsx#L70)
+- `validate()` — [L74](../driver-app/src/experience/CompanyRegistration.tsx#L74)
+- `change()` — [L92](../driver-app/src/experience/CompanyRegistration.tsx#L92)
+- `lookupCompany()` — [L115](../driver-app/src/experience/CompanyRegistration.tsx#L115)
+- `sendCode()` — [L135](../driver-app/src/experience/CompanyRegistration.tsx#L135)
+- `advance()` — [L154](../driver-app/src/experience/CompanyRegistration.tsx#L154)
+- `field()` — [L190](../driver-app/src/experience/CompanyRegistration.tsx#L190)
+- `openReference()` — [L210](../driver-app/src/experience/CompanyRegistration.tsx#L210)
 
 ## [driver-app/src/experience/Home.tsx](../driver-app/src/experience/Home.tsx)
 
@@ -746,9 +746,10 @@ Links target the working tree, so line positions can move after changes.
 - `useSession()` — [L34](../driver-app/src/experience/session.tsx#L34)
 - `TripContext` — [L35](../driver-app/src/experience/session.tsx#L35)
 - `useTrip()` — [L36](../driver-app/src/experience/session.tsx#L36)
-- `TripRuntime()` — [L37](../driver-app/src/experience/session.tsx#L37)
-- `Login()` — [L38](../driver-app/src/experience/session.tsx#L38)
-- `SessionProvider()` — [L39](../driver-app/src/experience/session.tsx#L39)
+- `ShiftFleet()` — [L37](../driver-app/src/experience/session.tsx#L37)
+- `TripRuntime()` — [L43](../driver-app/src/experience/session.tsx#L43)
+- `Login()` — [L44](../driver-app/src/experience/session.tsx#L44)
+- `SessionProvider()` — [L45](../driver-app/src/experience/session.tsx#L45)
 
 ## [driver-app/src/experience/shift-copy.ts](../driver-app/src/experience/shift-copy.ts)
 
@@ -915,6 +916,14 @@ Links target the working tree, so line positions can move after changes.
 - `registrationCopy` — [L1](../driver-app/src/registration/copy.ts#L1)
 - `src/registration/copy.ts` — [L1](../driver-app/src/registration/copy.ts#L1)
 - `minimalRegistrationCopy` — [L31](../driver-app/src/registration/copy.ts#L31)
+
+## [driver-app/src/registration/fleet-offer.ts](../driver-app/src/registration/fleet-offer.ts)
+
+- `FleetPlan` — [L1](../driver-app/src/registration/fleet-offer.ts#L1)
+- `registration/fleet-offer.ts` — [L1](../driver-app/src/registration/fleet-offer.ts#L1)
+- `initialPlan` — [L2](../driver-app/src/registration/fleet-offer.ts#L2)
+- `prices()` — [L3](../driver-app/src/registration/fleet-offer.ts#L3)
+- `fleetCopy()` — [L7](../driver-app/src/registration/fleet-offer.ts#L7)
 
 ## [driver-app/src/registration/schema.ts](../driver-app/src/registration/schema.ts)
 
@@ -1495,12 +1504,28 @@ Links target the working tree, so line positions can move after changes.
 - `20261226_fleet_offer.sql` — [source](../migrations/20261226_fleet_offer.sql#)
 - `"schema".fleet_rates` — [L3](../migrations/20261226_fleet_offer.sql#L3)
 - `"schema".fleet_terms` — [L15](../migrations/20261226_fleet_offer.sql#L15)
-- `"schema".fleet_notices` — [L20](../migrations/20261226_fleet_offer.sql#L20)
-- `"schema".fleet_rewards` — [L24](../migrations/20261226_fleet_offer.sql#L24)
-- `"schema".security_fleet_notice()` — [L29](../migrations/20261226_fleet_offer.sql#L29)
-- `"schema".security_submit_company_subscription()` — [L70](../migrations/20261226_fleet_offer.sql#L70)
-- `"schema".security_review_company_subscription()` — [L92](../migrations/20261226_fleet_offer.sql#L92)
-- `"schema".security_prepare_subscription_invoice()` — [L123](../migrations/20261226_fleet_offer.sql#L123)
+- `subscription_invoice_period` — [L23](../migrations/20261226_fleet_offer.sql#L23)
+- `fleet_activation_once` — [L25](../migrations/20261226_fleet_offer.sql#L25)
+- `"schema".fleet_starts` — [L27](../migrations/20261226_fleet_offer.sql#L27)
+- `"schema".fleet_notices` — [L35](../migrations/20261226_fleet_offer.sql#L35)
+- `"schema".fleet_rewards` — [L39](../migrations/20261226_fleet_offer.sql#L39)
+- `"schema".security_fleet_notice()` — [L44](../migrations/20261226_fleet_offer.sql#L44)
+- `"schema".security_submit_company_subscription()` — [L86](../migrations/20261226_fleet_offer.sql#L86)
+- `"schema".security_review_company_subscription()` — [L108](../migrations/20261226_fleet_offer.sql#L108)
+- `"schema".security_prepare_subscription_invoice()` — [L139](../migrations/20261226_fleet_offer.sql#L139)
+- `"schema".security_guard_contract_profile()` — [L238](../migrations/20261226_fleet_offer.sql#L238)
+- `"schema".security_fleet_start()` — [L248](../migrations/20261226_fleet_offer.sql#L248)
+
+## [migrations/20261226_shift_privacy.sql](../migrations/20261226_shift_privacy.sql)
+
+- `20261226_shift_privacy.sql` — [source](../migrations/20261226_shift_privacy.sql#)
+- `"schema".driver_fleet_locations` — [L3](../migrations/20261226_shift_privacy.sql#L3)
+- `idx_driver_fleet_locations_company` — [L19](../migrations/20261226_shift_privacy.sql#L19)
+- `"schema".security_update_driver_fleet_location()` — [L23](../migrations/20261226_shift_privacy.sql#L23)
+- `"schema".security_driver_fleet_location()` — [L61](../migrations/20261226_shift_privacy.sql#L61)
+- `"schema".security_fleet_locations()` — [L68](../migrations/20261226_shift_privacy.sql#L68)
+- `"schema".security_shift_location_clear()` — [L97](../migrations/20261226_shift_privacy.sql#L97)
+- `clear_fleet_on_shift_stop` — [L106](../migrations/20261226_shift_privacy.sql#L106)
 
 ## [mobile/config.mjs](../mobile/config.mjs)
 
@@ -2839,8 +2864,9 @@ Links target the working tree, so line positions can move after changes.
 - `GET` — [L10](../src/app/next_api/company-registrations/pricing/route.ts#L10)
 - `cents` — [L18](../src/app/next_api/company-registrations/pricing/route.ts#L18)
 - `edit` — [L19](../src/app/next_api/company-registrations/pricing/route.ts#L19)
-- `notice` — [L20](../src/app/next_api/company-registrations/pricing/route.ts#L20)
-- `POST` — [L21](../src/app/next_api/company-registrations/pricing/route.ts#L21)
+- `start` — [L20](../src/app/next_api/company-registrations/pricing/route.ts#L20)
+- `notice` — [L21](../src/app/next_api/company-registrations/pricing/route.ts#L21)
+- `POST` — [L22](../src/app/next_api/company-registrations/pricing/route.ts#L22)
 
 ## [src/app/next_api/company-registrations/route.ts](../src/app/next_api/company-registrations/route.ts)
 
@@ -4039,8 +4065,8 @@ Links target the working tree, so line positions can move after changes.
 - `PlatformLanding.tsx` — [L1](../src/components/landing/PlatformLanding.tsx#L1)
 - `downloadCopy` — [L32](../src/components/landing/PlatformLanding.tsx#L32)
 - `PlatformLanding()` — [L38](../src/components/landing/PlatformLanding.tsx#L38)
-- `openRegistration()` — [L77](../src/components/landing/PlatformLanding.tsx#L77)
-- `closeRegistration()` — [L91](../src/components/landing/PlatformLanding.tsx#L91)
+- `openRegistration()` — [L78](../src/components/landing/PlatformLanding.tsx#L78)
+- `closeRegistration()` — [L92](../src/components/landing/PlatformLanding.tsx#L92)
 
 ## [src/components/landing/SettlementStudioImport.tsx](../src/components/landing/SettlementStudioImport.tsx)
 
@@ -4385,12 +4411,12 @@ Links target the working tree, so line positions can move after changes.
 - `steps` — [L29](../src/components/registration/CompanyRegistrationDialog.tsx#L29)
 - `RegistrationField()` — [L33](../src/components/registration/CompanyRegistrationDialog.tsx#L33)
 - `CompanyRegistrationDialog()` — [L37](../src/components/registration/CompanyRegistrationDialog.tsx#L37)
-- `sendEmailCode()` — [L47](../src/components/registration/CompanyRegistrationDialog.tsx#L47)
-- `close()` — [L53](../src/components/registration/CompanyRegistrationDialog.tsx#L53)
-- `validate()` — [L54](../src/components/registration/CompanyRegistrationDialog.tsx#L54)
-- `submit()` — [L55](../src/components/registration/CompanyRegistrationDialog.tsx#L55)
-- `applyRegistryCompany()` — [L60](../src/components/registration/CompanyRegistrationDialog.tsx#L60)
-- `changeField()` — [L76](../src/components/registration/CompanyRegistrationDialog.tsx#L76)
+- `sendEmailCode()` — [L48](../src/components/registration/CompanyRegistrationDialog.tsx#L48)
+- `close()` — [L54](../src/components/registration/CompanyRegistrationDialog.tsx#L54)
+- `validate()` — [L55](../src/components/registration/CompanyRegistrationDialog.tsx#L55)
+- `submit()` — [L56](../src/components/registration/CompanyRegistrationDialog.tsx#L56)
+- `applyRegistryCompany()` — [L61](../src/components/registration/CompanyRegistrationDialog.tsx#L61)
+- `changeField()` — [L77](../src/components/registration/CompanyRegistrationDialog.tsx#L77)
 
 ## [src/components/registration/CompanyRegistryLookup.tsx](../src/components/registration/CompanyRegistryLookup.tsx)
 
@@ -4413,6 +4439,7 @@ Links target the working tree, so line positions can move after changes.
 - `fields` — [L6](../src/components/registration/FleetPricingAdmin.tsx#L6)
 - `FleetPricingAdmin()` — [L7](../src/components/registration/FleetPricingAdmin.tsx#L7)
 - `submit()` — [L10](../src/components/registration/FleetPricingAdmin.tsx#L10)
+- `startService()` — [L23](../src/components/registration/FleetPricingAdmin.tsx#L23)
 
 ## [src/components/registration/copy.ts](../src/components/registration/copy.ts)
 
@@ -4952,14 +4979,14 @@ Links target the working tree, so line positions can move after changes.
 - `VervoerbewijsDriver` — [L17](../src/legal/vervoerbewijs.ts#L17)
 - `VervoerbewijsVehicle` — [L24](../src/legal/vervoerbewijs.ts#L24)
 - `VervoerbewijsTrip` — [L31](../src/legal/vervoerbewijs.ts#L31)
-- `VervoerbewijsChiron` — [L50](../src/legal/vervoerbewijs.ts#L50)
-- `VervoerbewijsData` — [L55](../src/legal/vervoerbewijs.ts#L55)
-- `fmtTime()` — [L71](../src/legal/vervoerbewijs.ts#L71)
-- `fmtDateTime()` — [L79](../src/legal/vervoerbewijs.ts#L79)
-- `fmtGps()` — [L90](../src/legal/vervoerbewijs.ts#L90)
-- `chironLabel()` — [L95](../src/legal/vervoerbewijs.ts#L95)
-- `chironColor()` — [L107](../src/legal/vervoerbewijs.ts#L107)
-- `generateVervoerbewijs()` — [L121](../src/legal/vervoerbewijs.ts#L121)
+- `VervoerbewijsChiron` — [L51](../src/legal/vervoerbewijs.ts#L51)
+- `VervoerbewijsData` — [L56](../src/legal/vervoerbewijs.ts#L56)
+- `fmtTime()` — [L72](../src/legal/vervoerbewijs.ts#L72)
+- `fmtDateTime()` — [L80](../src/legal/vervoerbewijs.ts#L80)
+- `fmtGps()` — [L91](../src/legal/vervoerbewijs.ts#L91)
+- `chironLabel()` — [L96](../src/legal/vervoerbewijs.ts#L96)
+- `chironColor()` — [L108](../src/legal/vervoerbewijs.ts#L108)
+- `generateVervoerbewijs()` — [L122](../src/legal/vervoerbewijs.ts#L122)
 - `getVervoerbewijsBlob()` — [L391](../src/legal/vervoerbewijs.ts#L391)
 - `getVervoerbewijsArrayBuffer()` — [L395](../src/legal/vervoerbewijs.ts#L395)
 
@@ -5347,10 +5374,11 @@ Links target the working tree, so line positions can move after changes.
 - `cookie-consent.ts` — [L1](../src/lib/cookie-consent.ts#L1)
 - `COOKIE_CONSENT_VERSION` — [L2](../src/lib/cookie-consent.ts#L2)
 - `COOKIE_PREFERENCES_EVENT` — [L3](../src/lib/cookie-consent.ts#L3)
-- `CookieConsent` — [L5](../src/lib/cookie-consent.ts#L5)
-- `parseCookieConsent()` — [L13](../src/lib/cookie-consent.ts#L13)
-- `readCookieConsent()` — [L26](../src/lib/cookie-consent.ts#L26)
-- `saveCookieConsent()` — [L42](../src/lib/cookie-consent.ts#L42)
+- `validAge()` — [L5](../src/lib/cookie-consent.ts#L5)
+- `CookieConsent` — [L10](../src/lib/cookie-consent.ts#L10)
+- `parseCookieConsent()` — [L18](../src/lib/cookie-consent.ts#L18)
+- `readCookieConsent()` — [L31](../src/lib/cookie-consent.ts#L31)
+- `saveCookieConsent()` — [L47](../src/lib/cookie-consent.ts#L47)
 
 ## [src/lib/create-response.ts](../src/lib/create-response.ts)
 
@@ -5531,11 +5559,7 @@ Links target the working tree, so line positions can move after changes.
 
 ## [src/lib/fleet-offer.ts](../src/lib/fleet-offer.ts)
 
-- `FleetPlan` — [L1](../src/lib/fleet-offer.ts#L1)
-- `fleet-offer.ts` — [L1](../src/lib/fleet-offer.ts#L1)
-- `initialPlan` — [L2](../src/lib/fleet-offer.ts#L2)
-- `prices()` — [L3](../src/lib/fleet-offer.ts#L3)
-- `fleetCopy()` — [L7](../src/lib/fleet-offer.ts#L7)
+- `lib/fleet-offer.ts` — [L1](../src/lib/fleet-offer.ts#L1)
 
 ## [src/lib/fleet-sharing-runtime.ts](../src/lib/fleet-sharing-runtime.ts)
 
@@ -5812,7 +5836,7 @@ Links target the working tree, so line positions can move after changes.
 - `LegalLocale` — [L4](../src/lib/public-legal.ts#L4)
 - `legalTitles` — [L6](../src/lib/public-legal.ts#L6)
 - `legalSections` — [L12](../src/lib/public-legal.ts#L12)
-- `legacyEnglishPrivacy` — [L85](../src/lib/public-legal.ts#L85)
+- `legacyEnglishPrivacy` — [L91](../src/lib/public-legal.ts#L91)
 
 ## [src/lib/rate-limit.ts](../src/lib/rate-limit.ts)
 
