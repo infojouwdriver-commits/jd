@@ -61,3 +61,27 @@ test('fleet plan locks prices, charges activation once and renews with a calenda
   await assert.rejects(db.query('SELECT * FROM fleet_rates'),/permission denied/);
  }finally{await db.close()}
 });
+
+test('renewal keeps the monthly rate and consumes a paid referral exactly once',async()=>{
+ const db=await setup();
+ try{
+  const k=await annual(db,'2024-01-01');
+  await db.query("UPDATE company_contracts SET auto_renew=true,contract_status='active',signed_at=now(),monthly_fee=30.25,annual_fee=363,monthly_gross_cents=3025 WHERE id=$1",[k.id]);
+  await db.query("INSERT INTO fleet_terms(company_id,contract_id,plan) VALUES(3,$1,$2)",[k.id,{activation:20000,monthly:2500,discount:0,driver:1000,vehicle:1500}]);
+  await db.query("INSERT INTO subscription_billing_profiles(company_id,contract_id,enabled,net_cents,monthly_gross_cents,vat_bps,tax_category,billing_day,next_invoice_date,due_days,reminder_days,billing_email,language,updated_by,installment_index) VALUES(3,$1,true,2500,3025,2100,'S',1,'2025-01-01',14,7,'customer@example.invalid','fr',999,12)",[k.id]);
+  const prepare=async(id=randomUUID())=>(await db.query("SELECT security_prepare_subscription_invoice(3,999,$1) data",[id])).rows[0].data;
+  const renewed=await prepare();
+  assert.equal(renewed.gross_cents,3025);
+  assert.equal(renewed.installment_number,1);
+  await db.exec(`INSERT INTO company_contracts(company_id,contract_number,contract_start_date,contract_end_date,contract_duration_months,monthly_fee,annual_fee,contract_status,contract_html_template,contract_language,auto_renew,billing_model,monthly_gross_cents,vat_bps) VALUES(1,'SYN-REFERRED','2024-12-01','2025-12-01',12,30.25,363,'active','Synthetic contract','fr',true,'gross_monthly_v1',3025,2100);
+   INSERT INTO fleet_terms(company_id,contract_id,plan,referred_by) SELECT 1,id,'{}',3 FROM company_contracts WHERE contract_number='SYN-REFERRED';
+   INSERT INTO subscription_documents(request_id,company_id,document_number,kind,is_test,period_start,period_end,prepared_date,net_cents,vat_cents,gross_cents,vat_bps,tax_category,issuer,recipient,description,due_days,reminder_days,contract_id,installment_number,state,issued_date,due_date,exchange_reference)
+   SELECT gen_random_uuid(),1,'REF-001','invoice',false,'2024-12-01','2024-12-31','2024-12-01',22500,4725,27225,2100,'S','{}','{}','Activation',14,7,id,1,'issued','2024-12-01','2024-12-15','SIM' FROM company_contracts WHERE contract_number='SYN-REFERRED';
+   INSERT INTO subscription_payments(request_id,company_id,invoice_id,amount_cents,payment_date,reference,recorded_by) SELECT gen_random_uuid(),1,id,27225,'2024-12-02','Synthetic payment',999 FROM subscription_documents WHERE document_number='REF-001';`);
+  const request=randomUUID();
+  assert.equal((await prepare(request)).free_month,true);
+  assert.equal((await prepare(request)).free_month,true);
+  assert.equal((await prepare()).gross_cents,3025);
+  assert.equal((await db.query("SELECT count(*)::int n FROM fleet_rewards")).rows[0].n,1);
+ }finally{await db.close()}
+});

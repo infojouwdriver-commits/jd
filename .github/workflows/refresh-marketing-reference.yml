@@ -1,4 +1,4 @@
-name: Refresh marketing code reference
+name: Refresh fleet billing code reference
 on:
   push:
     branches: ['marketing/fleet-pricing-2026']
