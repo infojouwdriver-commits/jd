@@ -42,6 +42,7 @@ export interface VervoerbewijsTrip {
   distance_km: number;
   duration_minutes: number;
   price: number;
+  applied_tariff?: string | null;
   passenger_name?: string | null;
   payment_method?: string | null;
   currency?: string;
@@ -244,7 +245,6 @@ export function generateVervoerbewijs(data: VervoerbewijsData): jsPDF {
     || data.driver.capacity_certificate_number
     || 'N/A';
   kv('Bestuurderskaart:', bestuurderspas);
-  if (data.driver.phone) kv('Tel:', data.driver.phone);
   y += 1;
   hline(0.2);
 
@@ -260,7 +260,7 @@ export function generateVervoerbewijs(data: VervoerbewijsData): jsPDF {
   section('RITGEGEVENS');
   kv('Vertrektijd:', fmtTime(data.trip.start_time));
   kv('Aankomsttijd:', fmtTime(data.trip.end_time));
-  if (data.trip.passenger_name) kv('Passagier:', data.trip.passenger_name);
+  if (data.trip.applied_tariff) kv('Toegepast tarief:', data.trip.applied_tariff);
   y += 1;
 
   setFont(7.5, true, GRAY);
@@ -301,7 +301,7 @@ export function generateVervoerbewijs(data: VervoerbewijsData): jsPDF {
   hline(0.5, BLACK);
 
   setFont(12, true, BLACK);
-  doc.text('TOTAAL:', MARGIN, y);
+  doc.text('Te betalen bedrag:', MARGIN, y);
   doc.text(`${sym}${totalPrice.toFixed(2)}`, RIGHT, y, { align: 'right' });
   y += 7;
 

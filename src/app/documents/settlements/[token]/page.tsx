@@ -13,6 +13,9 @@ export default async function SettlementLink({ params }: { params: Promise<{ tok
   const client = createPostgrestClient(await generateAdminUserToken());
   const company = await client.from('companies').select('id').eq('id', grant.company).is('archived_at', null).maybeSingle();
   if (company.error || !company.data) notFound();
+  const revoked = await client.from('settlement_share_revocations').select('version')
+    .eq('company_id', grant.company).eq('report_id', grant.report).eq('version', grant.version).maybeSingle();
+  if (revoked.error || revoked.data) notFound();
   const result = await client.from('driver_settlement_versions').select('status,form,created_at')
     .eq('company_id', grant.company).eq('report_id', grant.report).eq('version', grant.version).in('status', ['approved', 'paid']).maybeSingle();
   if (result.error || !result.data) notFound();

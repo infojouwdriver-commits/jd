@@ -55,3 +55,11 @@ test('fully disabled storage still retains the choice for the current session', 
   api.saveCookieConsent({analytics: false, marketing: false});
   assert.equal(api.readCookieConsent().categories.marketing, false);
 });
+
+test('old and future choices cannot revive tracking from local storage',()=>{
+ const {api,values}=browser();
+ for(const age of [180*86400000,181*86400000,-3600000]){
+  values.set(api.COOKIE_CONSENT_KEY,JSON.stringify({version:api.COOKIE_CONSENT_VERSION,timestamp:new Date(Date.now()-age).toISOString(),categories:{essential:true,analytics:true}}));
+  assert.equal(api.readCookieConsent(),null);
+ }
+});

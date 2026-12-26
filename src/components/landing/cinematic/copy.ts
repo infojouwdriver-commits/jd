@@ -54,9 +54,9 @@ export const cinematicCopy = {
     ],
     priceTitle: "Un engagement clair.",
     month: "par mois",
-    vat: "TVA de 21 % comprise",
-    contract: "Contrat de 12 mois · total 600 €",
-    renewal: "Sans renouvellement automatique.",
+    vat: "Hors TVA",
+    contract: "Un chauffeur et un véhicule",
+    renewal: "Renouvellement annuel",
     priceNote:
       "Activation après validation administrative et signature du contrat.",
     questions: [
@@ -70,7 +70,7 @@ export const cinematicCopy = {
       ],
       [
         "Quels sont le prix et la durée ?",
-        "50 € par mois, TVA de 21 % comprise. Le contrat dure 12 mois, pour un total de 600 €, sans renouvellement automatique.",
+        "Les tarifs hors TVA figurent dans la rubrique abonnement. Le contrat est renouvelé chaque année sauf avis écrit au moins trois mois avant l’échéance.",
       ],
       [
         "Où consulter mes trajets ?",
@@ -144,9 +144,9 @@ export const cinematicCopy = {
     ],
     priceTitle: "Een heldere afspraak.",
     month: "per maand",
-    vat: "Inclusief 21% btw",
-    contract: "Contract van 12 maanden · totaal € 600",
-    renewal: "Geen automatische verlenging.",
+    vat: "Exclusief btw",
+    contract: "Eén chauffeur en één voertuig",
+    renewal: "Jaarlijkse verlenging",
     priceNote: "Activering na goedkeuring en ondertekening van het contract.",
     questions: [
       [
@@ -159,7 +159,7 @@ export const cinematicCopy = {
       ],
       [
         "Wat zijn de prijs en looptijd?",
-        "€ 50 per maand, inclusief 21% btw. Het contract duurt 12 maanden, in totaal € 600, zonder automatische verlenging.",
+        "Bekijk de abonnementsprijzen exclusief btw. Het contract wordt jaarlijks verlengd tenzij u minstens drie maanden voor het einde schriftelijk opzegt.",
       ],
       [
         "Waar kan ik mijn ritten bekijken?",
@@ -231,9 +231,9 @@ export const cinematicCopy = {
     ],
     priceTitle: "اشتراك بشروط واضحة.",
     month: "شهرياً",
-    vat: "شامل ضريبة القيمة المضافة 21%",
-    contract: "عقد 12 شهراً · الإجمالي 600€",
-    renewal: "دون تجديد تلقائي.",
+    vat: "قبل الضريبة",
+    contract: "سائق وسيارة",
+    renewal: "تجديد سنوي",
     priceNote: "التفعيل بعد موافقة الإدارة وتوقيع العقد.",
     questions: [
       [
@@ -246,7 +246,7 @@ export const cinematicCopy = {
       ],
       [
         "ما سعر الاشتراك ومدته؟",
-        "50€ شهرياً شامل ضريبة 21%. مدة العقد 12 شهراً بإجمالي 600€، دون تجديد تلقائي.",
+        "الأسعار في قسم الاشتراك قبل الضريبة. يُجدّد العقد سنوياً ما لم تطلب عدم التجديد كتابياً قبل انتهائه بثلاثة أشهر على الأقل.",
       ],
       [
         "أين أراجع رحلاتي؟",
