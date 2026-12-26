@@ -1,0 +1,234 @@
+name: Publish fleet offer on jouww.com
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-fleet-offer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+env:
+  BASELINE: 9b85b7ab5721aec51ecf42c603c4e1e254710c1d
+jobs:
+  scope:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Confirm the release only changes fleet pricing, web pages, billing, tests and release metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/compare/$BASELINE...$GITHUB_SHA" |
+            jq -e --arg baseline "$BASELINE" '
+              .status == "ahead" and .merge_base_commit.sha == $baseline and
+              ((.files|map(.filename)|sort) == (["docs/COMPLIANCE_GATE_AR.md","driver-app/App.tsx","driver-app/src/FleetLocation.tsx","driver-app/src/api.ts","driver-app/src/background-meter.ts","driver-app/src/experience/CompanyRegistration.tsx","driver-app/src/experience/session.tsx","driver-app/src/registration/fleet-offer.ts","driver-app/tests/background-meter.test.mjs","graphify-out/GRAPH_REPORT.md","graphify-out/GRAPH_TREE.html","graphify-out/SOURCE_INDEX.md","graphify-out/graph.json","graphify-out/health.json","graphify-out/source-manifest.json","migrations/20261226_fleet_offer.sql","migrations/20261226_settlement_privacy.sql","migrations/20261226_shift_privacy.sql","scripts/apply-release.mjs","src/app/documents/settlements/[token]/page.tsx","src/app/next_api/company-portal/settlements/share/route.ts","src/app/next_api/company-registrations/pricing/route.ts","src/app/next_api/company-registrations/route.ts","src/app/next_api/trips/generate-invoice/route.ts","src/app/settlement-extraction/route.ts","src/components/company/DriverSettlementsPanel.tsx","src/components/driver/DriverFleetShift.tsx","src/components/landing/PlatformLanding.tsx","src/components/landing/SettlementStudioImport.tsx","src/components/landing/cinematic/copy.ts","src/components/landing/useFleetPlan.ts","src/components/operations/ContractBillingPanel.tsx","src/components/registration/CompanyRegistrationApprovals.tsx","src/components/registration/CompanyRegistrationDialog.tsx","src/components/registration/FleetPricingAdmin.tsx","src/legal/vervoerbewijs.ts","src/lib/contract-billing.ts","src/lib/contract-template.ts","src/lib/cookie-consent.ts","src/lib/fleet-offer.ts","src/lib/public-legal.ts","src/lib/security-policy.ts","src/lib/stripe-billing.ts","src/lib/web-company-registration.ts","tests/contract-billing-database.test.mjs","tests/cookie-consent.test.mjs","tests/run-auth-integration.mjs","tests/run-company-registration-ui.mjs","tests/run-database-stack.mjs","tests/run-marketing-ui.mjs",".github/workflows/publish-fleet-offer.yml"]|sort))
+              and all(.files[]; .status == "added" or .status == "modified")
+            ' >/dev/null
+
+  checks:
+    needs: scope
+    uses: ./.github/workflows/ci.yml
+
+  domain:
+    needs: scope
+    uses: ./.github/workflows/domain-candidate.yml
+
+  image:
+    needs: [checks, domain]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Build the tested revision with production routing
+        id: build
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$MAPBOX_PUBLIC_TOKEN"
+          tag="ghcr.io/infojouwdriver-commits/jd:fleet-offer-$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin >/dev/null
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          docker build \
+            --build-arg NEXT_PUBLIC_PORTAL_ORIGIN=https://app.jouww.com \
+            --build-arg NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN="$MAPBOX_PUBLIC_TOKEN" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "com.jouwdriver.portal-origin=https://app.jouww.com" \
+            -t "$tag" .
+          docker push "$tag"
+          digest=$(docker inspect --format='{{index .RepoDigests 0}}' "$tag")
+          [[ "$digest" =~ ^ghcr\.io/infojouwdriver-commits/jd@sha256:[a-f0-9]{64}$ ]]
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+
+  backup:
+    needs: image
+    uses: ./.github/workflows/backup-foundation.yml
+    secrets: inherit
+
+  publish:
+    needs: [image, backup]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Roll out the new app image and verify the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          IMAGE: ${{ needs.image.outputs.digest }}
+          BACKUP: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$IMAGE" =~ ^ghcr\.io/infojouwdriver-commits/jd@sha256:[a-f0-9]{64}$ ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ && "$BASELINE" =~ ^[a-f0-9]{40}$ && "$BACKUP" =~ ^[0-9]+-[0-9]+$ ]]
+          test -n "$DEPLOY_KEY" && test -n "$KNOWN_HOSTS"
+          transfer=$(mktemp -d)
+          trap 'rm -rf "$transfer"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$transfer/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$transfer/known_hosts"
+          args=(-i "$transfer/key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$transfer/known_hosts" -o ConnectTimeout=20)
+          target="$DEPLOY_USER@$DEPLOY_HOST"
+          REVISION=$GITHUB_SHA
+          migration="$transfer/20261226_fleet_offer.sql"
+          for sql in migrations/20261226_{fleet_offer,shift_privacy,settlement_privacy}.sql; do cat "$sql"; echo; done > "$migration"
+          migration_sha=$(sha256sum "$migration" | cut -d' ' -f1)
+          dest="/srv/jouw-driver/releases/$REVISION/fleet-offer-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ssh "${args[@]}" "$target" "umask 077; mkdir -p '/srv/jouw-driver/releases/$REVISION'; mkdir '$dest'"
+          scp "${args[@]}" "$migration" "$target:$dest/"
+          printf '%s\n' "$GH_TOKEN" | ssh "${args[@]}" "$target" "set -eu; umask 077; read -r token; config=\$(mktemp -d); export DOCKER_CONFIG=\$config; trap 'rm -rf \"\$config\"' EXIT; printf '%s' \"\$token\" | docker login ghcr.io -u infojouwdriver-commits --password-stdin >/dev/null 2>&1; unset token; docker pull '$IMAGE'"
+          ssh "${args[@]}" "$target" "bash -s -- '$IMAGE' '$GITHUB_SHA' '$BASELINE' '$BACKUP' '$migration_sha' '$dest'" <<'REMOTE'
+          set -euo pipefail
+          umask 077
+          export IMAGE=$1 REVISION=$2 BASELINE=$3 BACKUP=$4 MIGRATION_SHA=$5 TRANSFER=$6
+          cd /srv/jouw-driver/foundation
+          backup_file="/srv/jouw-driver/backups/foundation-$BACKUP.tar.age"
+          test "$(sha256sum "$backup_file" | cut -d' ' -f1)" = "$(cat "/srv/jouw-driver/backups/foundation-$BACKUP.sha256")"
+          test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE")" = "$REVISION"
+          test "$(docker inspect --format '{{index .Config.Labels "com.jouwdriver.portal-origin"}}' "$IMAGE")" = https://app.jouww.com
+          compose=(docker compose --env-file .app-staging.env --project-name jouw-driver --file private-app.yaml)
+          mkdir /srv/jouw-driver/.deployment-lock
+          work=''
+          changed=false
+          succeeded=false
+          cleanup() {
+            status=$?
+            trap - EXIT
+            if test "$changed" = true && test "$succeeded" = false; then
+              cp "$work/private-app.yaml" private-app.yaml
+              cp "$work/runtime-mode.json" runtime-mode.json
+              cp "$work/release.json" /srv/jouw-driver/release.json
+              "${compose[@]}" up -d --no-deps --wait --wait-timeout 180 app </dev/null || printf 'Previous app requires operator recovery\n' >&2
+            fi
+            test -z "$work" || rm -rf "$work"
+            rmdir /srv/jouw-driver/.deployment-lock
+            exit "$status"
+          }
+          trap cleanup EXIT
+          work=$(mktemp -d .fleet-offer-release.XXXXXX)
+          cp private-app.yaml runtime-mode.json "$work/"
+          cp /srv/jouw-driver/release.json "$work/release.json"
+          sha256sum .app-staging.env .database.env compose.yaml Caddyfile > "$work/preserved.sha256"
+          node --input-type=module <<'UPDATE_IMAGE'
+          import fs from 'node:fs';
+          const state = JSON.parse(fs.readFileSync('runtime-mode.json'));
+          const release = JSON.parse(fs.readFileSync('/srv/jouw-driver/release.json'));
+          if (state.mode !== 'public' || state.revision !== process.env.BASELINE || state.revision !== release.revision || state.image !== release.image)
+            throw Error('Live application revision is outside the approved scope');
+          const backup = fs.statSync('/srv/jouw-driver/backups/foundation-' + process.env.BACKUP + '.tar.age');
+          if (backup.mtimeMs < Date.parse(state.deployedAt)) throw Error('Backup must cover the current deployment');
+          const config = fs.readFileSync('private-app.yaml', 'utf8');
+          if (config.split(state.image).length !== 2) throw Error('Expected exactly one current app image');
+          fs.writeFileSync('private-app.yaml.tmp', config.replace(state.image, process.env.IMAGE), { mode: 0o600 });
+          fs.renameSync('private-app.yaml.tmp', 'private-app.yaml');
+          UPDATE_IMAGE
+          changed=true
+          test "$(sha256sum "$TRANSFER/20261226_fleet_offer.sql" | cut -d' ' -f1)" = "$MIGRATION_SHA"
+          node --env-file=.database.env --input-type=module <<'MIGRATE'
+          import fs from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          const {POSTGREST_SCHEMA,POSTGRES_DB,SCHEMA_ADMIN_USER,SCHEMA_USER,TRANSFER}=process.env;
+          if(POSTGREST_SCHEMA!=='public'||POSTGRES_DB!=='jouw_driver'||![SCHEMA_ADMIN_USER,SCHEMA_USER].every(x=>/^[a-z_][a-z0-9_]{0,62}$/.test(x||''))) throw Error('Unexpected database scope');
+          const read=name=>{
+            const source=fs.readFileSync(TRANSFER+'/'+name,'utf8');
+            if(!/^BEGIN;\s/m.test(source)||!/COMMIT;\s*$/.test(source)) throw Error('Unexpected migration transaction');
+            if ((source.match(/^BEGIN;\s*$/gm)||[]).length!==3 || (source.match(/^COMMIT;\s*$/gm)||[]).length!==3) throw Error('Expected three migrations');
+            return source.replace(/^(BEGIN|COMMIT);\s*$/gm,'').replaceAll(':"schema"','"public"').replaceAll(':"admin_role"','"'+SCHEMA_ADMIN_USER+'"').replaceAll(':"user_role"','"'+SCHEMA_USER+'"');
+          };
+          const sql=["BEGIN; SET LOCAL lock_timeout='5s';",read('20261226_fleet_offer.sql'),
+            "NOTIFY pgrst, 'reload schema';", 'COMMIT;'].join('\n');
+          const result=spawnSync('docker',['compose','--env-file','.database.env','--project-name','jouw-driver','--file','compose.yaml','exec','-T','db','psql','-U','postgres','-d',POSTGRES_DB,'-v','ON_ERROR_STOP=1','-v','VERBOSITY=verbose','-Atq'],{input:sql,encoding:'utf8',timeout:30000});
+          if(result.status!==0) throw Error('Fleet pricing migration failed ('+(/ERROR:\s+([0-9A-Z]{5}):/.exec(result.stderr||'')?.[1]||'unknown SQLSTATE')+')');
+          MIGRATE
+          "${compose[@]}" up -d --no-deps --wait --wait-timeout 180 app </dev/null
+          app=$("${compose[@]}" ps -q app)
+          test "$(docker inspect --format '{{.Config.Image}}' "$app")" = "$IMAGE"
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$app")" = true
+          docker exec "$app" node scripts/preflight.mjs
+          docker exec "$app" node scripts/database-readiness.mjs
+          sha256sum --status --check "$work/preserved.sha256"
+          # Verify the portal serves the exact driver page bundle from the new image.
+          chunk=$(docker exec "$app" sh -ec 'cd /app/.next/static/chunks/app/driver/taximeter; set -- page-*.js; test "$#" -eq 1; test -f "$1"; echo "$1"')
+          [[ "$chunk" =~ ^page-[a-f0-9]+\.js$ ]]
+          expected=$(docker exec "$app" sha256sum "/app/.next/static/chunks/app/driver/taximeter/$chunk" | cut -d' ' -f1)
+          curl -fsS --retry 2 --max-time 25 "https://app.jouww.com/_next/static/chunks/app/driver/taximeter/$chunk" -o "$work/driver.js"
+          test "$(sha256sum "$work/driver.js" | cut -d' ' -f1)" = "$expected"
+          node --input-type=module <<'VERIFY_LIVE'
+          const marketing = 'https://jouww.com';
+          const portal = 'https://app.jouww.com';
+          const get = (url) => fetch(url, {redirect:'error', signal:AbortSignal.timeout(15000)});
+          for (const [path, phrase] of [['/', 'JOUW DRIVER'], ['/ar', 'قُد المستقبل'], ['/fr', 'Conduisez l’avenir'], ['/nl', 'Stuur je toekomst']]) {
+            const response = await get(marketing + path);
+            const html = await response.text();
+            if (!response.ok || !html.includes('jd-cinema jd-kinetic') || !html.includes(phrase) ||
+                !html.includes('href="https://apps.apple.com/be/app/jouw-driver/id6827506924"') ||
+                !html.includes('href="https://github.com/infojouwdriver-commits/jd/releases/download/android-direct/jouw-driver.apk"') ||
+                !html.includes('application/ld+json') || response.headers.get('x-robots-tag')?.includes('noindex'))
+              throw Error('Kinetic homepage verification failed: ' + path);
+          }
+          const pricing=await get(marketing+'/next_api/company-registrations/pricing');
+          const plan=(await pricing.json()).data;
+          if(!pricing.ok || plan?.monthly!==2500 || plan.activation!==20000 || plan.driver!==1000 || plan.vehicle!==1500) throw Error('Pricing unavailable');
+          const logo = await get(marketing + '/cinematic/kinetic-logo.webp');
+          if (!logo.ok || logo.headers.get('content-type')?.split(';')[0] !== 'image/webp') throw Error('Finale logo unavailable');
+          for (const path of ['/login', '/driver-login', '/register-company?lang=fr']) {
+            if (!(await get(portal + path)).ok) throw Error('Portal smoke check failed: ' + path);
+          }
+          if (!(await get(marketing + '/fr/solutions/resources/driver-calculator')).ok) throw Error('Calculator smoke check failed');
+          if (!(await get(marketing + '/sitemap.xml')).ok) throw Error('Sitemap smoke check failed');
+          VERIFY_LIVE
+          node --input-type=module <<'RECORD_RELEASE'
+          import fs from 'node:fs';
+          const old = JSON.parse(fs.readFileSync('runtime-mode.json'));
+          const state = {...old, image: process.env.IMAGE, revision: process.env.REVISION,
+            deployedAt: new Date().toISOString(), previousImage: old.image, verifiedPrelaunchBackup: process.env.BACKUP};
+          for (const file of ['runtime-mode.json', '/srv/jouw-driver/release.json']) {
+            fs.writeFileSync(file + '.tmp', JSON.stringify(state, null, 2) + '\n', {mode:0o600});
+            fs.renameSync(file + '.tmp', file);
+          }
+          RECORD_RELEASE
+          succeeded=true
+          printf 'Fleet pricing and App Store link deployed and verified on jouww.com.\n'
+          REMOTE
+
