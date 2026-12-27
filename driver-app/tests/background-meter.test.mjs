@@ -26,9 +26,9 @@ test('headless points require active identity, reject stale/mocked GPS and stop 
 });
 test('OS start failure clears context and does not claim background activation',async()=>{const f=fixture({failStart:true});await assert.rejects(f.exports.enableBackgroundMeter(f.trip));assert.equal(f.saved.size,0);});
 
-test('background meters all usable points but publishes only the latest; ended trip cannot publish',async()=>{
+test('background meter keeps all usable points local and never publishes to fleet',async()=>{
  const f=fixture();await f.exports.enableBackgroundMeter(f.trip);const now=Date.now();
  const point=time=>({timestamp:time,coords:{latitude:50.85,longitude:4.35,accuracy:5}});
- await f.dispatch({data:{locations:[point(now),point(now-10000)]},error:null});assert.equal(f.points.length,2);assert.equal(f.published.length,1);assert.equal(f.published[0][1].timestamp,now);
- f.endTrip();await f.dispatch({data:{locations:[point(now)]},error:null});assert.equal(f.published.length,1);
+ await f.dispatch({data:{locations:[point(now),point(now-10000)]},error:null});assert.equal(f.points.length,2);assert.equal(f.published.length,0);
+ f.endTrip();await f.dispatch({data:{locations:[point(now)]},error:null});assert.equal(f.published.length,0);
 });

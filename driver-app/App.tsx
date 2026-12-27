@@ -3,7 +3,7 @@ import {ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView
 import {SafeAreaProvider, SafeAreaView} from 'react-native-safe-area-context';
 import {StatusBar} from 'expo-status-bar';
 import DriverMap from './src/DriverMap';
-import FleetLocation from './src/FleetLocation';
+
 import {stopFleetPublishing} from './src/native-fleet-runtime';
 import TripPanel from './src/TripPanel';
 import TripHistory from './src/TripHistory';
@@ -50,7 +50,7 @@ export default function App() {
       <Text style={styles.subtitle}>{profile ? profile.company.name : 'ادخل بحسابك الحالي للوصول إلى بوابة السائق.'}</Text>
       {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
       {profile ? <>
-        <FleetLocation key={fleetGeneration} owner={profile.driver.id} registerStop={registerFleetStop}/>
+        {/* The legacy view has no verified shift context and does not publish fleet coordinates. */}
         <TripPanel profile={profile} onProfile={setProfile} sessionBusy={busy} actionGate={actionGate} onBlockLogout={setBlockLogout} onLocation={setDriverPosition}/>
         <DriverMap position={driverPosition}/>
         <TripHistory key={profile.driver.id} owner={profile.driver.id}/>
