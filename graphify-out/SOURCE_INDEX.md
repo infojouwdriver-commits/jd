@@ -3741,7 +3741,7 @@ Links target the working tree, so line positions can move after changes.
 - `ADMIN` — [L23](../src/components/auth/LoginPageClient.tsx#L23)
 - `COMPANY` — [L24](../src/components/auth/LoginPageClient.tsx#L24)
 - `LoginPageContent()` — [L27](../src/components/auth/LoginPageClient.tsx#L27)
-- `LoginPageClient()` — [L162](../src/components/auth/LoginPageClient.tsx#L162)
+- `LoginPageClient()` — [L132](../src/components/auth/LoginPageClient.tsx#L132)
 
 ## [src/components/auth/PasswordInput.tsx](../src/components/auth/PasswordInput.tsx)
 
