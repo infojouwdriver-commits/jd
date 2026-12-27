@@ -46,10 +46,29 @@ export default function PlatformLanding({
   const language = locale || context.language;
   const t = cinematicCopy[language];
   const plan=useFleetPlan(), fleet=fleetCopy(language,plan);
+  const [drivers,setDrivers]=useState('1'),[cars,setCars]=useState('1');
+  const estimate=plan.monthly+Math.max(0,Number(drivers)-1)*plan.driver+Math.max(0,Number(cars)-1)*plan.vehicle;
+  const [fleetTitle,driverTitle,carTitle,netTitle,grossTitle]={
+    ar:['احسب تكلفة أسطولك شهريًا','السائقون','السيارات','قبل الضريبة','مع الضريبة'],
+    nl:['Uw maandbedrag','Chauffeurs','Voertuigen','Excl. btw','Incl. btw'],
+    fr:['Votre budget mensuel','Chauffeurs','Véhicules','Hors TVA','TVA comprise']
+  }[language];
+  const formatPrice=(cents:number)=>new Intl.NumberFormat(language==='ar'?'en-BE':language+'-BE',{style:'currency',currency:'EUR'}).format(cents/100);
   const downloads = downloadCopy[language];
   const rtl = language === "ar";
   const [registration, setRegistration] = useState(startRegistration);
-  useEffect(()=>{if(/^#invite-[A-F0-9]{12}$/.test(window.location.hash))setRegistration(true)},[]);
+  useEffect(()=>{
+    function handleInvite(){
+      const hash=location.hash;
+      if(!/^#invite-[a-f0-9]{12}$/i.test(hash))return;
+      const destination=registrationHandoff(location.origin,language,configuredPortal);
+      if(destination){location.replace(destination+hash);return;}
+      setRegistration(true);
+    }
+    handleInvite();
+    window.addEventListener('hashchange',handleInvite);
+    return ()=>window.removeEventListener('hashchange',handleInvite);
+  },[language]);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -258,6 +277,17 @@ export default function PlatformLanding({
                   <dt>{label}</dt><dd className="whitespace-nowrap font-semibold text-amber-200" dir="ltr">{amount}</dd>
                 </div>)}
             </dl>
+            <fieldset className="jd-estimate">
+              <legend>{fleetTitle}</legend>
+              <div>{([ [driverTitle,drivers,setDrivers],[carTitle,cars,setCars] ] as const).map(([label,amount,update])=>
+                <label key={label}>{label}<input type="number" inputMode="numeric" min={1} max={9999} value={amount} dir="ltr"
+                 onChange={event=>{const n=event.target.value;if(/^(?:[1-9]\d{0,3})?$/.test(n))update(n)}}
+                 onBlur={()=>{if(!amount)update('1')}}/></label>)}</div>
+              <output aria-live="polite">
+               <span>{netTitle}<bdi dir="ltr">{cars&&drivers?formatPrice(estimate):'—'}</bdi></span>
+               <span>{grossTitle}<bdi dir="ltr">{cars&&drivers?formatPrice(Math.round(estimate*121/100)):'—'}</bdi></span>
+              </output>
+            </fieldset>
             {plan.discount>0&&<p className="text-amber-200">{fleet.promo}</p>}
           </div>
           <div className="jd-price">

@@ -1,4 +1,4 @@
-import {fleetCopy,initialPlan,type FleetPlan} from '../registration/fleet-offer';
+import {inviteHelp,normalizeInvite,fleetCopy,initialPlan,type FleetPlan} from '../registration/fleet-offer';
 import React, {useEffect, useRef, useState} from 'react';
 import {Alert, Linking, Modal, Pressable, Text} from 'react-native';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
@@ -160,7 +160,8 @@ export default function CompanyRegistrationScreen({onClose}: {onClose: () => voi
     }
     if (!submitted.current && (!validate(true) || !acknowledged || !/^\d{6}$/.test(emailCode))) return;
     if(!rates)return;
-    const body = submitted.current ?? {...draft(),plan_id:rates.id,activation_quote:rates.activation-rates.discount,referral:referral.trim().toUpperCase(),email_code:emailCode};
+    if (!submitted.current && referral && !/^[A-F0-9]{12}$/.test(normalizeInvite(referral))) {setMessage(inviteHelp[language]);return;}
+    const body = submitted.current ?? {...draft(),plan_id:rates.id,activation_quote:rates.activation-rates.discount,referral:normalizeInvite(referral),email_code:emailCode};
     submitted.current = body;
     inFlight.current = true;
     setBusy('submit');
@@ -172,14 +173,14 @@ export default function CompanyRegistrationScreen({onClose}: {onClose: () => voi
       submitted.current = null;
     } catch (error) {
       const status = error instanceof ApiError ? error.status : 0;
-      if ([400, 403, 409].includes(status) || (status === 429 && !uncertain)) submitted.current = null;
+      if ([400, 403, 409, 422].includes(status) || (status === 429 && !uncertain)) submitted.current = null;
       setUncertain(submitted.current !== null);
       if (status === 403) {
         setEmailCode('');
         setCodeSent(false);
         setResendAt(0);
       }
-      setMessage(status === 400 ? t.invalid : status === 403 ? t.codeError
+      setMessage(status === 422 ? inviteHelp[language] : status === 400 ? t.invalid : status === 403 ? t.codeError
         : status === 409 ? t.duplicate : status === 429 ? t.rateLimit : t.serverError);
     } finally {
       inFlight.current = false;
@@ -261,7 +262,7 @@ export default function CompanyRegistrationScreen({onClose}: {onClose: () => voi
               <Label muted>{quote.base} · {quote.m} / {{ar:'شهر',fr:'mois',nl:'maand',en:'month'}[language]}</Label>
               <Label muted>{quote.extra} · {quote.d}</Label><Label muted>{quote.car} · {quote.v}</Label>
               <Label muted>{quote.tax}</Label><Label muted>{quote.total}</Label><Label muted>{quote.term}</Label>
-              <Label muted>{quote.how}</Label><Field label={quote.code} value={referral} editable={!busy&&!uncertain} onChangeText={setReferral} maxLength={12}/>
+              <Label muted>{quote.how}</Label><Field label={quote.code} value={referral} editable={!busy&&!uncertain} onChangeText={value=>setReferral(normalizeInvite(value))} maxLength={128} autoCapitalize="characters" autoCorrect={false}/>
               </>:<Label>{API_ORIGIN}/register-company</Label>}
               <Pressable accessibilityRole="checkbox" accessibilityLabel={offer.ack}
                 accessibilityState={{checked: acknowledged, disabled: !!busy || uncertain}}

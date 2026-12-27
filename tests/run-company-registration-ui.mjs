@@ -73,7 +73,7 @@ try{
   assert.equal(await reviewFields.count(),1);
   assert.equal(await reviewFields.getAttribute('maxlength'),'12');
   assert.equal(await reviewFields.inputValue(),'');
-  await reviewFields.fill('abc123def456');
+  await reviewFields.fill('abc123def456');assert.equal(await reviewFields.inputValue(),'ABC123DEF456');
   assert.equal((await dialog.innerText()).includes('synthetic-secret'),false);assert.equal((await dialog.innerText()).includes(values.company_password),false);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));const box=await dialog.boundingBox();assert.ok(box.y>=0&&box.y+box.height<=viewport.height+1,'Dialog stays inside short viewport');
   await page.screenshot({path:`${output}/registration-${language}-${viewport.width}.png`});

@@ -35,12 +35,17 @@ export default function Home(){
   </Row>
   <BillingReminder/>
   {company.is_test&&<Notice>{t('trialAccount')}</Notice>}
-  <View style={{gap:4}}>
-   <Label muted size={14}>{t('hello')}</Label>
-   <Label size={32} bold>{driver.full_name}</Label>
+  <View style={{gap:6,backgroundColor:colors.hero,borderRadius:18,padding:20,overflow:'hidden'}}>
+   <Row style={{justifyContent:'space-between'}}>
+    <View style={{flex:1}}><Label color={colors.heroMuted} size={14}>{t('hello')}</Label></View>
+    <View accessible={false} pointerEvents="none" style={{flexDirection:'row',gap:4,transform:[{skewX:'-24deg'}]}}>
+     {[1,.64,.32].map(opacity=><View key={opacity} style={{width:7,height:19,opacity,backgroundColor:colors.accent}}/>)}
+    </View>
+   </Row>
+   <Label size={30} color={colors.heroText} bold>{driver.full_name}</Label>
    <Row style={{gap:7}}>
-    <Icon name="person-circle-outline" size={16} color={colors.icon}/>
-    <Label muted size={13}>{t(driver.status==='active'?'activeStatus':'otherStatus')}</Label>
+    <Icon name="person-circle-outline" size={16} color={colors.accent}/>
+    <Label color={colors.heroMuted} size={13}>{t(driver.status==='active'?'activeStatus':'otherStatus')}</Label>
    </Row>
   </View>
   {(trip.trip||shift.active)&&<Card style={{borderColor:colors.icon,gap:12}}>

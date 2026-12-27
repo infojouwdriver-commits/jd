@@ -42,49 +42,19 @@ function LoginPageContent({emailEnabled,providers}: {emailEnabled: boolean;provi
 
   return (
     <div
-      className="dark relative flex min-h-[100vh] items-center justify-center overflow-hidden bg-[#0b0f1a] text-white"
-      style={{
-        background:
-          "radial-gradient(1200px 800px at 10% -10%, rgba(56,189,248,0.18), rgba(0,0,0,0) 60%), radial-gradient(900px 700px at 90% 0%, rgba(167,139,250,0.16), rgba(0,0,0,0) 55%), radial-gradient(700px 500px at 50% 110%, rgba(248,113,113,0.12), rgba(0,0,0,0) 50%), linear-gradient(180deg, #0b0f1a 0%, #0a0a0a 100%)",
-      }}
+      className="jd-access dark relative flex min-h-[100vh] items-center justify-center overflow-hidden text-white"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }}
-      />
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-24 -top-24 h-[42rem] w-[42rem] rounded-full blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(56,189,248,0.35), rgba(56,189,248,0))",
-        }}
-      />
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-32 -right-24 h-[36rem] w-[36rem] rounded-full blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(167,139,250,0.32), rgba(167,139,250,0))",
-        }}
-      />
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-10 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(248,113,113,0.22), rgba(248,113,113,0))",
-        }}
-      />
-
+      <svg className="jd-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+       <defs>
+        <pattern id="district" width="172" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+          <path d="M0 0H172V120H0ZM54 0V120M0 68H172M112 68V120" stroke="#264150" strokeWidth="1.5"/>
+        </pattern>
+       </defs>
+       <rect width="1440" height="900" fill="url(#district)"/>
+       <g stroke="#355367" strokeWidth="8"><path d="M-30 586L390 372Q462 342 490 280L628 -20M1080 920L1530 304M966 -36L1274 560L1500 614"/><ellipse cx="273" cy="432" rx="137" ry="176" transform="rotate(-27 273 432)"/></g>
+       <path d="M-30 586L273 432L349 583Q381 646 445 646H932Q992 646 1028 599L1202 363L1138 236L1470 68" stroke="#eec36b" strokeWidth="3" strokeLinejoin="round"/>
+       {[[273,432],[1202,363]].map(([x,y])=><g key={x}><circle cx={x} cy={y} r="23" fill="#edc378" opacity=".14"/><circle cx={x} cy={y} r="9" stroke="#edc378" strokeWidth="4" fill="#0c2032"/></g>)}
+      </svg>
       <div className="absolute right-6 top-6 z-50">
         <Link href="/driver-login">
           <Button
@@ -97,14 +67,14 @@ function LoginPageContent({emailEnabled,providers}: {emailEnabled: boolean;provi
         </Link>
       </div>
 
-      <div className="z-10 mx-auto w-full max-w-md px-4">
+      <div className="jd-entry z-10 mx-auto w-full max-w-md px-4">
         <div className="mb-6 flex overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md">
           <button
             onClick={() => handlePortalSwitch(PortalEnum.ADMIN)}
             className={`flex-1 py-3 text-sm font-medium transition-all ${
               portal === PortalEnum.ADMIN
-                ? "bg-white/15 text-white"
-                : "text-white/40 hover:text-white/70"
+                ? "bg-[#f2c66e] text-[#122638]"
+                : "text-white/85 hover:text-white"
             }`}
           >
             <span className="flex items-center justify-center gap-2">
@@ -116,8 +86,8 @@ function LoginPageContent({emailEnabled,providers}: {emailEnabled: boolean;provi
             onClick={() => handlePortalSwitch(PortalEnum.COMPANY)}
             className={`flex-1 py-3 text-sm font-medium transition-all ${
               portal === PortalEnum.COMPANY
-                ? "bg-white/15 text-white"
-                : "text-white/40 hover:text-white/70"
+                ? "bg-[#f2c66e] text-[#122638]"
+                : "text-white/85 hover:text-white"
             }`}
           >
             <span className="flex items-center justify-center gap-2">
