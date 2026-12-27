@@ -184,7 +184,13 @@ jobs:
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern jouw-driver.apk --dir "$work/previous"
           aapt=$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -name aapt -print | sort -V | tail -1)
           old=$("$aapt" dump badging "$work/previous/jouw-driver.apk" | sed -n '1p')
-          [[ "$old" == "package: name='be.jouwdriver.driver' versionCode='17' versionName='0.3.5'"* ]] || { echo "Unexpected live version; refusing to overwrite"; exit 1; }
+          printf 'Previous %s\n' "$old"
+          case "$old" in
+            "package: name='be.jouwdriver.driver' versionCode='15' versionName='0.3.3'"*|\
+            "package: name='be.jouwdriver.driver' versionCode='16' versionName='0.3.4'"*|\
+            "package: name='be.jouwdriver.driver' versionCode='17' versionName='0.3.5'"*) ;;
+            *) echo "Unexpected live version; refusing to overwrite"; exit 1 ;;
+          esac
           download() {
             curl --fail --silent --show-error --location --retry 2 --max-time 90 \
               -H 'Cache-Control: no-cache' \
