@@ -74,7 +74,7 @@ export default function CompanyDashboard() {
   }
   return (
     <div
-      className="min-h-screen bg-background"
+      className="jd-company-shell min-h-screen bg-background"
       dir={language === "ar" ? "rtl" : "ltr"}
     >
       <header className="border-b bg-card">
@@ -87,7 +87,7 @@ export default function CompanyDashboard() {
               {data?.company.name || c.profile}
             </h1>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <ThemeToggle />
             <Button variant="outline" onClick={reload} disabled={loading}>
               {c.refresh}
@@ -152,7 +152,7 @@ export default function CompanyDashboard() {
               <p className="rounded-xl border p-4 text-sm">{c.trial}</p>
             )}
             {data.can_manage_fleet && (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="jd-stats grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {[
                   [c.drivers, data.summary.drivers],
                   [c.vehicles, data.summary.vehicles],
