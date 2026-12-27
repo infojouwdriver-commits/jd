@@ -918,3 +918,55 @@ html { scrollbar-gutter: stable; scrollbar-color: #718199 #edf1f6; scrollbar-wid
   .shift-print-sheet th, .shift-print-sheet td { overflow-wrap: anywhere; }
   .shift-print-sheet .overflow-x-auto { overflow: visible; }
 }
+
+/* Fleet controls and paper surfaces */
+:root {
+ --background:#f5f4ef; --foreground:#102436; --primary:#12344a; --primary-foreground:#fffaf0;
+ --secondary:#e8ecec; --secondary-foreground:#143044; --muted:#eef0ee; --muted-foreground:#516271;
+ --accent:#f6ead0; --accent-foreground:#5b3e08; --border:#d9dfdf; --input:#b8c5cb; --ring:#96701f;
+ --card-foreground:#102436; --radius:.8rem;
+ --dp-bg:#f5f4ef; --dp-bg-2:#eceae3; --dp-accent:#825706; --dp-action:#103349;
+ --dp-accent-hover:#6a480b; --dp-accent-soft:#c9942421; --dp-accent-soft-2:#c9942412;
+}
+.dark {
+ --background:#081420; --foreground:#f6f7f5; --card:#102435; --card-foreground:#f7f6ef;
+ --primary:#f2c66e; --primary-foreground:#0d1b27; --accent:#233b4b; --accent-foreground:#ffe1a3;
+ --secondary:#1a3043; --secondary-foreground:#eff7ff; --muted:#172d40; --muted-foreground:#b3c5d3;
+ --border:#2c4457; --input:#466071; --ring:#f2c66e;
+ --dp-bg:#081420; --dp-bg-2:#102435; --dp-card:#102435; --dp-card-2:#162f43; --dp-card-3:#203b4f;
+ --dp-accent:#f2c66e; --dp-action:#f2c66e; --dp-action-text:#0d1b27; --dp-accent-hover:#ffe1a3;
+}
+@media screen {
+ .management-workspace .workspace-header {background:#0b1c2b;color:#f8f6f0;border-color:#263e51}
+ .workspace-header :is(.text-muted-foreground,.workspace-brand small){color:#b6c7d4}
+ .workspace-brand span {color:#f2c66e}
+ .workspace-brand::before,.jd-invite h4::before {content:"";display:inline-block;width:19px;height:13px;background:repeating-linear-gradient(90deg,#f2c66e 0 4px,transparent 4px 7px);transform:skew(-22deg);margin-inline-end:10px}
+ .management-workspace .workspace-sidebar{background:#0b1c2b;color:#dbe5ed;border-inline-end:1px solid #293d4d}
+ .workspace-sidebar .workspace-nav-group{color:#9eafbf;font-size:.75rem}
+ .workspace-sidebar .workspace-nav-link:not(.text-destructive){color:#dae4ec;border-radius:8px}
+ .workspace-sidebar .workspace-nav-link.text-destructive{color:#ffb4ad}
+ .workspace-sidebar .workspace-nav-link:hover{background:#20384b}
+ .workspace-sidebar .workspace-nav-link[aria-current=page]{background:#263b4a;color:#ffda90;border-inline-start:3px solid #f2c66e}
+ .management-workspace .workspace-launch-icon{background:#112e41;color:#ffda90;border-radius:12px}
+ .workspace-launch-card:hover{border-color:#b38838;box-shadow:0 6px 22px #12283b12}
+ .workspace-content [data-slot=card],.workspace-launch-card,.dp-card{border-radius:16px;box-shadow:0 3px 14px #12283b08}
+ :is(.workspace-content,.dp-card,table) {font-variant-numeric:tabular-nums}
+ .workspace-content table thead{background:var(--muted)}
+ .workspace-content tbody tr:hover{background:color-mix(in srgb,var(--accent) 50%,transparent)}
+ .workspace-content h1:lang(fr),.workspace-content h1:lang(nl){letter-spacing:-.035em}
+}
+.jd-invite {padding:clamp(16px,3vw,30px);color:#fffaf0;background:#0e2234;border-radius:16px;border-inline-start:4px solid #f2c66e}
+.jd-invite h4{font-size:1.2rem;font-weight:700}
+.jd-invite p{max-width:65ch;color:#c5d3df;line-height:1.75;margin-block:8px 18px}
+.jd-invite div{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.jd-invite code{font:600 clamp(14px,3vw,22px) ui-monospace,monospace;letter-spacing:.1em;color:#ffdc95;overflow-wrap:anywhere}
+.jd-invite button{min-height:44px;border:1px solid #728596;padding:8px 17px;border-radius:10px;cursor:pointer}
+.jd-invite button:last-child{background:#f2c66e;color:#102031;border-color:#f2c66e;font-weight:700}
+.jd-invite input{width:100%;margin-top:12px;background:white;color:#102031}
+.jd-invite button:focus-visible{outline:3px solid white;outline-offset:3px}
+main .jd-legal{background:#faf8f2;color:#152e40;counter-reset:provision;border:0;border-top:5px solid #e4ba65}
+main .jd-legal :is(h1,h2,p,a,time){color:inherit}
+.jd-legal time{font:600 .85rem ui-monospace,monospace}
+.jd-legal section:not(:last-child){border-top:1px solid #c7d0d4;padding-top:20px;counter-increment:provision}
+.jd-legal section:not(:last-child) h2::before{content:counter(provision,decimal-leading-zero);color:#815b13;font:600 .8rem ui-monospace,monospace;margin-inline-end:12px}
+main .jd-legal section p{line-height:1.85;color:#354b59}

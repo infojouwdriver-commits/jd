@@ -22,7 +22,8 @@ export default function LegalDocument({locale, document}: {locale: LegalLocale |
    </header>
    <div className="grid gap-8 md:grid-cols-[16rem_minmax(0,1fr)]">
     <nav aria-label={links.legal} className="flex flex-col gap-2">{legalSlugs.map((slug, index) => <Link key={slug} href={slug === 'privacy' && locale === 'en' ? '/privacy-policy?lang=en' : `/${local}/legal/${slug}`} aria-current={slug === document ? 'page' : undefined} className={`rounded-xl border p-3 ${slug === document ? 'border-[#e0bd5b] text-[#f5d87f]' : 'border-slate-700'}`}>{slug === 'privacy' && locale === 'en' ? title : legalTitles[local][index]}</Link>)}<Link className="px-3 py-2 underline" href="/about">{links.about}</Link><Link className="px-3 py-2 underline" href="/contact">{links.contactPage}</Link></nav>
-    <article className="rounded-2xl bg-[#142238] border border-slate-700 p-5 sm:p-8 space-y-6">
+    <article className="jd-legal rounded-2xl bg-[#142238] border border-slate-700 p-5 sm:p-8 space-y-6">
+     <time dateTime="2026-12-27" dir="ltr">27 · 12 · 2026</time>
      <h1 className="text-3xl font-bold text-[#f5d87f]">{title}</h1>
      {sections.map(([heading, body]) => <section key={heading} className="space-y-2"><h2 className="text-xl font-semibold">{heading}</h2><p className="leading-7 text-slate-200">{body}</p></section>)}
      {document === 'cookies' && <CookiePreferencesButton />}

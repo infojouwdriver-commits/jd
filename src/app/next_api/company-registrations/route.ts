@@ -36,6 +36,7 @@ export const POST=requestMiddleware(async request=>{
   const result=identity
    ? await client.rpc('security_submit_social_company_subscription',{...args,p_provider:identity.provider,p_subject:identity.subject})
    : await client.rpc('security_submit_verified_company_subscription',{...args,p_code_id:proof?.id??null,p_code_hash:proof?.passcode??null});
+  if(result.error?.code==='22023' && result.error.message.includes('Invalid referral'))return createErrorResponse({status:422,errorMessage:'Invalid referral',errorCode:'INVALID_REFERRAL'});
   if(result.error)return createErrorResponse({status:['22023','40001'].includes(result.error.code)?409:result.error.code==='42501'?403:result.error.code==='23505'?409:503,errorMessage:result.error.code==='42501'?'Confirm the company email with a valid code':result.error.code==='23505'?'Registration already exists; contact administration':'Registration temporarily unavailable'});
   return createSuccessResponse(result.data,201);
  }catch{return createErrorResponse({status:503,errorMessage:'Registration temporarily unavailable'});}

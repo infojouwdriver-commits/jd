@@ -19,10 +19,12 @@ export const contractBillingGET=requestMiddleware(async(request,context)=>{
   if(fleet.error)throw fleet.error;
   const start=fleet.data?await client.from('fleet_starts').select('started').eq('contract_id',fleet.data.contract_id).maybeSingle():null;
   if(start?.error)throw start.error;
+  const credits=fleet.data?await client.from('fleet_rewards').select('period_start',{count:'exact',head:true}).eq('beneficiary',companyId):null;
+  if(credits?.error)throw credits.error;
   const dates=start?.data?.started?contractPeriod(start.data.started):null;
   const plan=fleet.data?.plan;
   const schedule=plan?{activation:Math.round((plan.activation-plan.discount)*121/100)/100,started:dates?.startDate??null,end:dates?.endDate??null}:null;
-  return createSuccessResponse({rows:contracts.data.map(row=>({...row,schedule:fleet.data?.contract_id===row.id?schedule:null,referral:row.signed_at&&fleet.data?.contract_id===row.id?fleet.data?.code:null})),total:contracts.count,can_sign:!admin&&membership.data.some(m=>['owner','portal_owner'].includes(m.role))});
+  return createSuccessResponse({rows:contracts.data.map(row=>({...row,redeemed:fleet.data?.contract_id===row.id?credits?.count??0:0,schedule:fleet.data?.contract_id===row.id?schedule:null,referral:row.contract_status==='active'&&row.signed_at&&fleet.data?.contract_id===row.id?fleet.data?.code:null})),total:contracts.count,can_sign:!admin&&membership.data.some(m=>['owner','portal_owner'].includes(m.role))});
  }catch(e){return operationFailure(e);}
 },true);
 export const contractBillingPOST=requestMiddleware(async(request,context)=>{

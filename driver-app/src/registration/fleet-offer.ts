@@ -32,3 +32,13 @@ export function fleetCopy(lang:'ar'|'fr'|'nl'|'en',p:FleetPlan){
  updates:'Extra diensten en komende updates',now:'Nu beschikbaar',calc:'Bereken de omzetverdeling',soon:'Binnenkort',fines:'Verkeersovertredingen beheren en chauffeursgegevens aan de bevoegde instanties doorgeven',more:'We stellen de overige functies voor zodra ze beschikbaar zijn.',end:'JOUW DRIVER houdt uw ritten bij en helpt u ook uw wagenpark te beheren.'}
  }[lang];
 }
+
+export function normalizeInvite(value:string) {
+ return value.trim().replace(/^https:\/\/(?:www\.)?jouww\.com\/(?:ar|fr|nl)\/?#invite-/i,'').replace(/[\s-]/g,'').toUpperCase();
+}
+export const inviteHelp={
+ ar:'رمز الإحالة غير صالح. راجعه مع صاحب الدعوة أو احذفه للمتابعة.',
+ fr:'Code de parrainage invalide. Vérifiez-le avec votre parrain ou effacez-le pour continuer.',
+ nl:'Ongeldige uitnodigingscode. Controleer de code bij de afzender of wis hem om door te gaan.',
+ en:'Invalid referral code. Check with the sender or clear it to continue.',
+};
