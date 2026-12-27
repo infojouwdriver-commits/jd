@@ -184,6 +184,14 @@ try {
           .evaluate((e) => e.open),
         false,
       );
+      if(width===390){
+        const counts=p.locator('.jd-estimate input');
+        await counts.first().fill('2');
+        await counts.last().fill('2');
+        const total=p.locator('.jd-estimate output bdi');
+        assert.equal((await total.first().innerText()).replace(/[^0-9]/g,''),'5000');
+        assert.equal((await total.last().innerText()).replace(/[^0-9]/g,''),'6050');
+      }
       const register = p.locator(".jd-price button");
       await register.click();
       if (portal) {
@@ -216,6 +224,11 @@ try {
         path: output + "/" + lang + "-" + width + ".png",
         fullPage: width === 1440,
       });
+      if(portal && width===390){
+        const invite=await context.newPage();
+        await invite.goto(base+'/'+lang+'#invite-ABC123DEF456');
+        await invite.waitForURL(portal+'/register-company?lang='+lang+'#invite-ABC123DEF456');
+      }
       report.push({ locale: lang, width, reducedMotion: true, pass: true });
       await context.close();
     }
