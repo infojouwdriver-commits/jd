@@ -36,10 +36,12 @@ export default function Home(){
   <BillingReminder/>
   {company.is_test&&<Notice>{t('trialAccount')}</Notice>}
   <View style={{gap:6,backgroundColor:colors.hero,borderRadius:18,padding:20,overflow:'hidden'}}>
-   <View accessible={false} pointerEvents="none" style={{position:'absolute',end:16,top:14,flexDirection:'row',gap:4,transform:[{skewX:'-24deg'}]}}>
-    {[1,.64,.32].map(opacity=><View key={opacity} style={{width:7,height:19,opacity,backgroundColor:colors.accent}}/>)}
-   </View>
-   <Label color={colors.heroMuted} size={14}>{t('hello')}</Label>
+   <Row style={{justifyContent:'space-between'}}>
+    <View style={{flex:1}}><Label color={colors.heroMuted} size={14}>{t('hello')}</Label></View>
+    <View accessible={false} pointerEvents="none" style={{flexDirection:'row',gap:4,transform:[{skewX:'-24deg'}]}}>
+     {[1,.64,.32].map(opacity=><View key={opacity} style={{width:7,height:19,opacity,backgroundColor:colors.accent}}/>)}
+    </View>
+   </Row>
    <Label size={30} color={colors.heroText} bold>{driver.full_name}</Label>
    <Row style={{gap:7}}>
     <Icon name="person-circle-outline" size={16} color={colors.accent}/>
