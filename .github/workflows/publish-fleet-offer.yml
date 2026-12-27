@@ -136,6 +136,8 @@ jobs:
             status=$?
             trap - EXIT
             if test "$changed" = true && test "$succeeded" = false; then
+              cat "$work/Caddyfile" > Caddyfile
+              docker compose --env-file .database.env --project-name jouw-driver --file compose.yaml exec -T edge caddy reload --config /etc/caddy/Caddyfile </dev/null || echo 'Caddy rollback requires review' >&2
               cp "$work/private-app.yaml" private-app.yaml
               cp "$work/runtime-mode.json" runtime-mode.json
               cp "$work/release.json" /srv/jouw-driver/release.json
@@ -147,9 +149,9 @@ jobs:
           }
           trap cleanup EXIT
           work=$(mktemp -d .fleet-offer-release.XXXXXX)
-          cp private-app.yaml runtime-mode.json "$work/"
+          cp private-app.yaml runtime-mode.json Caddyfile "$work/"
           cp /srv/jouw-driver/release.json "$work/release.json"
-          sha256sum .app-staging.env .database.env compose.yaml Caddyfile > "$work/preserved.sha256"
+          sha256sum .app-staging.env .database.env compose.yaml > "$work/preserved.sha256"
           node --input-type=module <<'UPDATE_IMAGE'
           import fs from 'node:fs';
           const state = JSON.parse(fs.readFileSync('runtime-mode.json'));
@@ -187,6 +189,21 @@ jobs:
           test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$app")" = true
           docker exec "$app" node scripts/preflight.mjs
           docker exec "$app" node scripts/database-readiness.mjs
+          node --input-type=module <<'PRICE_ROUTE'
+          import fs from 'node:fs';
+          const caddy = fs.readFileSync('Caddyfile','utf8');
+          const start = caddy.indexOf('\njouww.com, www.jouww.com {');
+          const end = caddy.indexOf('\n}',start);
+          const site = caddy.slice(start,end);
+          const marker = '\n  @unsafe not method GET HEAD';
+          if(start<0 || end<=start || site.split(marker).length!==2 || !site.includes('@api path /next_api') || !site.includes('import jouww_proxy') || site.includes('@public_fleet_rate')) throw Error('Unexpected public host layout');
+          const rule=['  @public_fleet_rate {','    path /next_api/company-registrations/pricing','    method GET HEAD','  }','  handle @public_fleet_rate {','    import jouww_proxy','  }'].join('\n');
+          fs.writeFileSync('Caddyfile',caddy.slice(0,start)+site.replace(marker,'\n'+rule+marker)+caddy.slice(end));
+          PRICE_ROUTE
+          edge=$(docker compose --env-file .database.env --project-name jouw-driver --file compose.yaml ps -q edge)
+          test -n "$edge"
+          docker exec "$edge" caddy validate --config /etc/caddy/Caddyfile
+          docker exec "$edge" caddy reload --config /etc/caddy/Caddyfile
           sha256sum --status --check "$work/preserved.sha256"
           # Verify the portal serves the exact driver page bundle from the new image.
           chunk=$(docker exec "$app" sh -ec 'cd /app/.next/static/chunks/app/driver/taximeter; set -- page-*.js; test "$#" -eq 1; test -f "$1"; echo "$1"')
@@ -210,6 +227,9 @@ jobs:
           const pricing=await get(marketing+'/next_api/company-registrations/pricing');
           const plan=(await pricing.json()).data;
           if(!pricing.ok || plan?.monthly!==2500 || plan.activation!==20000 || plan.driver!==1000 || plan.vehicle!==1500) throw Error('Pricing unavailable');
+          if((await get(marketing+'/next_api/company-registrations')).status!==404) throw Error('Private API isolation failed');
+          const portalPlan=await get(portal+'/next_api/company-registrations/pricing');
+          if(!portalPlan.ok || (await portalPlan.json()).data?.id!==plan.id) throw Error('Portal pricing mismatch');
           const logo = await get(marketing + '/cinematic/kinetic-logo.webp');
           if (!logo.ok || logo.headers.get('content-type')?.split(';')[0] !== 'image/webp') throw Error('Finale logo unavailable');
           for (const path of ['/login', '/driver-login', '/register-company?lang=fr']) {
