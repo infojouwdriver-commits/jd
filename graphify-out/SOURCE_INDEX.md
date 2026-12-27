@@ -543,8 +543,8 @@ Links target the working tree, so line positions can move after changes.
 - `lookupCompany()` — [L115](../driver-app/src/experience/CompanyRegistration.tsx#L115)
 - `sendCode()` — [L135](../driver-app/src/experience/CompanyRegistration.tsx#L135)
 - `advance()` — [L154](../driver-app/src/experience/CompanyRegistration.tsx#L154)
-- `field()` — [L190](../driver-app/src/experience/CompanyRegistration.tsx#L190)
-- `openReference()` — [L210](../driver-app/src/experience/CompanyRegistration.tsx#L210)
+- `field()` — [L191](../driver-app/src/experience/CompanyRegistration.tsx#L191)
+- `openReference()` — [L211](../driver-app/src/experience/CompanyRegistration.tsx#L211)
 
 ## [driver-app/src/experience/Home.tsx](../driver-app/src/experience/Home.tsx)
 
@@ -924,6 +924,8 @@ Links target the working tree, so line positions can move after changes.
 - `initialPlan` — [L2](../driver-app/src/registration/fleet-offer.ts#L2)
 - `prices()` — [L3](../driver-app/src/registration/fleet-offer.ts#L3)
 - `fleetCopy()` — [L7](../driver-app/src/registration/fleet-offer.ts#L7)
+- `normalizeInvite()` — [L36](../driver-app/src/registration/fleet-offer.ts#L36)
+- `inviteHelp` — [L39](../driver-app/src/registration/fleet-offer.ts#L39)
 
 ## [driver-app/src/registration/schema.ts](../driver-app/src/registration/schema.ts)
 
@@ -2877,9 +2879,9 @@ Links target the working tree, so line positions can move after changes.
 
 - `company-registrations/route.ts` — [L1](../src/app/next_api/company-registrations/route.ts#L1)
 - `POST` — [L17](../src/app/next_api/company-registrations/route.ts#L17)
-- `GET` — [L43](../src/app/next_api/company-registrations/route.ts#L43)
-- `review` — [L50](../src/app/next_api/company-registrations/route.ts#L50)
-- `PUT` — [L51](../src/app/next_api/company-registrations/route.ts#L51)
+- `GET` — [L44](../src/app/next_api/company-registrations/route.ts#L44)
+- `review` — [L51](../src/app/next_api/company-registrations/route.ts#L51)
+- `PUT` — [L52](../src/app/next_api/company-registrations/route.ts#L52)
 
 ## [src/app/next_api/company-registrations/service/route.ts](../src/app/next_api/company-registrations/service/route.ts)
 
@@ -4070,8 +4072,9 @@ Links target the working tree, so line positions can move after changes.
 - `PlatformLanding.tsx` — [L1](../src/components/landing/PlatformLanding.tsx#L1)
 - `downloadCopy` — [L32](../src/components/landing/PlatformLanding.tsx#L32)
 - `PlatformLanding()` — [L38](../src/components/landing/PlatformLanding.tsx#L38)
-- `openRegistration()` — [L78](../src/components/landing/PlatformLanding.tsx#L78)
-- `closeRegistration()` — [L92](../src/components/landing/PlatformLanding.tsx#L92)
+- `handleInvite()` — [L61](../src/components/landing/PlatformLanding.tsx#L61)
+- `openRegistration()` — [L97](../src/components/landing/PlatformLanding.tsx#L97)
+- `closeRegistration()` — [L111](../src/components/landing/PlatformLanding.tsx#L111)
 
 ## [src/components/landing/SettlementStudioImport.tsx](../src/components/landing/SettlementStudioImport.tsx)
 
@@ -4285,6 +4288,8 @@ Links target the working tree, so line positions can move after changes.
 - `ContractBillingPanel.tsx` — [L1](../src/components/operations/ContractBillingPanel.tsx#L1)
 - `Contract` — [L12](../src/components/operations/ContractBillingPanel.tsx#L12)
 - `ContractBillingPanel()` — [L13](../src/components/operations/ContractBillingPanel.tsx#L13)
+- `Invitation()` — [L43](../src/components/operations/ContractBillingPanel.tsx#L43)
+- `share()` — [L51](../src/components/operations/ContractBillingPanel.tsx#L51)
 
 ## [src/components/operations/DirectoryToolbar.tsx](../src/components/operations/DirectoryToolbar.tsx)
 
@@ -4416,12 +4421,12 @@ Links target the working tree, so line positions can move after changes.
 - `steps` — [L29](../src/components/registration/CompanyRegistrationDialog.tsx#L29)
 - `RegistrationField()` — [L33](../src/components/registration/CompanyRegistrationDialog.tsx#L33)
 - `CompanyRegistrationDialog()` — [L37](../src/components/registration/CompanyRegistrationDialog.tsx#L37)
-- `sendEmailCode()` — [L48](../src/components/registration/CompanyRegistrationDialog.tsx#L48)
-- `close()` — [L54](../src/components/registration/CompanyRegistrationDialog.tsx#L54)
-- `validate()` — [L55](../src/components/registration/CompanyRegistrationDialog.tsx#L55)
-- `submit()` — [L56](../src/components/registration/CompanyRegistrationDialog.tsx#L56)
-- `applyRegistryCompany()` — [L61](../src/components/registration/CompanyRegistrationDialog.tsx#L61)
-- `changeField()` — [L77](../src/components/registration/CompanyRegistrationDialog.tsx#L77)
+- `sendEmailCode()` — [L51](../src/components/registration/CompanyRegistrationDialog.tsx#L51)
+- `close()` — [L57](../src/components/registration/CompanyRegistrationDialog.tsx#L57)
+- `validate()` — [L58](../src/components/registration/CompanyRegistrationDialog.tsx#L58)
+- `submit()` — [L59](../src/components/registration/CompanyRegistrationDialog.tsx#L59)
+- `applyRegistryCompany()` — [L64](../src/components/registration/CompanyRegistrationDialog.tsx#L64)
+- `changeField()` — [L80](../src/components/registration/CompanyRegistrationDialog.tsx#L80)
 
 ## [src/components/registration/CompanyRegistryLookup.tsx](../src/components/registration/CompanyRegistryLookup.tsx)
 
@@ -5321,7 +5326,7 @@ Links target the working tree, so line positions can move after changes.
 - `contract-billing.ts` — [L1](../src/lib/contract-billing.ts#L1)
 - `command` — [L6](../src/lib/contract-billing.ts#L6)
 - `contractBillingGET` — [L10](../src/lib/contract-billing.ts#L10)
-- `contractBillingPOST` — [L28](../src/lib/contract-billing.ts#L28)
+- `contractBillingPOST` — [L30](../src/lib/contract-billing.ts#L30)
 
 ## [src/lib/contract-document-style.ts](../src/lib/contract-document-style.ts)
 
@@ -5841,7 +5846,7 @@ Links target the working tree, so line positions can move after changes.
 - `LegalLocale` — [L4](../src/lib/public-legal.ts#L4)
 - `legalTitles` — [L6](../src/lib/public-legal.ts#L6)
 - `legalSections` — [L12](../src/lib/public-legal.ts#L12)
-- `legacyEnglishPrivacy` — [L91](../src/lib/public-legal.ts#L91)
+- `legacyEnglishPrivacy` — [L97](../src/lib/public-legal.ts#L97)
 
 ## [src/lib/rate-limit.ts](../src/lib/rate-limit.ts)
 
