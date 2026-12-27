@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "78fbd8baa00d20731f19c67ae0e1cbce57dca3fe",
+  "source_commit_context": "37a9b0879c1548443d801558644ef2276bd02b16",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -64,7 +64,7 @@
     "driver-app/src/experience/ClassicFare.tsx": "7260f86f56a876c2f8f2951a01903858341daf2e1c175ea13da7a537128f77d5",
     "driver-app/src/experience/CompanyRegistration.tsx": "2f60a7e7892e4950fc84853c1cb199ea9d3d6eeb398ebdc1cb59e8fbf4ce75f3",
     "driver-app/src/experience/DriverBalanceEstimate.tsx": "9dd953270739cf2e63be6b9b74f5ce259d0d907098f27cb1303d14219ea339bf",
-    "driver-app/src/experience/Home.tsx": "b774bef73ee385cc0a069a85331a31fd97a504d0a2e862bb167523f5ea57eef5",
+    "driver-app/src/experience/Home.tsx": "1496fcab13b67e572e1657e5274123779fc4065b84efd452a378d3ca0fefa820",
     "driver-app/src/experience/JourneyLoading.tsx": "ba5f1d0a2a87066e4fd86449764790b1b0c501ba9cee5476fb23f746af0ded32",
     "driver-app/src/experience/Messages.tsx": "7bb68cadfd793a9e998de14fd88879a1c4c701c492633ef687bb2b172eee048c",
     "driver-app/src/experience/NavigationBar.tsx": "95d351ac6126a43831e758a333ec0fa5dc4f18d564e691dac8ea43f3af191c2d",
@@ -719,8 +719,8 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "graph.json": "489afb59469754f2845c00ecf0c158d5e4de6f6dee2b3fdce8244802c7aeb074",
-    "GRAPH_REPORT.md": "0a12071364fb3ec7fb657203544bfe0535917f55e3abab1b182aa65db1752833",
+    "graph.json": "509cb78df6dbbb7cc16c69057304b75f4aa7abb876737c475420e8608c76c687",
+    "GRAPH_REPORT.md": "7bf7fdd43d28d1c1f6c936f6bf3bbd08983bceed419c974312e72c11870fa791",
     "health.json": "670a0ef8ff2845d473f30d66ba01dce059825a940f46f8270b467e0c07ef7195",
     "SOURCE_INDEX.md": "6f6342ce59256fed01d4d3c93cb9abd4827ba3ca52da304ef467947b8b48971c",
     "GRAPH_TREE.html": "978efeef4772cc0b9d35a4319a59116bceb2a9e99b70f03f08f41635758af2ad"
