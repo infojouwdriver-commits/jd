@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "2032c32e89e4ac58e4ab1b3a0cac874e940f1bdd",
+  "source_commit_context": "c3b55e9324925659c3749c52ef116bd61bd89ad6",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -288,11 +288,11 @@
     "src/app/next_api/auth/account-deletion-status/route.ts": "5d040f2459e06582fee33667bcc5e6a077e1068f7fb138092eab173c77f143dd",
     "src/app/next_api/auth/account-deletion/route.ts": "3e7bac730aadd2869e00c379b1b50c48e3f2f1ae8ffeba9729ce61355f4d4135",
     "src/app/next_api/auth/account/route.ts": "18a17d4a2b97b3028eb0cfa03ac8910c43b5bf1555d8e594a6dee0cd1c7d6a30",
-    "src/app/next_api/auth/driver-login/route.ts": "e9c7b015e6a371bb8b17565d2c83be3aa206e5d57a3f9380cd53557059b3b8f7",
+    "src/app/next_api/auth/driver-login/route.ts": "5c8d641829d661b96a67b48fe980d23628b8d9ac4aba58e805d9f21d89afac2d",
     "src/app/next_api/auth/google-login/route.ts": "67011ca9598369084de77e2b18ba4cac63724969e215268530f427726be5494c",
-    "src/app/next_api/auth/login/route.ts": "6628acf16ce07b602fb2e44b49b8493152eace5a750e272be28ba9b5b38f2c39",
+    "src/app/next_api/auth/login/route.ts": "b21231821dc7d07d92ec619f3f41c010f0e440e63994b8d6e1d64dba209ffc71",
     "src/app/next_api/auth/logout/route.ts": "26b204e3cc9565d4924c0c6e02d0a259aef79f5f1eb39468eee5b5dc63994690",
-    "src/app/next_api/auth/refresh/route.ts": "880e1a40984282cd76db2f7143e50d9d259b93cb8a108c40ccd292778abd1842",
+    "src/app/next_api/auth/refresh/route.ts": "8ea597efe1cc5638e6f5865c4530a879452d76eb34b48ef4b73ad77aab7df9ae",
     "src/app/next_api/auth/register/route.ts": "0bdeb10ed1887f60b602fc6a968a1f8151be1907c945035405d79c41d19e0943",
     "src/app/next_api/auth/reset-password/route.ts": "d09d51add8892756250b42d8c11afee0b6c6156d95c995642a00f01b2a7be673",
     "src/app/next_api/auth/send-verification/route.ts": "1f61bb061c7f892e0ce7bf79f29e5c90073994082c8a87db3786ade1bfbe63cb",
@@ -652,7 +652,7 @@
     "src/lib/contract-template.ts": "efc824e775c954badf4801bdc599e26609c3e9c3167081ab61ce9b68a2a938a5",
     "src/lib/contract-terms.ts": "572cc3e133ee0a6699efb200a7140060ca39849b4ad6492a2f7bd1947ab99ea7",
     "src/lib/cookie-consent.ts": "d0b0e04f1004d8637cce06fdc36da2e3a510b3c64e61366cfbd577e5ccfd6396",
-    "src/lib/create-response.ts": "64f114fb93cdfacb200be70518d058e1f8dc5eac04da1eb5a8bfbf149d3e4e80",
+    "src/lib/create-response.ts": "f583164a18ae68edb808e6347630df5f62469b51a5b51f3c733faa043ffac526",
     "src/lib/crud-operations.ts": "6c1f5a592f10bafbf8095f58bc8d95d4d1c2f23f2135839bcb0cd73977b8eb3c",
     "src/lib/document-links.ts": "88ad647be0972407eaeb39ce096779e5721c46100b8b887a85539efed2ecad2c",
     "src/lib/driver-account.ts": "485b58ed8745ce8ba9db7edeac8f49b56b119c5a472f2afdcf69956cb2e9e46c",
@@ -741,18 +741,18 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "SOURCE_INDEX.md": "50f94559df4abc2308aea7e3cad0700a3b89bc254d67073ce0c8a7f5e1f479ad",
-    "GRAPH_TREE.html": "a3d6bd01c880aae1ae8028270e6375c94a30fef71fb0fced97ae6e0036d84f57",
-    "health.json": "ce2e9c5370aafb968dd637e1ef2e4bef6bc5bddea5772953971ad5aa9aea55ed",
-    "graph.json": "fc93b6d5c71f7dc984dd2faa1ae7de775733408a314a3be55e0e209b35935131",
-    "GRAPH_REPORT.md": "867dd1230d2826333c9f465aa111735d6d6d7918e7e676e40ab6ba32374da609"
+    "SOURCE_INDEX.md": "a1417a086ccd4452c3d7325829bc25cd5059eab24683ffafcd8bd9cb3a5d1a69",
+    "GRAPH_TREE.html": "3734d3341b588c95995e1cc0fc45d3487837e533d082d548da99b179f778a323",
+    "health.json": "d9399a4e71fe8f12bcae92c55e2d5e8684ab5bed9058fca4b066ac273bd73d01",
+    "graph.json": "3a9c3b813a7d89515bcb348da4011024943f4f8adba9a66ec82e6a5751601eaa",
+    "GRAPH_REPORT.md": "339adde66b1387d08ce46449ea07026297a0b49d96af18a08b6d8197a21ea716"
   },
-  "nodes": 4333,
-  "edges": 14425,
-  "raw_edges": 14766,
-  "communities": 232,
+  "nodes": 4334,
+  "edges": 14436,
+  "raw_edges": 14778,
+  "communities": 230,
   "confidence_counts": {
-    "EXTRACTED": 14502,
+    "EXTRACTED": 14514,
     "INFERRED": 264
   }
 }

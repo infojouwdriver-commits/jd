@@ -5404,10 +5404,11 @@ Links target the working tree, so line positions can move after changes.
 ## [src/lib/create-response.ts](../src/lib/create-response.ts)
 
 - `create-response.ts` — [L1](../src/lib/create-response.ts#L1)
-- `createSuccessResponse()` — [L6](../src/lib/create-response.ts#L6)
-- `createErrorResponse()` — [L24](../src/lib/create-response.ts#L24)
-- `createAuthResponse()` — [L49](../src/lib/create-response.ts#L49)
-- `createLogoutResponse()` — [L88](../src/lib/create-response.ts#L88)
+- `createSuccessResponse()` — [L8](../src/lib/create-response.ts#L8)
+- `createErrorResponse()` — [L26](../src/lib/create-response.ts#L26)
+- `rememberNativeDriver()` — [L51](../src/lib/create-response.ts#L51)
+- `createAuthResponse()` — [L61](../src/lib/create-response.ts#L61)
+- `createLogoutResponse()` — [L102](../src/lib/create-response.ts#L102)
 
 ## [src/lib/crud-operations.ts](../src/lib/crud-operations.ts)
 
