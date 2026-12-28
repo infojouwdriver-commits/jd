@@ -20,35 +20,27 @@ export default function Home(){
  const tripDisabled=!trip.trip&&(shift.active?.work_status==='break'||!!shift.pending||shift.busy||trip.pending>0);
 
  return <Screen>
-  <Row style={{justifyContent:'space-between'}}>
-   <Row style={{flex:1}}>
-    <View style={{width:42,height:42,borderRadius:13,backgroundColor:colors.accent,alignItems:'center',justifyContent:'center'}}>
-     <Icon name="navigate" color={colors.accentText}/>
-    </View>
-    <View style={{flex:1,gap:2}}>
-     <Label size={15} bold>JOUW DRIVER</Label>
-     <Label muted size={12}>{company.name}</Label>
-    </View>
-   </Row>
+  <Row style={{justifyContent:'space-between',gap:10}}>
+   <View style={{flex:1}}>
+    <Label muted size={12}>{t('hello')} · {company.name}</Label>
+    <Label size={22} bold>{driver.full_name}</Label>
+   </View>
    <IconButton label={`${t('bell')}${inbox.unreadNotifications?` · ${inbox.unreadNotifications}`:''}`}
     icon="notifications-outline" count={inbox.unreadNotifications} onPress={()=>router.push('/notifications')}/>
   </Row>
   <BillingReminder/>
   {company.is_test&&<Notice>{t('trialAccount')}</Notice>}
-  <View style={{gap:6,backgroundColor:colors.hero,borderRadius:18,padding:20,overflow:'hidden'}}>
-   <Row style={{justifyContent:'space-between'}}>
-    <View style={{flex:1}}><Label color={colors.heroMuted} size={14}>{t('hello')}</Label></View>
-    <View accessible={false} pointerEvents="none" style={{flexDirection:'row',gap:4,transform:[{skewX:'-24deg'}]}}>
-     {[1,.64,.32].map(opacity=><View key={opacity} style={{width:7,height:19,opacity,backgroundColor:colors.accent}}/>)}
-    </View>
-   </Row>
-   <Label size={30} color={colors.heroText} bold>{driver.full_name}</Label>
-   <Row style={{gap:7}}>
-    <Icon name="person-circle-outline" size={16} color={colors.accent}/>
-    <Label color={colors.heroMuted} size={13}>{t(driver.status==='active'?'activeStatus':'otherStatus')}</Label>
+  <View style={{overflow:'hidden',borderRadius:22,backgroundColor:colors.hero}}>
+   <DriverMap compact position={position} showLocate={false}/>
+   <Row style={{paddingHorizontal:16,paddingVertical:12,justifyContent:'space-between'}}>
+    <Row style={{flex:1,gap:7}}>
+     <Icon name="navigate" color={colors.accent} size={16}/>
+     <View style={{flex:1}}><Label size={12} bold color={colors.heroText}>JOUW DRIVER</Label></View>
+    </Row>
+    <View style={{flexShrink:1}}><Label size={13} color={colors.heroMuted}>{t(driver.status==='active'?'activeStatus':'otherStatus')}</Label></View>
    </Row>
   </View>
-  {(trip.trip||shift.active)&&<Card style={{borderColor:colors.icon,gap:12}}>
+  {(trip.trip||shift.active)&&<Card style={{borderColor:colors.icon,gap:10,borderRadius:20}}>
    <SectionHeading title={trip.trip?t('active'):copy.nextTrip} icon="navigate-circle-outline"/>
    <Label muted size={14}>{trip.trip?t('syncLocal'):t('readyNote')}</Label>
    <Button label={t(trip.trip?'resume':'start')} icon={trip.trip?'navigate':rtl?'arrow-back':'arrow-forward'}
@@ -57,7 +49,6 @@ export default function Home(){
   {error&&<Notice error>{t(error==='security'?'securityError':error as 'error')}</Notice>}
   {trip.pending>0&&<Notice>{t('syncPending')}: {trip.pending}</Notice>}
   <ShiftCard/>
-  <DriverMap compact position={position} showLocate={false}/>
   <Card>
    <SectionHeading title={t('messages')} icon="chatbubbles-outline"
     detail={inbox.unreadMessages?`${inbox.unreadMessages} ${t('unread')}`:undefined}/>
