@@ -7,8 +7,8 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowUpRight,
-  Car,
-  Gauge,
+
+  Users, Wallet, FileText, ShieldCheck,
   Building2,
   Check,
   Globe2,
@@ -22,7 +22,8 @@ import { portalHref, registrationHandoff } from "@/lib/portal-origin";
 import {fleetCopy} from '@/lib/fleet-offer';
 import {useFleetPlan} from './useFleetPlan';
 import MarketingExplore from "./MarketingExplore";
-import Cinema from "./cinematic/Cinema";
+import FleetTour from "./FleetTour";
+import "./fleet-tour.css";
 import { cinematicCopy } from "./cinematic/copy";
 const configuredPortal = process.env.NEXT_PUBLIC_PORTAL_ORIGIN;
 const androidDownload = "https://github.com/infojouwdriver-commits/jd/releases/download/android-direct/jouw-driver.apk";
@@ -123,13 +124,13 @@ export default function PlatformLanding({
           href={locale ? `/${locale}` : "/"}
           aria-label="JOUW DRIVER"
         >
-          <Car size={25} />
+          <Image src="/cinematic/kinetic-logo.webp" width={32} height={32} unoptimized alt=""/>
           <span>
             JOUW <b>DRIVER</b>
           </span>
         </Link>
         <nav className="jd-links" aria-label={t.experience}>
-          <a href="#experience">{t.experience}</a>
+          <a href="#subscription">{t.subscription}</a>
           <a href="#platform">{t.drivers}</a>
           <Link href={resourceHref(language, 'driver-calculator')}>{{ fr: 'Calculateur', nl: 'Calculator', ar: 'الحاسبة' }[language]}</Link>
           <Link href={resourceHref(language, 'faq')}>{t.faq}</Link>
@@ -161,13 +162,29 @@ export default function PlatformLanding({
         </a>
       </header>
       <main>
-        <Cinema key={language} t={t} locale={language} onRegister={openRegistration} />
+        <FleetTour key={language} t={t} locale={language} onRegister={openRegistration} />
         <section className="jd-platform jd-section" id="platform" data-reveal>
           <div className="jd-section-intro">
             <p className="jd-eyebrow">JOUW DRIVER / {t.drivers}</p>
             <h2>{t.driverTitle}</h2>
             <p>{t.driverText}</p>
           </div>
+            <div className="jd-feature-list">
+              {t.driverItems.map((s, i) => (
+                <div key={s}>
+                  <span>0{i + 1}</span>
+                  <h3>{s}</h3>
+                  <Check size={18} />
+                </div>
+              ))}
+              <a
+                className="jd-text-link"
+                href={portalHref("/driver-login", configuredPortal)}
+              >
+                {t.driverLogin}
+                <ArrowUpRight size={20} />
+              </a>
+            </div>
           <div className="jd-app-downloads" id="driver-app-downloads" aria-labelledby="driver-app-downloads-title">
             <h3 id="driver-app-downloads-title">{downloads.title}</h3>
             <div className="jd-app-download-options">
@@ -187,36 +204,6 @@ export default function PlatformLanding({
               <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">Creative Commons 3.0 Attribution License</a>.
             </small>
           </div>
-          <div className="jd-platform-grid">
-            <div className="jd-instrument" aria-hidden="true">
-              <Gauge size={40} />
-              <span>JOUW DRIVER</span>
-              <div className="jd-dial">
-                <i />
-                <strong>
-                  128 640<small>km</small>
-                </strong>
-              </div>
-              <p>{t.demo}</p>
-              <b>{t.active}</b>
-            </div>
-            <div className="jd-feature-list">
-              {t.driverItems.map((s, i) => (
-                <div key={s}>
-                  <span>0{i + 1}</span>
-                  <h3>{s}</h3>
-                  <Check size={18} />
-                </div>
-              ))}
-              <a
-                className="jd-text-link"
-                href={portalHref("/driver-login", configuredPortal)}
-              >
-                {t.driverLogin}
-                <ArrowUpRight size={20} />
-              </a>
-            </div>
-          </div>
         </section>
         <section className="jd-section jd-company" id="companies" data-reveal>
           <div className="jd-section-intro">
@@ -226,16 +213,11 @@ export default function PlatformLanding({
             <h2>{t.companyTitle}</h2>
             <p>{t.companyText}</p>
           </div>
-          <div className="jd-company-network">
-            <span className="jd-network-brand">JOUW DRIVER</span>
-            <div className="jd-network-lines" aria-hidden="true" />
-            {t.companyItems.map((item, i) => (
-              <article key={item}>
-                <span className="jd-node" aria-hidden="true" />
-                <small>0{i + 1}</small>
-                <h3>{item}</h3>
-              </article>
-            ))}
+          <div className="company-ledger">
+            {t.companyItems.map((item,i)=>{
+              const Icon=[Users,Wallet,FileText,ShieldCheck][i]||Users;
+              return <article key={item}><Icon size={24}/><h3>{item}</h3></article>;
+            })}
           </div>
           <a
             className="jd-text-link"
@@ -244,23 +226,6 @@ export default function PlatformLanding({
             {t.companyLogin}
             <ArrowUpRight size={20} />
           </a>
-        </section>
-        <section className="jd-section jd-belgium" id="belgium" data-reveal>
-          <div className="jd-section-intro">
-            <p className="jd-eyebrow">
-              <Globe2 size={18} /> BE / AR · FR · NL
-            </p>
-            <h2>{t.belgium}</h2>
-            <p>{t.belgiumText}</p>
-          </div>
-          <div className="jd-connection-list">
-            {t.connections.map(([title, text]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
         </section>
         <section
           className="jd-section jd-pricing"
@@ -314,6 +279,23 @@ export default function PlatformLanding({
             <h3 className="text-2xl font-semibold">{fleet.updates}</h3>
             <Link className="jd-button jd-outline" href={resourceHref(language,'driver-calculator')}>{fleet.calc}<ArrowUpRight size={18}/></Link>
             <p className="jd-eyebrow">{fleet.soon}</p><p>{fleet.fines}</p><p>{fleet.more}</p>
+          </div>
+        </section>
+        <section className="jd-section jd-belgium" id="belgium" data-reveal>
+          <div className="jd-section-intro">
+            <p className="jd-eyebrow">
+              <Globe2 size={18} /> BE / AR · FR · NL
+            </p>
+            <h2>{t.belgium}</h2>
+            <p>{t.belgiumText}</p>
+          </div>
+          <div className="jd-connection-list">
+            {t.connections.map(([title, text]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
           </div>
         </section>
         <div className="jd-explore">
