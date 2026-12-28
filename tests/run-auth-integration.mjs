@@ -96,6 +96,21 @@ try {
  const otp=totpAt(totpSecret,Math.floor(Date.now()/30000));
  const login=await status('Administrator password and OTP succeeds',request('/next_api/auth/login','POST',{email:rows.users[0].email,password,otp}),200);
  const cookies=login.headers.getSetCookie();assert.equal(cookies.length,2);assert.ok(cookies.every(c=>/HttpOnly/.test(c)&&/Secure/.test(c)&&/SameSite=Lax/.test(c)));checks.push('Production cookies secure and HTTP only');
+ assert.ok(cookies.every(c=>!c.includes('Max-Age=')));
+ const nativePost=(route,body,cookie='',agent='okhttp/4.12.0')=>fetch(base+'/next_api/auth/'+route,{
+   method:'POST',headers:{origin:base,'content-type':'application/json','user-agent':agent,cookie},body:JSON.stringify(body)
+ });
+ const persisted=response=>{
+   const pair=response.headers.getSetCookie();
+   const saved=pair.find(c=>c.startsWith('refresh-token='));
+   assert.ok(saved && saved.includes('Max-Age=2592000;') && saved.includes('Path=/next_api/auth/refresh;') && saved.includes('HttpOnly;') && saved.includes('Secure;'));
+   assert.ok(pair.some(c=>c.startsWith('auth-token=')&&!c.includes('Max-Age=')));
+   return saved.split(';')[0];
+ };
+ const nativeCookie=persisted(await status('Native driver gets durable refresh only',nativePost('login',{email:rows.users[1].email,password}),200));
+ const renewed=persisted(await status('Cold restart with only refresh cookie',nativePost('refresh',{},nativeCookie,'JouwDriver/1 CFNetwork/1490 Darwin/23'),200));
+ assert.notEqual(renewed,nativeCookie);
+ await status('Old driver cookie cannot be replayed',nativePost('refresh',{},nativeCookie),401);
  const cookie=cookies.map(c=>c.split(';')[0]).join('; ');
  await status('Consumed administrator OTP cannot be replayed',request('/next_api/auth/login','POST',{email:rows.users[0].email,password,otp}),401);
  const refresh=await status('MFA verified administrator refresh succeeds',request('/next_api/auth/refresh','POST',{},null,cookie),200);

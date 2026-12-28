@@ -1,137 +1,130 @@
 # Graph Report - JOUW DRIVER  (2026-12-28)
 
 ## Corpus Check
-- 734 files · ~314,990 words
+- 734 files · ~315,089 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4333 nodes · 14425 edges · 232 communities (160 shown, 72 thin omitted)
+- 4334 nodes · 14436 edges · 230 communities (157 shown, 73 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 264 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2032c32e`
+- Built from commit: `c3b55e93`
 - Source hashes are authoritative: run `python3 scripts/code-map.py --check`.
 - Rebuild using the pinned environment: `python scripts/code-map.py` (local AST only).
 
 ## Community Hubs (Navigation)
 - createErrorResponse
-- Button
-- createPostgrestClient
-- Input
-- ref_react
-- stripe-billing.ts
-- usePreferences
-- CompanyRegistrationDialog.tsx
-- email-templates/route.ts
-- preferences.tsx
-- lib/auth.ts
-- cn
-- useTripController.ts
-- dependencies
-- ActiveTripMap.tsx
-- api.ts
 - api-utils.ts
-- ref_node_crypto
-- SiteAIAgent.tsx
+- ref_react
+- Input
+- DialogContent
+- operationFailure
 - framer-motion
-- InvoicesFeaturePage.tsx
-- package.json
-- BackgroundGeolocation
-- driver/taximeter/page.tsx
-- company-registrations/route.ts
-- mobile-location.ts
-- GdprAdminClient.tsx
-- CookieBanner.tsx
-- settlement-studio-export.ts
-- hashString
-- 20261026_invoice_checkout.sql
-- cbe-public-search.ts
-- CompanyRegistration.tsx
-- native-addresses.ts
-- api-client.ts
-- BackgroundGeolocationService.java
-- session.tsx
-- _layout.tsx
-- utils.ts
-- SettlementStudioImport.tsx
-- import-cbe-open-data.py
-- native-journal.ts
+- useTripController.ts
+- preferences.tsx
+- usePreferences
+- next
+- ref_node_crypto
+- lib/auth.ts
+- lucide-react
+- cn
 - dependencies
-- DriverShifts.tsx
-- vervoerbewijs.ts
-- use-toast.ts
-- mobile/package.json
-- samples.ts
-- 20261018_company_lifecycle.sql
-- 20261018_subscription_billing.sql
+- end/route.ts
+- driver/taximeter/page.tsx
+- BackgroundGeolocation
+- package.json
+- Shifts.tsx
+- ActiveTripMap.tsx
+- native-addresses.ts
+- api.ts
+- settlement-studio-export.ts
+- sidebar.tsx
+- 20261026_invoice_checkout.sql
+- company-registrations/route.ts
 - marketing-content.ts
+- CompanyRegistration.tsx
+- BackgroundGeolocationService.java
+- cbe-public-search.ts
+- utils.ts
+- mobile-location.ts
+- company-social.ts
+- next_api/drivers/route.ts
+- SettlementStudioImport.tsx
+- DriverShifts.tsx
+- api-client.ts
+- import-cbe-open-data.py
+- dependencies
+- use-toast.ts
+- session.tsx
+- mobile/package.json
+- vervoerbewijs.ts
+- 20261018_company_lifecycle.sql
+- PlatformLanding.tsx
+- 20261018_subscription_billing.sql
+- samples.ts
 - jouww-cutover.mjs
-- DriverRegisterForm.tsx
+- account-deletion/route.ts
+- SiteAIAgent.tsx
 - 20261019_shift_activity.sql
 - ref_node_fs
 - update-customer-portal.sh
+- welcome-config.ts
 - 20261018_contract_billing.sql
 - 20261024_stripe_billing.sql
-- pdf-generator.ts
-- form.tsx
-- company-social.ts
-- RegisterForm.tsx
 - DriverSettlementCalculator.tsx
 - 20261226_fleet_offer.sql
-- TripPointJournal.java
-- CompanyLoginForm.tsx
-- welcome-config.ts
-- company-pricing.ts
+- public-contact.ts
 - renderer.ts
+- TripPointJournal.java
 - compilerOptions
 - municipal-test-documents.ts
 - AppLanguage
+- app/layout.tsx
+- stripe-billing-core.ts
+- submit/route.ts
+- RouteMap.tsx
+- [resource]/page.tsx
 - DriverSettlementsPanel.tsx
 - "schema".security_operations_centre
 - 20261016_native_push.sql
+- jspdf
+- DriverLayoutShell.tsx
 - LegalDocument.tsx
-- AdminCompanyRegistration.tsx
-- approval-mail-scheduler.ts
 - trip-journal.ts
 - BackgroundGeolocation
 - scripts
 - command.tsx
 - convert-database.mjs
-- receipt/page.tsx
-- MarketingEditorial.tsx
-- [resource]/page.tsx
+- AdminCompanyRegistration.tsx
 - Override
+- FleetPanel.tsx
 - 20261019_driver_shifts.sql
 - devDependencies
 - carousel.tsx
 - apply-release.mjs
-- public-contact.ts
-- receipts/[token]/route.ts
-- RouteMap.tsx
-- PlatformLanding.tsx
 - 20261226_shift_privacy.sql
-- [locale]/page.tsx
-- LoginPageClient.tsx
+- form.tsx
+- ManagementShell.tsx
 - settlement-extraction/route.ts
+- CookieBanner.tsx
 - push-worker.mjs
+- [locale]/page.tsx
 - DriverGuideSection.tsx
 - settings-model.ts
 - 20261012_accounts_messages.sql
 - 20261203_driver_settlement_studio.sql
 - chart.tsx
-- PublicInfo.tsx
-- replies/route.ts
+- DriverFleetShift.tsx
+- PDFGenerator
 - "schema".security_fleet_locations
-- context-menu.tsx
 - settlements/[token]/page.tsx
-- documents/route.ts
+- LandingNav.tsx
+- pdf-generator.ts
 - "schema".company_registrations
-- class-variance-authority
-- EmailTemplatesPanel.tsx
 - FaqPage.tsx
 - chat/route.ts
-- pagination.tsx
 - configure-stripe.mjs
 - recover-db-log.mjs
 - scripts
@@ -139,33 +132,36 @@
 - "schema".company_change_requests
 - 20261026_manual_invoices.sql
 - navigation-menu.tsx
+- toggle-group.tsx
 - drawer.tsx
+- documents/route.ts
 - sheet.tsx
 - verify-private-owner.cjs
 - 20261028_receipt_email.sql
 - 20261115_account_deletion.sql
-- HomepageAdSlotSection.tsx
-- activity/route.ts
 - [...path]/route.ts
 - driverShiftPdf
 - makeStudioPdf
 - configure-mail.mjs
 - ref_node_path
 - driver-app/tsconfig.json
-- LiveMap.tsx
 - "schema".company_staff_events
 - 20261019_email_identity.sql
 - 20261109_chiron_realtime.sql
 - 20261115_contact_approval_alerts.sql
 - definitions.d.ts
 - database-readiness.mjs
+- EmailTemplatesPanel
 - activate-chiron-production.sh
 - publish-customer-runtime.sh
 - update-customer-ui.sh
+- AccountDeletion
 - "schema".security_issue_subscription_demo
 - "schema".security_email_contract
 - 20261115_chiron_onboarding.sql
 - "schema".road_reports
+- LanguageProvider
+- contract-template.ts
 - gifenc.d.ts
 - admin-enrollment.mjs
 - devDependencies
@@ -176,19 +172,20 @@
 - 20261104_company_tariffs.sql
 - 20261114_email_templates.sql
 - 20261122_company_social_registration.sql
-- migrate-secrets.mjs
-- avatar.tsx
 - ModeEnum
 - container-scroll-animation.tsx
+- driver-activity.ts
 - prepare-customer-runtime.sh
 - 20261023_app_experience.sql
 - "schema".security_save_company_email
+- scroll-area.tsx
 - AirportNotices
 - company-portal/drivers/route.ts
 - company-portal/vehicles/route.ts
 - invoices/send/route.ts
 - view/route.ts
 - websocket/route.ts
+- ModeEnum
 - address-search.ts
 - backup.sh
 - public.security_enroll_initial_owner
@@ -200,6 +197,7 @@
 - "schema".settlement_share_revocations
 - preflight.mjs
 - global-error.tsx
+- PortalEnum
 - backup-foundation.sh
 - import-private-archive.sh
 - 20261121_admin_company_onboarding.sql
@@ -221,14 +219,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `locate()` --references--> `Location`  [EXTRACTED]
   driver-app/src/DriverMap.tsx → mobile/plugins/background-geolocation/definitions.d.ts
+- `close()` --references--> `Alert`  [EXTRACTED]
+  driver-app/src/experience/CompanyRegistration.tsx → src/components/ui/alert.tsx
 - `locate()` --indirect_call--> `value()`  [INFERRED]
   driver-app/src/experience/PickupLocation.tsx → scripts/convert-database.mjs
 - `load()` --indirect_call--> `endpoint()`  [INFERRED]
   src/app/admin/account-deletions/page.tsx → driver-app/src/native-addresses.ts
 - `complete()` --indirect_call--> `endpoint()`  [INFERRED]
   src/app/admin/account-deletions/page.tsx → driver-app/src/native-addresses.ts
-- `publish()` --indirect_call--> `draft()`  [INFERRED]
-  src/components/app-experience/AppExperiencePanel.tsx → driver-app/src/experience/CompanyRegistration.tsx
 
 ## Import Cycles
 - 2-file cycle: `src/lib/api-utils.ts -> src/lib/create-response.ts -> src/lib/api-utils.ts`
@@ -241,231 +239,231 @@
 - 4-file cycle: `src/lib/api-utils.ts -> src/lib/rate-limit.ts -> src/lib/auth.ts -> src/lib/crud-operations.ts -> src/lib/api-utils.ts`
 - 4-file cycle: `src/lib/api-utils.ts -> src/lib/security-guard.ts -> src/lib/auth.ts -> src/lib/crud-operations.ts -> src/lib/api-utils.ts`
 
-## Communities (232 total, 72 thin omitted)
+## Communities (230 total, 73 thin omitted)
 
 ### Community 0 - "createErrorResponse"
 Cohesion: 0.07
-Nodes (120): GET, GET, executeApprovedRequest(), GET, getTableName(), POST, PUT, DELETE (+112 more)
+Nodes (129): bcryptjs, GET, executeApprovedRequest(), GET, getTableName(), POST, PUT, DELETE (+121 more)
 
-### Community 1 - "Button"
-Cohesion: 0.05
-Nodes (75): SUBSCRIPTION_OFFER, subscriptionOfferCopy, ChironSyncPage(), Page(), Page(), Page(), CompanyDashboardPage(), ContractPrintPage() (+67 more)
+### Community 1 - "api-utils.ts"
+Cohesion: 0.04
+Nodes (93): welcomePayload(), command, GET, POST, GET, PUT, POST, POST (+85 more)
 
-### Community 2 - "createPostgrestClient"
+### Community 2 - "ref_react"
 Cohesion: 0.05
-Nodes (67): welcomePayload(), command, GET, POST, PUT, POST, schema, GET (+59 more)
+Nodes (82): SUBSCRIPTION_OFFER, subscriptionOfferCopy, DeletionStatusPage(), kinds, Page(), Page(), Page(), CompanyDashboardPage() (+74 more)
 
 ### Community 3 - "Input"
-Cohesion: 0.08
-Nodes (80): CompanyContractsPage(), EditCompanyPage(), PlatformContract, PlatformContractsPage(), Company, Distributor, DistributorsPage(), AdminDriversPage() (+72 more)
-
-### Community 4 - "ref_react"
 Cohesion: 0.06
-Nodes (64): nextConfig, lucide-react, next, sonner, AccountDeletionsPage(), formatDate(), Request, kinds (+56 more)
+Nodes (74): AdSlot, AdSlotsPage(), EMPTY_FORM, AppExperiencePage(), metadata, CompaniesPage(), CompaniesPageContent(), Company (+66 more)
 
-### Community 5 - "stripe-billing.ts"
+### Community 4 - "DialogContent"
+Cohesion: 0.06
+Nodes (82): class-variance-authority, Company, CompanyContractsPage(), Contract, Signature, Company, EditCompanyPage(), Company (+74 more)
+
+### Community 5 - "operationFailure"
 Cohesion: 0.05
-Nodes (75): stripe, amount, command, date, formSchema, GET, id, invalid() (+67 more)
+Nodes (77): amount, command, date, formSchema, GET, id, invalid(), POST (+69 more)
 
-### Community 6 - "usePreferences"
-Cohesion: 0.13
-Nodes (49): Account(), AccountDeletion(), secureOptions, useActivityFilters(), ActivityFilters(), BillingReminder(), dismissed, CompanyRegistrationScreen() (+41 more)
-
-### Community 7 - "CompanyRegistrationDialog.tsx"
-Cohesion: 0.06
-Nodes (53): AdSlot, AdSlotsPage(), EMPTY_FORM, AppExperiencePage(), metadata, CompaniesPage(), CompaniesPageContent(), Company (+45 more)
-
-### Community 8 - "email-templates/route.ts"
-Cohesion: 0.06
-Nodes (61): resend, dynamic, GET(), headers, available(), GET, POST, schema (+53 more)
-
-### Community 9 - "preferences.tsx"
-Cohesion: 0.04
-Nodes (58): eslint, react, react-dom, @types/react, typescript, zod, main, name (+50 more)
-
-### Community 10 - "lib/auth.ts"
-Cohesion: 0.09
-Nodes (58): bcryptjs, callback(), GET, PUT, driverLoginSchema, findCredentialByPhoneSafely(), findDriverByPhone(), findFirstByField() (+50 more)
-
-### Community 11 - "cn"
-Cohesion: 0.05
-Nodes (64): @radix-ui/react-dropdown-menu, @radix-ui/react-menubar, CardFooter, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioItem (+56 more)
-
-### Community 12 - "useTripController.ts"
-Cohesion: 0.08
-Nodes (48): styles, ActionGate, createActionGate(), DriverProfile, DriverVehicle, Context, enableBackgroundMeter(), stopBackgroundMeter() (+40 more)
-
-### Community 13 - "dependencies"
+### Community 6 - "framer-motion"
 Cohesion: 0.03
-Nodes (70): dependencies, autoprefixer, bcryptjs, @capacitor/core, class-variance-authority, clsx, cmdk, date-fns (+62 more)
+Nodes (70): framer-motion, DriverNotificationsPage(), glassCard, Notification, requestNotificationPermission(), showBrowserNotification(), DriverProfileRoute(), DriverTestPage() (+62 more)
 
-### Community 14 - "ActiveTripMap.tsx"
-Cohesion: 0.07
-Nodes (55): DriverMap(), DriverMapProps, DriverMapView(), calculateRoute(), locate(), navigate(), showWholeRoute(), RouteStatus (+47 more)
-
-### Community 15 - "api.ts"
+### Community 7 - "useTripController.ts"
 Cohesion: 0.05
-Nodes (53): AccountDeletionStatus, AccountInfo, ActivityPage, ActivityQuery, ActivityTrip, ApiError, createDriverApi(), downloadPdf() (+45 more)
+Nodes (63): App(), login(), styles, ActionGate, createActionGate(), DriverProfile, DriverVehicle, Context (+55 more)
 
-### Community 16 - "api-utils.ts"
-Cohesion: 0.06
-Nodes (52): GET, POST, schema, POST, schema, POST, VALID_TYPES, GET (+44 more)
-
-### Community 17 - "ref_node_crypto"
-Cohesion: 0.10
-Nodes (32): connection, POST, GET, POST, generateTripHash(), generateTripUuid(), getRetentionDate(), POST (+24 more)
-
-### Community 18 - "SiteAIAgent.tsx"
-Cohesion: 0.06
-Nodes (41): next-themes, DriverLayout(), dynamic, metadata, RootLayout(), viewport, apiFetch(), ApiResponse (+33 more)
-
-### Community 19 - "framer-motion"
-Cohesion: 0.07
-Nodes (30): framer-motion, AdminLayout(), DashboardPage(), AdminDashboard(), DashboardClient(), DriverInfo, DriverLayoutContent(), TabItem() (+22 more)
-
-### Community 20 - "InvoicesFeaturePage.tsx"
-Cohesion: 0.07
-Nodes (36): Page(), Page(), Page(), Page(), Page(), Page(), FeatureDetailCard(), FeatureDetailCardProps (+28 more)
-
-### Community 21 - "package.json"
+### Community 8 - "preferences.tsx"
 Cohesion: 0.04
-Nodes (45): engines, node, @capacitor/core, eslint, react, react-dom, @types/react, typescript (+37 more)
+Nodes (73): eslint, react, react-dom, @types/react, typescript, zod, main, name (+65 more)
 
-### Community 22 - "BackgroundGeolocation"
+### Community 9 - "usePreferences"
+Cohesion: 0.12
+Nodes (57): Period, periodDates(), validDay(), validRange(), DriverMap(), Account(), ActiveTrip(), ActiveTripMap() (+49 more)
+
+### Community 10 - "next"
+Cohesion: 0.07
+Nodes (66): nextConfig, next, sonner, AccountDeletionsPage(), formatDate(), Request, AdminAccountPage(), ApprovalRequest (+58 more)
+
+### Community 11 - "ref_node_crypto"
+Cohesion: 0.05
+Nodes (65): resend, dynamic, GET(), headers, available(), GET, POST, schema (+57 more)
+
+### Community 12 - "lib/auth.ts"
+Cohesion: 0.08
+Nodes (64): callback(), GET, PUT, driverLoginSchema, findCredentialByPhoneSafely(), findDriverByPhone(), findFirstByField(), getDriverEmailCandidates() (+56 more)
+
+### Community 13 - "lucide-react"
+Cohesion: 0.06
+Nodes (62): @hookform/resolvers, lucide-react, react-hook-form, CompanyLoginForm(), CompanyLoginFormData, CompanyLoginFormProps, companyLoginSchema, DriverRegisterForm() (+54 more)
+
+### Community 14 - "cn"
+Cohesion: 0.05
+Nodes (65): @radix-ui/react-accordion, @radix-ui/react-context-menu, @radix-ui/react-dropdown-menu, @radix-ui/react-menubar, AccordionContent, AccordionItem, AccordionTrigger, AlertTitle (+57 more)
+
+### Community 15 - "dependencies"
+Cohesion: 0.03
+Nodes (71): dependencies, autoprefixer, bcryptjs, @capacitor/core, class-variance-authority, clsx, cmdk, date-fns (+63 more)
+
+### Community 16 - "end/route.ts"
+Cohesion: 0.08
+Nodes (42): Company, generateTripHash(), generateTripUuid(), getRetentionDate(), POST, canonicalChironEnvironment(), chironDestination(), ChironError (+34 more)
+
+### Community 17 - "driver/taximeter/page.tsx"
+Cohesion: 0.08
+Nodes (50): ReceiptPage(), ReceiptWorkspace(), BottomSheetModal(), buildGoogleMapsUrl(), buildWazeUrl(), calculateActualDistance(), calculateDistance(), DriverActionButton() (+42 more)
+
+### Community 18 - "BackgroundGeolocation"
 Cohesion: 0.07
 Nodes (10): Capacitor, CoreLocation, CryptoKit, Foundation, BackgroundGeolocation, formatLocation(), Watcher, TripPointJournal (+2 more)
 
-### Community 23 - "driver/taximeter/page.tsx"
+### Community 19 - "package.json"
+Cohesion: 0.04
+Nodes (43): engines, node, @capacitor/core, eslint, react, react-dom, @types/react, typescript (+35 more)
+
+### Community 20 - "Shifts.tsx"
 Cohesion: 0.09
-Nodes (41): BottomSheetModal(), buildGoogleMapsUrl(), buildWazeUrl(), calculateActualDistance(), calculateDistance(), DriverActionButton(), GlassCard(), LocationPoint (+33 more)
+Nodes (32): Context, useShiftState(), submit(), start(), shiftDate(), ShiftDocumentQr(), Shifts(), clearForm() (+24 more)
 
-### Community 24 - "company-registrations/route.ts"
+### Community 21 - "ActiveTripMap.tsx"
 Cohesion: 0.09
-Nodes (37): companyRegistrationSchema, normalizeCompanyDriverPhone(), unverifiedBestuurderspas, cents, db(), dynamic, edit, failure() (+29 more)
+Nodes (37): DriverMapProps, DriverMapView(), calculateRoute(), locate(), navigate(), showWholeRoute(), RouteStatus, token (+29 more)
 
-### Community 25 - "mobile-location.ts"
-Cohesion: 0.07
-Nodes (34): attemptSilentRefresh(), AuthProvider(), copy, DriverFleetShift(), GeolocationPoint, messages, useGeolocation(), UseGeolocationOptions (+26 more)
+### Community 22 - "native-addresses.ts"
+Cohesion: 0.11
+Nodes (39): Failure, messages, PickupLocation(), locate(), useRoadReports(), submit(), airportPlaces, airportQueries (+31 more)
 
-### Community 26 - "GdprAdminClient.tsx"
+### Community 23 - "api.ts"
 Cohesion: 0.08
-Nodes (34): ApprovalRequest, ApprovalRequestsPage(), DriverRegistrationRequest, DriverRequestCard(), EmptyState(), GeneralRequestCard(), GdprAdminPage(), metadata (+26 more)
+Nodes (33): AccountDeletionStatus, AccountInfo, ActivityPage, ActivityQuery, ActivityTrip, ApiError, createDriverApi(), downloadPdf() (+25 more)
 
-### Community 27 - "CookieBanner.tsx"
-Cohesion: 0.08
-Nodes (35): DeletionStatusPage(), AdminAccountPage(), DriverProfileRoute(), PrivacyCenter(), AccountDeletion(), submit(), AccountSettings(), DriverData (+27 more)
-
-### Community 28 - "settlement-studio-export.ts"
+### Community 24 - "settlement-studio-export.ts"
 Cohesion: 0.12
 Nodes (28): exceljs, fflate, formats, SettlementStudioPreview(), labels, studioCopy(), StudioLabel, studioMoney() (+20 more)
 
-### Community 29 - "hashString"
-Cohesion: 0.11
-Nodes (29): GET, resolveDistributorInfo(), resolveEffectiveUserType(), driverInput, POST, registration, POST, PUT (+21 more)
+### Community 25 - "sidebar.tsx"
+Cohesion: 0.06
+Nodes (32): @radix-ui/react-separator, @radix-ui/react-tooltip, Separator, Sidebar, SidebarContent, SidebarContext, SidebarFooter, SidebarGroup (+24 more)
 
-### Community 30 - "20261026_invoice_checkout.sql"
+### Community 26 - "20261026_invoice_checkout.sql"
 Cohesion: 0.08
 Nodes (22): invoice_activation_begin, invoice_activation_paid, invoice_checkout_active, invoice_company_begin, invoice_payment_guard, invoice_receipt_immutable, invoice_service_guard, "schema".invoice_checkout_receipts (+14 more)
 
-### Community 31 - "cbe-public-search.ts"
-Cohesion: 0.12
-Nodes (32): saxes, errors, POST, query, headers, input, POST, unavailable() (+24 more)
-
-### Community 32 - "CompanyRegistration.tsx"
-Cohesion: 0.09
-Nodes (28): CompanyRegistrationReceipt, apply(), advance(), change(), draft(), field(), sendCode(), validate() (+20 more)
-
-### Community 33 - "native-addresses.ts"
-Cohesion: 0.12
-Nodes (32): airportPlaces, airportQueries, buildBelgianSearchUrl(), categories, clean(), coordinate(), countries, createAddressSearch() (+24 more)
-
-### Community 34 - "api-client.ts"
+### Community 27 - "company-registrations/route.ts"
 Cohesion: 0.11
-Nodes (27): DriverLoginPage(), DriverNotificationsPage(), glassCard, Notification, requestNotificationPermission(), showBrowserNotification(), DriverGoogleLoginButton(), DriverLoginClient() (+19 more)
+Nodes (32): cents, db(), dynamic, edit, failure(), GET, notice, POST (+24 more)
 
-### Community 35 - "BackgroundGeolocationService.java"
+### Community 28 - "marketing-content.ts"
+Cohesion: 0.14
+Nodes (29): dynamicParams, generateMetadata(), Props, SolutionsPage(), dynamicParams, generateMetadata(), Props, SolutionPage() (+21 more)
+
+### Community 29 - "CompanyRegistration.tsx"
+Cohesion: 0.09
+Nodes (28): CompanyRegistrationReceipt, apply(), CompanyRegistrationScreen(), advance(), change(), close(), draft(), field() (+20 more)
+
+### Community 30 - "BackgroundGeolocationService.java"
 Cohesion: 0.09
 Nodes (4): BackgroundGeolocationService, LocalBinder, LocationCallback, Watcher
 
-### Community 36 - "session.tsx"
-Cohesion: 0.10
-Nodes (27): App(), logout(), apiConnectionKey(), invoice(), clearReceiptCache(), directory(), shareAccountExport(), shareReceipt() (+19 more)
+### Community 31 - "cbe-public-search.ts"
+Cohesion: 0.12
+Nodes (30): saxes, POST, headers, input, POST, unavailable(), Database, lookupOpenDataCompany() (+22 more)
 
-### Community 37 - "_layout.tsx"
-Cohesion: 0.09
-Nodes (26): Period, periodDates(), validDay(), validRange(), DriverMessage, DriverNotification, Layout(), Navigation() (+18 more)
-
-### Community 38 - "utils.ts"
+### Community 32 - "utils.ts"
 Cohesion: 0.06
-Nodes (24): clsx, @radix-ui/react-accordion, @radix-ui/react-hover-card, @radix-ui/react-progress, @radix-ui/react-radio-group, @radix-ui/react-scroll-area, @radix-ui/react-slider, react-day-picker (+16 more)
+Nodes (23): clsx, @radix-ui/react-avatar, @radix-ui/react-checkbox, @radix-ui/react-hover-card, @radix-ui/react-progress, @radix-ui/react-radio-group, @radix-ui/react-slider, react-day-picker (+15 more)
 
-### Community 39 - "SettlementStudioImport.tsx"
+### Community 33 - "mobile-location.ts"
+Cohesion: 0.11
+Nodes (23): GeolocationPoint, messages, useGeolocation(), UseGeolocationOptions, LocationPoint, useSmartGeolocation(), clearNativeTripPoints(), createNativeLocationWatch() (+15 more)
+
+### Community 34 - "company-social.ts"
+Cohesion: 0.11
+Nodes (26): jose, apply, headers, url, GET(), dynamic, LoginPage(), metadata (+18 more)
+
+### Community 35 - "next_api/drivers/route.ts"
+Cohesion: 0.13
+Nodes (21): driverInput, POST, registration, POST, PUT, POST, GET, POST (+13 more)
+
+### Community 36 - "SettlementStudioImport.tsx"
 Cohesion: 0.16
 Nodes (27): SettlementStudioImport(), ai(), choose(), extract(), sourceFile(), targetFor(), uploadMime(), AdjustmentKind (+19 more)
 
-### Community 40 - "import-cbe-open-data.py"
+### Community 37 - "DriverShifts.tsx"
+Cohesion: 0.14
+Nodes (23): qrcode, ShiftPage(), GET, DocumentQr(), DriverShifts(), downloadPdf(), statuses, shiftCopy (+15 more)
+
+### Community 38 - "api-client.ts"
+Cohesion: 0.12
+Nodes (21): DriverLoginPage(), DriverGoogleLoginButton(), DriverLoginClient(), DriverLoginContent(), LanguageToggle(), useFleetPlan(), fields, FleetPricingAdmin() (+13 more)
+
+### Community 39 - "import-cbe-open-data.py"
 Cohesion: 0.14
 Nodes (10): build(), check(), fingerprint(), git(), selected_paths(), address(), build_database(), main() (+2 more)
 
-### Community 41 - "native-journal.ts"
-Cohesion: 0.11
-Nodes (18): login(), check(), open(), run(), submit(), journalBytes(), assertNativeCryptoReady(), keys (+10 more)
-
-### Community 42 - "dependencies"
+### Community 40 - "dependencies"
 Cohesion: 0.07
 Nodes (29): dependencies, expo, expo-application, expo-constants, expo-crypto, expo-file-system, expo-haptics, expo-linking (+21 more)
 
-### Community 43 - "DriverShifts.tsx"
-Cohesion: 0.14
-Nodes (22): qrcode, ShiftPage(), DocumentQr(), DriverShifts(), downloadPdf(), statuses, shiftCopy, DriverShift (+14 more)
-
-### Community 44 - "vervoerbewijs.ts"
-Cohesion: 0.12
-Nodes (20): jspdf, qrcode, configurePdfFonts(), chironColor(), chironLabel(), fmtDateTime(), fmtGps(), fmtTime() (+12 more)
-
-### Community 45 - "use-toast.ts"
+### Community 41 - "use-toast.ts"
 Cohesion: 0.12
 Nodes (25): @radix-ui/react-toast, Toast, ToastAction, ToastActionElement, ToastClose, ToastDescription, ToastProps, ToastTitle (+17 more)
 
-### Community 46 - "mobile/package.json"
+### Community 42 - "session.tsx"
+Cohesion: 0.12
+Nodes (22): logout(), apiConnectionKey(), invoice(), clearReceiptCache(), directory(), shareAccountExport(), shareReceipt(), shareShiftReport() (+14 more)
+
+### Community 43 - "mobile/package.json"
 Cohesion: 0.07
 Nodes (26): dependencies, @capacitor/android, @capacitor-community/background-geolocation, @capacitor/core, @capacitor/ios, @capacitor/local-notifications, devDependencies, @capacitor/cli (+18 more)
 
-### Community 47 - "samples.ts"
-Cohesion: 0.14
-Nodes (21): contractInvitation(), copy, verificationDesign(), VerificationPurpose, contractDesign(), ContractEmailData, copy, SignatureEvidence (+13 more)
+### Community 44 - "vervoerbewijs.ts"
+Cohesion: 0.13
+Nodes (22): dynamic, GET(), headers, runtime, chironColor(), chironLabel(), fmtDateTime(), fmtGps() (+14 more)
 
-### Community 48 - "20261018_company_lifecycle.sql"
+### Community 45 - "20261018_company_lifecycle.sql"
 Cohesion: 0.13
 Nodes (14): companies_archive_name, company_lifecycle_events_company, drivers_company_archive, jd_company_driver_guard, jd_company_preserve_history, jd_company_trip_start_guard, jd_company_vehicle_guard, "schema".company_lifecycle_events (+6 more)
 
-### Community 49 - "20261018_subscription_billing.sql"
+### Community 46 - "PlatformLanding.tsx"
+Cohesion: 0.13
+Nodes (15): fleetCopy(), FleetPlan, initialPlan, inviteHelp, prices(), metadata, FleetTour(), downloadCopy (+7 more)
+
+### Community 47 - "20261018_subscription_billing.sql"
 Cohesion: 0.18
 Nodes (20): "schema".security_claim_subscription_mail(), "schema".security_issue_subscription_document(), "schema".security_prepare_subscription_credit(), "schema".security_save_subscription_settings(), "schema".security_subscription_document_balance(), "schema".security_subscription_immutable(), "schema".security_subscription_tick(), "schema".security_void_subscription_preparation() (+12 more)
 
-### Community 50 - "marketing-content.ts"
-Cohesion: 0.11
-Nodes (16): metadata, dynamicParams, generateMetadata(), Props, dynamicParams, generateMetadata(), Props, Benefit (+8 more)
+### Community 48 - "samples.ts"
+Cohesion: 0.15
+Nodes (20): contractInvitation(), copy, verificationDesign(), VerificationPurpose, contractDesign(), ContractEmailData, copy, SignatureEvidence (+12 more)
 
-### Community 51 - "jouww-cutover.mjs"
+### Community 49 - "jouww-cutover.mjs"
 Cohesion: 0.20
 Nodes (23): agreement(), app(), command(), compose(), docker(), edge(), https(), json() (+15 more)
 
-### Community 52 - "DriverRegisterForm.tsx"
-Cohesion: 0.11
-Nodes (23): DriverRegisterForm(), DriverRegisterFormProps, FormField(), ProgressHeader(), Step1Data, step1Schema, Step2Data, step2Schema (+15 more)
+### Community 50 - "account-deletion/route.ts"
+Cohesion: 0.13
+Nodes (18): GET, POST, schema, POST, schema, POST, VALID_TYPES, deletionReceipt (+10 more)
 
-### Community 53 - "20261019_shift_activity.sql"
+### Community 51 - "SiteAIAgent.tsx"
+Cohesion: 0.14
+Nodes (24): apiFetch(), ApiResponse, buildApiUrl(), ChatMessage, ConversationStep, detectChangeIntent(), detectSearchIntent(), formatEntityInfo() (+16 more)
+
+### Community 52 - "20261019_shift_activity.sql"
 Cohesion: 0.12
 Nodes (12): guard_shift_work, immutable_shift_activity, link_trip_shift, "schema".driver_shift_activity, "schema".security_driver_shifts(), "schema".security_guard_shift_work(), "schema".security_record_trip_shift(), "schema".security_shift_declaration_activity() (+4 more)
 
-### Community 54 - "ref_node_fs"
+### Community 53 - "ref_node_fs"
 Cohesion: 0.12
 Nodes (10): compose(), directory, env, [image, revision, target], lock, root, run(), mobileConfig() (+2 more)
 
-### Community 55 - "update-customer-portal.sh"
+### Community 54 - "update-customer-portal.sh"
 Cohesion: 0.09
 Nodes (21): BILLING_MAIL_MIGRATION, BILLING_MIGRATION, COMPANY_STAFF_MIGRATION, CONTRACT_BILLING_MIGRATION, CUSTOMER_IMAGE, CUSTOMER_REVISION, EMAIL_IDENTITY_MIGRATION, FLEET_MIGRATION (+13 more)
+
+### Community 55 - "welcome-config.ts"
+Cohesion: 0.16
+Nodes (17): APP_ORIGIN, LEGACY_APP_ORIGIN, DEFAULT_WELCOME, localized(), MAX_WELCOME_IMAGE_BYTES, MAX_WELCOME_JSON_BYTES, parseWelcome(), record() (+9 more)
 
 ### Community 56 - "20261018_contract_billing.sql"
 Cohesion: 0.12
@@ -475,439 +473,427 @@ Nodes (12): contract_registration_request, contract_signature_request, "schema".
 Cohesion: 0.15
 Nodes (14): "schema".security_stripe_allocate(), "schema".security_stripe_authorize(), "schema".security_stripe_begin(), "schema".security_stripe_lifecycle_guard(), "schema".security_stripe_receipt_preserved(), "schema".stripe_billing_events, "schema".stripe_enrollments, "schema".stripe_payment_receipts (+6 more)
 
-### Community 58 - "pdf-generator.ts"
-Cohesion: 0.11
-Nodes (10): ChironTestMessage, structuredPaymentReference(), AcceptanceTestReport, CompanyInfo, CompanyInvoiceData, DriverInfo, PDFGenerator, TestResult (+2 more)
-
-### Community 59 - "form.tsx"
-Cohesion: 0.11
-Nodes (19): @radix-ui/react-label, @radix-ui/react-slot, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage (+11 more)
-
-### Community 60 - "company-social.ts"
-Cohesion: 0.17
-Nodes (19): GET(), metadata, RegistrationPage(), appleKeys, companySocialConfig(), companySocialFlowCookie, companySocialIdentity, companySocialProofCookie (+11 more)
-
-### Community 61 - "RegisterForm.tsx"
-Cohesion: 0.16
-Nodes (18): CredentialsFormData, credentialsSchema, RegisterForm(), RegisterFormProps, VerificationFormData, verificationSchema, EmailFormData, emailSchema (+10 more)
-
-### Community 62 - "DriverSettlementCalculator.tsx"
+### Community 58 - "DriverSettlementCalculator.tsx"
 Cohesion: 0.11
 Nodes (13): formats, icons, StudioInputMode, studioInputModes, MarketingLocale, calculatorText(), calculateSettlement(), cents() (+5 more)
 
-### Community 63 - "20261226_fleet_offer.sql"
+### Community 59 - "20261226_fleet_offer.sql"
 Cohesion: 0.15
 Nodes (11): fleet_activation_once, "schema".fleet_notices, "schema".fleet_rates, "schema".fleet_rewards, "schema".fleet_starts, "schema".fleet_terms, "schema".security_fleet_notice(), "schema".security_fleet_start() (+3 more)
 
-### Community 65 - "CompanyLoginForm.tsx"
+### Community 60 - "public-contact.ts"
 Cohesion: 0.16
-Nodes (16): close(), @hookform/resolvers, react-hook-form, CompanyLoginForm(), CompanyLoginFormData, CompanyLoginFormProps, companyLoginSchema, GoogleLoginButton() (+8 more)
+Nodes (14): metadata, Page(), metadata, Page(), ContactPanel(), Locale, PublicInfo(), translations (+6 more)
 
-### Community 66 - "welcome-config.ts"
-Cohesion: 0.19
-Nodes (16): DEFAULT_WELCOME, localized(), MAX_WELCOME_IMAGE_BYTES, MAX_WELCOME_JSON_BYTES, parseWelcome(), record(), sameWelcomeContent(), validWelcomePoster() (+8 more)
+### Community 61 - "renderer.ts"
+Cohesion: 0.13
+Nodes (19): Draft, editableTemplateIds, emailBrand, EmailDesignId, EmailEdits, emailLanguages, emailMessageHtml(), escapeEmail() (+11 more)
 
-### Community 67 - "company-pricing.ts"
-Cohesion: 0.18
-Nodes (17): Company, CompanyPricing, companyPricingPatch(), CompanyTariff, companyTariffs(), defaults, driverPricing(), normalizeCompanyPricing() (+9 more)
-
-### Community 68 - "renderer.ts"
-Cohesion: 0.15
-Nodes (18): Draft, editableTemplateIds, emailBrand, EmailDesignId, EmailEdits, emailLanguages, emailMessageHtml(), escapeEmail() (+10 more)
-
-### Community 69 - "compilerOptions"
+### Community 63 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowImportingTsExtensions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib (+11 more)
 
-### Community 70 - "municipal-test-documents.ts"
+### Community 64 - "municipal-test-documents.ts"
 Cohesion: 0.25
 Nodes (15): generateAcceptanceReportPdf(), ensure(), event(), header(), heading(), line(), page(), AcceptanceReportData (+7 more)
 
-### Community 72 - "AppLanguage"
+### Community 66 - "AppLanguage"
 Cohesion: 0.18
 Nodes (12): gsap, Cinema(), sync(), CinematicText, KineticBeat, kineticStory, mountCinema(), show() (+4 more)
 
-### Community 73 - "DriverSettlementsPanel.tsx"
+### Community 67 - "app/layout.tsx"
+Cohesion: 0.16
+Nodes (13): next-themes, dynamic, metadata, RootLayout(), viewport, attemptSilentRefresh(), AuthProvider(), GlobalClientEffects() (+5 more)
+
+### Community 68 - "stripe-billing-core.ts"
+Cohesion: 0.21
+Nodes (17): stripe, processInvoiceCheckout(), bind(), completeSetup(), assertStripeInvoice(), finiteSchedule(), stripeCycleAt(), StripeEnrollment (+9 more)
+
+### Community 69 - "submit/route.ts"
+Cohesion: 0.18
+Nodes (15): POST(), result(), sites, accountDeletionPage, approvalPage, approvalPath(), approvalReturnPath(), ApprovalTab (+7 more)
+
+### Community 70 - "RouteMap.tsx"
+Cohesion: 0.16
+Nodes (15): RouteCoords, center, PinPicker(), encodePolyline(), getLabel(), RouteMap(), RouteMapProps, staticMapUrl() (+7 more)
+
+### Community 71 - "[resource]/page.tsx"
+Cohesion: 0.22
+Nodes (14): generateMetadata(), getPage(), isResource(), MarketingResource(), Props, calculatorCopy, calculatorDescription, chironGuide (+6 more)
+
+### Community 72 - "DriverSettlementsPanel.tsx"
 Cohesion: 0.21
 Nodes (13): DriverSettlementsPanel(), choose(), downloadGroup(), send(), status(), Version, DriverSettlementCalculator(), exportReport() (+5 more)
 
-### Community 74 - ""schema".security_operations_centre"
+### Community 73 - ""schema".security_operations_centre"
 Cohesion: 0.16
 Nodes (5): invoice_test_classification, "schema".security_driver_billing_notice(), "schema".security_invoice_test_classification(), "schema".security_live_statistics(), "schema".security_operations_centre()
 
-### Community 75 - "20261016_native_push.sql"
+### Community 74 - "20261016_native_push.sql"
 Cohesion: 0.19
 Nodes (9): native_message_push, native_notification_push, native_push_pending, "schema".native_push_devices, "schema".native_push_jobs, "schema".security_claim_native_push(), "schema".security_enqueue_native_push(), "schema".security_push_device() (+1 more)
 
-### Community 76 - "LegalDocument.tsx"
+### Community 75 - "jspdf"
+Cohesion: 0.19
+Nodes (10): jspdf, qrcode, configurePdfFonts(), accountExportPdf(), exportCopy, ExportLocale, Row, drawPdfQr() (+2 more)
+
+### Community 76 - "DriverLayoutShell.tsx"
+Cohesion: 0.18
+Nodes (11): DriverLayout(), DriverInfo, DriverLayoutContent(), DriverLayoutShell(), TabItem(), VehicleData, DriverSplashScreen(), DriverSplashScreenProps (+3 more)
+
+### Community 77 - "LegalDocument.tsx"
 Cohesion: 0.24
 Nodes (12): Page(), Props, metadata, PrivacyPolicyPage(), LegalDocument(), legacyEnglishPrivacy, LegalLocale, legalLocales (+4 more)
 
-### Community 77 - "AdminCompanyRegistration.tsx"
-Cohesion: 0.14
-Nodes (14): AdminCompanyRegistration(), changeOpen(), clearLookup(), submit(), CbeCompany, cbeStatus, companyFields, driverFields (+6 more)
-
-### Community 78 - "approval-mail-scheduler.ts"
-Cohesion: 0.21
-Nodes (14): accountDeletionPage, approvalPage, approvalPath(), approvalReturnPath(), ApprovalTab, approvalTabs, approvalTarget(), sendPendingApprovalAlerts() (+6 more)
-
-### Community 79 - "trip-journal.ts"
+### Community 78 - "trip-journal.ts"
 Cohesion: 0.23
 Nodes (14): browserJournals, createTripJournal(), complete(), encryptRecord(), list(), ownerKey(), remove(), save() (+6 more)
 
-### Community 81 - "scripts"
+### Community 80 - "scripts"
 Cohesion: 0.12
 Nodes (16): scripts, build, db:convert, db:import-staging, dev, dev:debug, lint, preflight (+8 more)
 
-### Community 82 - "command.tsx"
+### Community 81 - "command.tsx"
 Cohesion: 0.17
 Nodes (14): cmdk, @radix-ui/react-dialog, @radix-ui/react-popover, CompanyPicker(), Command, CommandDialog(), CommandEmpty, CommandGroup (+6 more)
 
-### Community 83 - "convert-database.mjs"
+### Community 82 - "convert-database.mjs"
 Cohesion: 0.25
 Nodes (13): convertExport(), EXCLUDED, integer(), JsonNumber, literal(), main(), parseLossless(), value() (+5 more)
 
-### Community 84 - "receipt/page.tsx"
-Cohesion: 0.26
-Nodes (13): ReceiptPage(), ReceiptWorkspace(), ExperienceFrame(), ExperienceGauge(), experienceWords, HomeInstruments(), ReceiptPrinter(), ReferenceMeter() (+5 more)
+### Community 83 - "AdminCompanyRegistration.tsx"
+Cohesion: 0.14
+Nodes (13): AdminCompanyRegistration(), changeOpen(), clearLookup(), submit(), CbeCompany, cbeStatus, companyFields, driverFields (+5 more)
 
-### Community 85 - "MarketingEditorial.tsx"
-Cohesion: 0.34
-Nodes (13): SolutionsPage(), SolutionPage(), sitemap(), Caution(), MarketingHub(), MarketingSiteShell(), MarketingSolution(), TopicCard() (+5 more)
-
-### Community 86 - "[resource]/page.tsx"
-Cohesion: 0.21
-Nodes (13): generateMetadata(), getPage(), isResource(), MarketingResource(), Props, calculatorCopy, calculatorDescription, chironGuide (+5 more)
-
-### Community 87 - "Override"
+### Community 84 - "Override"
 Cohesion: 0.19
 Nodes (3): OnSuccessListener<Location>, ServiceConnection, ServiceReceiver
 
-### Community 88 - "20261019_driver_shifts.sql"
+### Community 85 - "FleetPanel.tsx"
+Cohesion: 0.20
+Nodes (11): leaflet, AdminFleetPage(), FleetPanel(), formatUpdate(), statusClasses, statusLabels, LiveMap(), LiveMapPoint (+3 more)
+
+### Community 86 - "20261019_driver_shifts.sql"
 Cohesion: 0.25
 Nodes (11): driver_shifts_history, driver_shifts_one_driver, driver_shifts_one_vehicle, immutable_shift_event, preserve_driver_shift, "schema".driver_shift_events, "schema".driver_shifts, "schema".security_driver_shifts() (+3 more)
 
-### Community 89 - "devDependencies"
+### Community 87 - "devDependencies"
 Cohesion: 0.13
 Nodes (15): devDependencies, eslint, eslint-config-next, @eslint/eslintrc, eslint-plugin-react-hooks, fake-indexeddb, tailwindcss, @tailwindcss/postcss (+7 more)
 
-### Community 90 - "carousel.tsx"
+### Community 88 - "carousel.tsx"
 Cohesion: 0.17
 Nodes (14): embla-carousel-react, Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext (+6 more)
 
-### Community 91 - "apply-release.mjs"
+### Community 89 - "apply-release.mjs"
 Cohesion: 0.21
 Nodes (10): files, names, values, main(), identifier(), writePrivate(), auditSql(), constraints() (+2 more)
 
-### Community 92 - "public-contact.ts"
-Cohesion: 0.24
-Nodes (11): POST(), result(), sites, contactEmailDesign(), contactCopy, ContactSubmission, contactTopics, supportEmail (+3 more)
-
-### Community 93 - "receipts/[token]/route.ts"
-Cohesion: 0.25
-Nodes (12): dynamic, GET(), headers, runtime, getVervoerbewijsArrayBuffer(), VervoerbewijsData, documentOrigin, receiptCapability() (+4 more)
-
-### Community 94 - "RouteMap.tsx"
-Cohesion: 0.20
-Nodes (13): RouteCoords, TripData, encodePolyline(), getLabel(), RouteMap(), RouteMapProps, staticMapUrl(), DrivingRoute (+5 more)
-
-### Community 95 - "PlatformLanding.tsx"
-Cohesion: 0.23
-Nodes (10): cinematicCopy, FleetTour(), downloadCopy, PlatformLanding(), handleInvite(), openRegistration(), SocialRegistration, portalHref() (+2 more)
-
-### Community 96 - "20261226_shift_privacy.sql"
+### Community 90 - "20261226_shift_privacy.sql"
 Cohesion: 0.21
 Nodes (7): clear_fleet_on_shift_stop, idx_driver_fleet_locations_company, "schema".driver_fleet_locations, "schema".security_driver_fleet_location(), "schema".security_fleet_locations(), "schema".security_shift_location_clear(), "schema".security_update_driver_fleet_location()
 
-### Community 97 - "[locale]/page.tsx"
-Cohesion: 0.24
-Nodes (10): generateMetadata(), LocalizedHome(), Props, HomePage(), metadata, homeAlternates, homepageMetadata(), homepageSchema() (+2 more)
-
-### Community 98 - "LoginPageClient.tsx"
+### Community 91 - "form.tsx"
 Cohesion: 0.19
-Nodes (12): dynamic, LoginPage(), LoginForm(), LoginPageClient(), LoginPageContent(), ModeEnum, LOGIN, REGISTER (+4 more)
+Nodes (12): @radix-ui/react-label, @radix-ui/react-slot, FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem, FormItemContext (+4 more)
 
-### Community 99 - "settlement-extraction/route.ts"
+### Community 92 - "ManagementShell.tsx"
+Cohesion: 0.29
+Nodes (9): AdminLayout(), DashboardPage(), AdminDashboard(), DashboardClient(), managementMenu, managementSections, sectionFor(), sections (+1 more)
+
+### Community 93 - "settlement-extraction/route.ts"
 Cohesion: 0.19
 Nodes (13): AllowedType, extraction, group, outputSchema, POST(), proposal, readBounded(), response() (+5 more)
 
-### Community 100 - "push-worker.mjs"
+### Community 94 - "CookieBanner.tsx"
+Cohesion: 0.25
+Nodes (12): CookieBanner(), CookieCategory, DEFAULT_CATEGORIES, T, COOKIE_CONSENT_KEY, COOKIE_CONSENT_VERSION, COOKIE_PREFERENCES_EVENT, CookieConsent (+4 more)
+
+### Community 95 - "push-worker.mjs"
 Cohesion: 0.23
 Nodes (10): copy, decryptPushToken(), fcmAccessToken(), fcmPayload(), sendFcm(), serviceAccount(), account, jwt() (+2 more)
 
-### Community 101 - "DriverGuideSection.tsx"
+### Community 96 - "[locale]/page.tsx"
+Cohesion: 0.24
+Nodes (9): generateMetadata(), LocalizedHome(), Props, HomePage(), metadata, cinematicCopy, homeAlternates, homepageMetadata() (+1 more)
+
+### Community 97 - "DriverGuideSection.tsx"
 Cohesion: 0.22
 Nodes (11): DriverGuideSection(), getDesc(), getSteps(), getTitle(), GuideLanguage, GuideStep, guideSteps, langLabels (+3 more)
 
-### Community 102 - "settings-model.ts"
+### Community 98 - "settings-model.ts"
 Cohesion: 0.19
 Nodes (11): templateIds, emailDesignVersion, EmailSettings, EmailSettingsData, emailSettingsDataSchema, invoiceEdit, paragraph, saveEmailSettingsSchema (+3 more)
 
-### Community 103 - "20261012_accounts_messages.sql"
+### Community 99 - "20261012_accounts_messages.sql"
 Cohesion: 0.24
 Nodes (4): "schema".security_change_account(), "schema".security_driver_messages(), "schema".security_save_company_account(), "schema".security_write_message()
 
-### Community 104 - "20261203_driver_settlement_studio.sql"
+### Community 100 - "20261203_driver_settlement_studio.sql"
 Cohesion: 0.20
 Nodes (4): driver_settlement_company_date, "schema".driver_settlement_command(), "schema".driver_settlement_versions, "schema".security_reserve_mail()
 
-### Community 105 - "chart.tsx"
+### Community 101 - "chart.tsx"
 Cohesion: 0.24
 Nodes (11): recharts, ChartConfig, ChartContainer, ChartContext, ChartContextProps, ChartLegendContent, ChartStyle(), ChartTooltipContent (+3 more)
 
-### Community 106 - "PublicInfo.tsx"
-Cohesion: 0.24
-Nodes (8): metadata, Page(), metadata, Page(), ContactPanel(), Locale, PublicInfo(), translations
+### Community 102 - "DriverFleetShift.tsx"
+Cohesion: 0.29
+Nodes (9): copy, DriverFleetShift(), registerFleetSharingStopper(), distanceMetres(), FleetLocationRow, FleetPoint, FleetWorkStatus, isPublishableFleetPoint() (+1 more)
 
-### Community 107 - "replies/route.ts"
-Cohesion: 0.38
-Nodes (8): GET, POST, GET, POST, accessibleMessage(), fields, messageId(), writeMessage()
-
-### Community 108 - ""schema".security_fleet_locations"
+### Community 104 - ""schema".security_fleet_locations"
 Cohesion: 0.29
 Nodes (5): idx_driver_fleet_locations_company, "schema".driver_fleet_locations, "schema".security_driver_fleet_location(), "schema".security_fleet_locations(), "schema".security_update_driver_fleet_location()
 
-### Community 109 - "context-menu.tsx"
-Cohesion: 0.18
-Nodes (10): @radix-ui/react-context-menu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut() (+2 more)
-
-### Community 110 - "settlements/[token]/page.tsx"
+### Community 105 - "settlements/[token]/page.tsx"
 Cohesion: 0.27
 Nodes (9): dynamic, metadata, SettlementLink(), SharedSettlement(), Grant, mac(), payloadType, readSettlementShare() (+1 more)
 
-### Community 111 - "documents/route.ts"
-Cohesion: 0.25
-Nodes (9): GET, handler, POST, GET, POST, pricingHandler, activeCompanyTariffs(), indicativeFare() (+1 more)
+### Community 106 - "LandingNav.tsx"
+Cohesion: 0.29
+Nodes (8): AnimatedLogo(), AnimatedLogoProps, LandingNav(), LandingNavProps, LANG_OPTIONS, LanguageSwitcher(), ThemeToggle(), ThemeToggleProps
 
-### Community 112 - ""schema".company_registrations"
+### Community 107 - "pdf-generator.ts"
+Cohesion: 0.22
+Nodes (9): ChironTestMessage, structuredPaymentReference(), AcceptanceTestReport, CompanyInfo, CompanyInvoiceData, DriverInfo, TestResult, TripInvoiceData (+1 more)
+
+### Community 108 - ""schema".company_registrations"
 Cohesion: 0.27
 Nodes (4): company_registrations_status_time, "schema".company_registrations, "schema".security_review_company_registration(), "schema".security_submit_company_registration()
 
-### Community 113 - "class-variance-authority"
-Cohesion: 0.29
-Nodes (8): class-variance-authority, @radix-ui/react-toggle, @radix-ui/react-toggle-group, ToggleGroup, ToggleGroupContext, ToggleGroupItem, Toggle, toggleVariants
-
-### Community 114 - "EmailTemplatesPanel.tsx"
-Cohesion: 0.24
-Nodes (5): EmailTemplatesPage(), EmailTemplatesPanel(), languageLabels, Preview, Template
-
-### Community 115 - "FaqPage.tsx"
+### Community 109 - "FaqPage.tsx"
 Cohesion: 0.27
 Nodes (8): Page(), FaqAccordionItem(), FaqCategory, faqDataAr, faqDataFr, faqDataNl, FaqItem, FaqPage()
 
-### Community 116 - "chat/route.ts"
+### Community 110 - "chat/route.ts"
 Cohesion: 0.42
 Nodes (9): getSafeActionType(), getStatusColor(), getStatusLabel(), handleExecuteAction(), handleProposeAction(), handleRejectAction(), POST, sanitizeChanges() (+1 more)
 
-### Community 117 - "pagination.tsx"
-Cohesion: 0.24
-Nodes (9): ButtonProps, Pagination(), PaginationContent, PaginationEllipsis(), PaginationItem, PaginationLink(), PaginationLinkProps, PaginationNext() (+1 more)
-
-### Community 118 - "configure-stripe.mjs"
+### Community 111 - "configure-stripe.mjs"
 Cohesion: 0.31
 Nodes (7): checkedStripeSetup(), enabledStripeEvents, encoded(), main(), stripeApiVersion, stripeRuntimeFiles(), stripeRuntimeKeys
 
-### Community 119 - "recover-db-log.mjs"
+### Community 112 - "recover-db-log.mjs"
 Cohesion: 0.39
 Nodes (7): assertOnlyLoggingChanged(), compose, digest(), docker(), planLogRecovery(), recoverDatabaseLog(), run()
 
-### Community 120 - "scripts"
+### Community 113 - "scripts"
 Cohesion: 0.22
 Nodes (9): scripts, android, ios, lint, prebuild, start, test, typecheck (+1 more)
 
-### Community 121 - "20261013_mail_delivery.sql"
+### Community 114 - "20261013_mail_delivery.sql"
 Cohesion: 0.36
 Nodes (7): mail_deliveries_quota, mail_deliveries_recipient, "schema".mail_deliveries, "schema".mail_delivery_events, "schema".mail_delivery_mutex, "schema".security_complete_mail(), "schema".security_reserve_mail()
 
-### Community 122 - ""schema".company_change_requests"
+### Community 115 - ""schema".company_change_requests"
 Cohesion: 0.28
 Nodes (3): company_changes_company_created, "schema".company_change_requests, "schema".security_review_company_change()
 
-### Community 123 - "20261026_manual_invoices.sql"
+### Community 116 - "20261026_manual_invoices.sql"
 Cohesion: 0.36
 Nodes (5): manual_invoice_immutable, manual_payment_immutable, "schema".manual_invoice_payments, "schema".manual_invoices, "schema".security_manual_invoice()
 
-### Community 124 - "navigation-menu.tsx"
+### Community 117 - "navigation-menu.tsx"
 Cohesion: 0.28
 Nodes (8): @radix-ui/react-navigation-menu, NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuViewport
 
-### Community 125 - "drawer.tsx"
+### Community 118 - "toggle-group.tsx"
+Cohesion: 0.31
+Nodes (7): @radix-ui/react-toggle, @radix-ui/react-toggle-group, ToggleGroup, ToggleGroupContext, ToggleGroupItem, Toggle, toggleVariants
+
+### Community 119 - "drawer.tsx"
 Cohesion: 0.25
 Nodes (7): vaul, DrawerContent, DrawerDescription, DrawerFooter(), DrawerHeader(), DrawerOverlay, DrawerTitle
 
-### Community 126 - "sheet.tsx"
+### Community 120 - "documents/route.ts"
+Cohesion: 0.25
+Nodes (7): GET, handler, POST, GET, POST, activeCompanyTariffs(), indicativeFare()
+
+### Community 121 - "sheet.tsx"
 Cohesion: 0.28
 Nodes (8): SheetContent, SheetContentProps, SheetDescription, SheetFooter(), SheetHeader(), SheetOverlay, SheetTitle, sheetVariants
 
-### Community 127 - "verify-private-owner.cjs"
+### Community 122 - "verify-private-owner.cjs"
 Cohesion: 0.29
 Nodes (5): assert, {createHmac}, fs, main(), otpAt()
 
-### Community 128 - "20261028_receipt_email.sql"
+### Community 123 - "20261028_receipt_email.sql"
 Cohesion: 0.29
 Nodes (3): "schema".receipt_email_settings, "schema".receipt_mail_requests, "schema".security_reserve_mail()
 
-### Community 129 - "20261115_account_deletion.sql"
+### Community 124 - "20261115_account_deletion.sql"
 Cohesion: 0.36
 Nodes (5): clear_account_deletion_notice, "schema".account_deletion_requests, "schema".security_clear_account_deletion_notice(), "schema".security_complete_account_deletion(), "schema".security_request_account_deletion()
 
-### Community 130 - "HomepageAdSlotSection.tsx"
-Cohesion: 0.36
-Nodes (6): dompurify, dompurify, DefaultPromoBlock(), HomepageAdSlot, HomepageAdSlotSection(), sanitizeHtml()
-
-### Community 131 - "activity/route.ts"
-Cohesion: 0.54
-Nodes (6): GET, activityColumns, activityFilters(), brusselsDay(), civilDate(), summarizeActivity()
-
-### Community 132 - "[...path]/route.ts"
+### Community 125 - "[...path]/route.ts"
 Cohesion: 0.25
 Nodes (6): DELETE, GET, OPTIONS, PATCH, POST, PUT
 
-### Community 133 - "driverShiftPdf"
+### Community 126 - "driverShiftPdf"
 Cohesion: 0.46
 Nodes (7): driverShiftPdf(), ensure(), page(), pairs(), paragraph(), section(), table()
 
-### Community 134 - "makeStudioPdf"
+### Community 127 - "makeStudioPdf"
 Cohesion: 0.64
 Nodes (8): makeStudioPdf(), begin(), finish(), heading(), line(), rect(), room(), text()
 
-### Community 135 - "configure-mail.mjs"
+### Community 128 - "configure-mail.mjs"
 Cohesion: 0.48
 Nodes (6): checkedBrevoSetup(), mailRuntimeFiles(), mailRuntimeKeys, main(), readBrevoSetupResponse(), readMailRuntimeEnv()
 
-### Community 136 - "ref_node_path"
+### Community 129 - "ref_node_path"
 Cohesion: 0.33
 Nodes (3): dir, aad, openPushCredential()
 
-### Community 137 - "driver-app/tsconfig.json"
+### Community 130 - "driver-app/tsconfig.json"
 Cohesion: 0.29
 Nodes (6): compilerOptions, allowImportingTsExtensions, strict, exclude, extends, expo/tsconfig.base
 
-### Community 138 - "LiveMap.tsx"
-Cohesion: 0.33
-Nodes (5): leaflet, LiveMap(), LiveMapPoint, Props, words
-
-### Community 140 - "20261019_email_identity.sql"
+### Community 132 - "20261019_email_identity.sql"
 Cohesion: 0.33
 Nodes (3): "schema".security_attempt_email_code(), "schema".security_reset_email_password(), "schema".security_submit_verified_company_subscription()
 
-### Community 141 - "20261109_chiron_realtime.sql"
+### Community 133 - "20261109_chiron_realtime.sql"
 Cohesion: 0.38
 Nodes (3): record_trip_shift, trips_company_realtime_platform_ref_idx, trips_driver_realtime_active_idx
 
-### Community 142 - "20261115_contact_approval_alerts.sql"
+### Community 134 - "20261115_contact_approval_alerts.sql"
 Cohesion: 0.33
 Nodes (4): approval_mail, approval_mail_ready, "schema".approval_mail_outbox, "schema".security_reserve_mail()
 
-### Community 143 - "definitions.d.ts"
+### Community 135 - "definitions.d.ts"
 Cohesion: 0.29
 Nodes (3): BackgroundGeolocationPlugin, CallbackError, WatcherOptions
 
-### Community 144 - "database-readiness.mjs"
+### Community 136 - "database-readiness.mjs"
 Cohesion: 0.29
 Nodes (5): base, checks, headers, now, required
 
-### Community 145 - "activate-chiron-production.sh"
+### Community 137 - "EmailTemplatesPanel"
+Cohesion: 0.33
+Nodes (3): EmailTemplatesPage(), EmailTemplatesPanel(), isEditableTemplate()
+
+### Community 138 - "activate-chiron-production.sh"
 Cohesion: 0.33
 Nodes (4): CHIRON_ACTIVATION_PROOF, CHIRON_ACTIVATION_REVISION, activate-chiron-production.sh script, VERIFIED_BACKUP_TAG
 
-### Community 146 - "publish-customer-runtime.sh"
+### Community 139 - "publish-customer-runtime.sh"
 Cohesion: 0.33
 Nodes (4): CUSTOMER_IMAGE, CUSTOMER_REVISION, publish-customer-runtime.sh script, VERIFIED_BACKUP_TAG
 
-### Community 147 - "update-customer-ui.sh"
+### Community 140 - "update-customer-ui.sh"
 Cohesion: 0.33
 Nodes (4): CUSTOMER_IMAGE, CUSTOMER_REVISION, update-customer-ui.sh script, VERIFIED_BACKUP_TAG
 
-### Community 151 - ""schema".road_reports"
+### Community 141 - "AccountDeletion"
+Cohesion: 0.53
+Nodes (6): AccountDeletion(), check(), open(), run(), submit(), ownerKey()
+
+### Community 145 - ""schema".road_reports"
 Cohesion: 0.60
 Nodes (4): road_reports_expiry_idx, road_reports_reporter_idx, "schema".road_report_votes, "schema".road_reports
 
-### Community 153 - "admin-enrollment.mjs"
+### Community 146 - "LanguageProvider"
+Cohesion: 0.47
+Nodes (6): detectBrowserLanguage(), LanguageProvider(), normalizeLanguage(), readCookieLanguage(), setDocumentDirection(), setLanguageCookie()
+
+### Community 147 - "contract-template.ts"
+Cohesion: 0.40
+Nodes (4): CONTRACT_DOCUMENT_CSS, CONTRACT_TEMPLATE_HTML_FR, CONTRACT_TEMPLATE_HTML_NL, ContractData
+
+### Community 149 - "admin-enrollment.mjs"
 Cohesion: 0.60
 Nodes (3): createEnrollmentHandler(), escapeHtml(), totp()
 
-### Community 154 - "devDependencies"
+### Community 150 - "devDependencies"
 Cohesion: 0.40
 Nodes (5): devDependencies, eslint, eslint-config-expo, @types/react, typescript
 
-### Community 159 - "20261104_company_tariffs.sql"
+### Community 155 - "20261104_company_tariffs.sql"
 Cohesion: 0.70
 Nodes (4): company_tariff_documents_history_idx, issued_tariff_document_immutable, "schema".company_tariff_documents, "schema".reject_tariff_document_mutation()
 
-### Community 160 - "20261114_email_templates.sql"
+### Community 156 - "20261114_email_templates.sql"
 Cohesion: 0.50
 Nodes (3): "schema".email_template_audit, "schema".email_template_settings, "schema".security_reserve_mail()
 
-### Community 162 - "migrate-secrets.mjs"
-Cohesion: 0.40
-Nodes (4): jose, apply, headers, url
-
-### Community 163 - "avatar.tsx"
-Cohesion: 0.40
-Nodes (4): @radix-ui/react-avatar, Avatar, AvatarFallback, AvatarImage
-
-### Community 164 - "ModeEnum"
+### Community 158 - "ModeEnum"
 Cohesion: 0.40
 Nodes (5): ModeEnum, DRIVER_REGISTER, LOGIN, REGISTER, RESET
 
-### Community 165 - "container-scroll-animation.tsx"
+### Community 159 - "container-scroll-animation.tsx"
 Cohesion: 0.50
 Nodes (4): ContainerScroll(), ContainerScrollProps, Header(), HeaderProps
 
-### Community 166 - "prepare-customer-runtime.sh"
+### Community 160 - "driver-activity.ts"
+Cohesion: 0.70
+Nodes (4): activityColumns, activityFilters(), brusselsDay(), civilDate()
+
+### Community 161 - "prepare-customer-runtime.sh"
 Cohesion: 0.50
 Nodes (3): CUSTOMER_IMAGE, CUSTOMER_REVISION, prepare-customer-runtime.sh script
 
-### Community 169 - "AirportNotices"
+### Community 164 - "scroll-area.tsx"
+Cohesion: 0.67
+Nodes (3): @radix-ui/react-scroll-area, ScrollArea, ScrollBar
+
+### Community 165 - "AirportNotices"
 Cohesion: 0.83
 Nodes (4): AirportNotices(), publish(), refresh(), update()
 
-### Community 170 - "company-portal/drivers/route.ts"
+### Community 166 - "company-portal/drivers/route.ts"
 Cohesion: 0.50
 Nodes (3): DELETE, POST, PUT
 
-### Community 171 - "company-portal/vehicles/route.ts"
+### Community 167 - "company-portal/vehicles/route.ts"
 Cohesion: 0.50
 Nodes (3): DELETE, POST, PUT
 
-### Community 172 - "invoices/send/route.ts"
+### Community 168 - "invoices/send/route.ts"
 Cohesion: 0.50
 Nodes (3): GET, POST, unavailable
 
-### Community 173 - "view/route.ts"
+### Community 169 - "view/route.ts"
 Cohesion: 0.50
 Nodes (3): GET, POST, unavailable
 
-### Community 174 - "websocket/route.ts"
+### Community 170 - "websocket/route.ts"
 Cohesion: 0.50
 Nodes (3): GET, POST, unavailable
+
+### Community 171 - "ModeEnum"
+Cohesion: 0.50
+Nodes (4): ModeEnum, LOGIN, REGISTER, RESET
+
+### Community 183 - "PortalEnum"
+Cohesion: 0.67
+Nodes (3): PortalEnum, ADMIN, COMPANY
 
 ## Knowledge Gaps
 - **915 isolated node(s):** `activate-chiron-production.sh script`, `CHIRON_ACTIVATION_REVISION`, `VERIFIED_BACKUP_TAG`, `CHIRON_ACTIVATION_PROOF`, `backup-foundation.sh script` (+910 more)
   These have ≤1 connection - possible missing edges. (Counts symbols only; 1336 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **72 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **73 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `DashboardClient()` connect `framer-motion` to `GdprAdminClient.tsx`, `Input`?**
+- **Why does `DashboardClient()` connect `ManagementShell.tsx` to `next`?**
   _High betweenness centrality (0.000) - this node is a cross-community bridge._
 - **What connects `activate-chiron-production.sh script`, `CHIRON_ACTIVATION_REVISION`, `VERIFIED_BACKUP_TAG` to the rest of the system?**
   _915 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `createErrorResponse` be split into smaller, more focused modules?**
-  _Cohesion score 0.06970022852533943 - nodes in this community are weakly interconnected._
-- **Should `Button` be split into smaller, more focused modules?**
-  _Cohesion score 0.05461479786422578 - nodes in this community are weakly interconnected._
-- **Should `createPostgrestClient` be split into smaller, more focused modules?**
-  _Cohesion score 0.0513590391908976 - nodes in this community are weakly interconnected._
-- **Should `Input` be split into smaller, more focused modules?**
-  _Cohesion score 0.08401792382374906 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06539362277067196 - nodes in this community are weakly interconnected._
+- **Should `api-utils.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.03988968777701172 - nodes in this community are weakly interconnected._
 - **Should `ref_react` be split into smaller, more focused modules?**
-  _Cohesion score 0.059207920792079205 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04904001850566736 - nodes in this community are weakly interconnected._
+- **Should `Input` be split into smaller, more focused modules?**
+  _Cohesion score 0.061718098415346125 - nodes in this community are weakly interconnected._
+- **Should `DialogContent` be split into smaller, more focused modules?**
+  _Cohesion score 0.05963302752293578 - nodes in this community are weakly interconnected._
 ## Extraction diagnostics and limits
 
 - Raw extraction has 194 unresolved internal-endpoint edges and 26 self-loop edges; inspect health.json.
-- The simple analysis graph can collapse 338 parallel relations. graph.json preserves the original exported links.
+- The simple analysis graph can collapse 339 parallel relations. graph.json preserves the original exported links.
 - Source declarations in excluded baseline SQL dumps are not indexed; dynamic HTTP/RPC relationships may be absent. Do not infer nonexistence from a missing edge.
 - The exported map has no dangling endpoints; Graphify may create reference nodes, which do not establish a verified definition or runtime call.

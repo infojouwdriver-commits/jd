@@ -2,7 +2,7 @@ import {verifyAdministratorMfa} from '@/lib/admin-mfa';
 
 import { NextRequest } from "next/server";
 import { requestMiddleware, validateRequestBody, getRequestIp } from "@/lib/api-utils";
-import { createErrorResponse, createAuthResponse } from "@/lib/create-response";
+import { createErrorResponse, createAuthResponse, rememberNativeDriver } from "@/lib/create-response";
 import { generateToken, authCrudOperations } from "@/lib/auth";
 import { generateRandomString, pbkdf2Hash, verifyHashString } from "@/lib/server-utils";
 import { REFRESH_TOKEN_EXPIRE_TIME } from "@/constants/auth";
@@ -85,7 +85,7 @@ export const POST = requestMiddleware(async (request: NextRequest) => {
 
     await refreshTokensCrud.create(refreshTokenData);
 
-    return createAuthResponse({ accessToken, refreshToken });
+    return createAuthResponse({ rememberDriver: rememberNativeDriver(request, user.id, user.user_type), accessToken, refreshToken });
   } catch (error) {
     if (error instanceof Response) return createErrorResponse({errorMessage:"Invalid administrator verification code",status:error.status});
     if (error instanceof z.ZodError) {

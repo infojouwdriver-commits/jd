@@ -3,7 +3,7 @@ import {claimOnce} from "@/lib/security-session";
 
 import { NextRequest } from "next/server";
 import { requestMiddleware, getCookies } from "@/lib/api-utils";
-import { createErrorResponse, createAuthResponse } from "@/lib/create-response";
+import { createErrorResponse, createAuthResponse, rememberNativeDriver } from "@/lib/create-response";
 import { generateToken, authCrudOperations } from "@/lib/auth";
 import { generateRandomString, pbkdf2Hash } from "@/lib/server-utils";
 import { REFRESH_TOKEN_EXPIRE_TIME } from "@/constants/auth";
@@ -78,7 +78,7 @@ export const POST = requestMiddleware(async (request: NextRequest) => {
       email: user.email,
     }, undefined, refreshTokenRecord.mfa_verified===true);
 
-    return createAuthResponse({
+    return createAuthResponse({ rememberDriver: rememberNativeDriver(request, user.id, user.user_type),
       accessToken,
       refreshToken: newRefreshToken,
     });
