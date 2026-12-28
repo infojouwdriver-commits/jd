@@ -32,6 +32,9 @@ export class ApiError extends Error {
   }
 }
 export function apiConnectionKey(error:unknown){return error instanceof ApiError?(error.status===408?'requestTimeout':error.status===0?'requestTransport':error.status>=500?'requestServer':error.status===401?'signInAgain':'error'):'error';}
+export function canRetrySession(error:unknown) {
+  return error instanceof ApiError && ([0,408,429].includes(error.status) || error.status>=500);
+}
 // Uses the OS cookie store with the existing HttpOnly session contract.
 // Native cookie persistence/refresh must pass device acceptance before release.
 export function createDriverApi(transport: typeof fetch = fetch) {
@@ -44,7 +47,8 @@ export function createDriverApi(transport: typeof fetch = fetch) {
       for (const [key,value] of Object.entries(query ?? {})) {if (!/^[a-z_]+$/.test(key) && !(path==='/next_api/drivers/shifts'&&key==='startReading') || (typeof value==='number'?(!Number.isSafeInteger(value)||value<0):value.length>64)) throw new ApiError(400); params.set(key,String(value));}
       const response = await transport(API_ORIGIN + path + (params.size ? `?${params}` : ''), {
         method, credentials, redirect: 'error',
-        headers: {Origin: API_ORIGIN, Accept: 'application/json', ...(body ? {'Content-Type': 'application/json'} : {})},
+        headers: {Origin: API_ORIGIN, Accept: 'application/json',
+          ...(['/next_api/auth/login','/next_api/auth/driver-login','/next_api/auth/refresh'].includes(path) ? {'X-JD-Session':'driver-app'} : {}), ...(body ? {'Content-Type': 'application/json'} : {})},
         ...(body ? {body: JSON.stringify(body)} : {}), signal: controller.signal,
       }).catch(() => {throw new ApiError(controller.signal.aborted ? 408 : 0);});
       if (!response.ok) {
