@@ -25,3 +25,18 @@ export const managementMenu = [
   { title: 'مزامنة Chiron', description: 'متابعة الإرسال وإعادة المحاولة', icon: Settings, href: '/admin/chiron-sync', group: 'التكامل' },
   { title: 'اختبار Chiron', description: 'التحقق من الرحلات التجريبية', icon: TestTube, href: '/admin/test-trips', group: 'التكامل' },
 ];
+
+const sections = [
+  ['العمل اليومي', 'operations', 'fleet', 'trips', 'approval-requests'],
+  ['الشركات والأسطول', 'companies', 'drivers', 'vehicles', 'distributors'],
+  ['الفواتير والأسعار', 'invoices', 'approval-requests?tab=company-registration', 'receipt-email'],
+  ['التواصل والمحتوى', 'messages', 'notifications', 'airport-notices', 'email-templates', 'ad-slots', 'app-experience'],
+  ['الحسابات والخصوصية', 'account', 'users', 'gdpr', 'account-deletions'],
+  ['ربط Chiron', 'chiron-sync', 'test-trips'],
+];
+export const managementSections = sections.map(([title,...routes])=>({
+  title, items:routes.map(route=>route.includes('?')?{title:'الأسعار والعروض',description:'تعديل رسوم التفعيل والاشتراك والإضافات',href:'/admin/'+route,icon:Settings,group:title}:managementMenu.find(item=>item.href==='/admin/'+route)!)
+}));
+export function sectionFor(path:string){
+  return managementSections.find(section=>section.items.some(item=>path===item.href||path.startsWith(item.href+'/')));
+}

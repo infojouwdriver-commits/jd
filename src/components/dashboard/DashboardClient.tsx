@@ -5,152 +5,53 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import ManagementShell from "@/components/navigation/ManagementShell";
-import { managementMenu } from "@/components/navigation/management-menu";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { managementSections } from "@/components/navigation/management-menu";
 import Link from "next/link";
-import {
-  Search,
-  ArrowUpLeft,
-  Building2,
-  Users,
-  Car,
-  TestTube,
-  MapPin,
-  Settings,
-  Bell,
-  CheckCircle,
-  UserCog,
-  MessageSquare,
-  ShieldCheck,
-  LogOut,
-  User,
-  Mail,
-  FileText,
-  Megaphone,
-  Shield,
-} from "lucide-react";
+import { Search, ArrowUpLeft, X } from "lucide-react";
 import DriverDashboard from "@/components/driver/DriverDashboard";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const adminMenuItems = managementMenu;
-
-function AdminMenuGrid() {
-  const [query, setQuery] = useState('');
-  const items = adminMenuItems.filter(item => `${item.title} ${item.description}`.toLowerCase().includes(query.trim().toLowerCase()));
-  return <div className="space-y-7">
-    <div className="workspace-search"><Search size={20} aria-hidden="true" /><input aria-label="البحث في أقسام الإدارة" value={query} onChange={event => setQuery(event.target.value)} placeholder="ابحث عن السائقين، المركبات، الرحلات…" /><span>{items.length} قسم</span></div>
-    {['التشغيل', 'التواصل', 'الإدارة', 'التكامل'].map(group => {
-      const visible = items.filter(item => item.group === group);
-      if (!visible.length) return null;
-      return <section key={group} aria-label={group}><h2 className="mb-3 text-sm font-semibold text-muted-foreground">{group}</h2><div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">{visible.map(item => <Link key={item.href} href={item.href} className="workspace-launch-card"><div className="workspace-launch-icon"><item.icon size={23} aria-hidden="true" /></div><div className="min-w-0 flex-1"><h3 className="font-semibold">{item.title}</h3><p className="mt-1 text-sm text-muted-foreground">{item.description}</p></div><ArrowUpLeft size={18} className="text-muted-foreground" aria-hidden="true" /></Link>)}</div></section>;
-    })}
-    {!items.length && <p role="status" className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">لا توجد أقسام بهذا الاسم. جرّب كلمة أخرى.</p>}
-  </div>;
-}
-
-function AdminAccountTab({ user, logout }: { user: any; logout: () => void }) {
-  return (
-    <div className="max-w-xl space-y-4">
-      <Card className="rounded-3xl border-0 shadow-xl bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900">
-        <div className="p-6 space-y-4">
-          <div className="flex items-center gap-4 pb-4 border-b border-slate-100 dark:border-slate-700">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
-              <User className="w-7 h-7 text-white" />
-            </div>
-            <div>
-              <h3 className="font-bold text-lg text-slate-900 dark:text-white">{user?.email}</h3>
-              <Badge className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white border-0 text-xs mt-1">
-                {user?.isAdmin ? "مسؤول النظام" : "مدير"}
-              </Badge>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <div className="flex items-center justify-between py-2.5 border-b border-slate-100 dark:border-slate-700">
-              <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-                <Mail className="w-4 h-4" />
-                البريد الإلكتروني
-              </div>
-              <span className="text-sm font-medium text-slate-900 dark:text-white">{user?.email}</span>
-            </div>
-            <div className="flex items-center justify-between py-2.5 border-b border-slate-100 dark:border-slate-700">
-              <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-                <FileText className="w-4 h-4" />
-                معرف الحساب
-              </div>
-              <span className="text-sm font-medium text-slate-900 dark:text-white">#{user?.sub}</span>
-            </div>
-            <div className="flex items-center justify-between py-2.5">
-              <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-                <ShieldCheck className="w-4 h-4" />
-                نوع الحساب
-              </div>
-              <Badge variant="outline" className="text-xs border-blue-300 text-blue-600">
-                {user?.isAdmin ? "مسؤول" : "مدير"}
-              </Badge>
-            </div>
-          </div>
+function AdminDashboard(){
+  const [query,setQuery]=useState('');
+  const [group,setGroup]=useState(0);
+  const term=query.trim().toLowerCase();
+  const items=term?managementSections.flatMap(s=>s.items.filter(item=>
+    [s.title,item.title,item.description,item.href].join(' ').toLowerCase().includes(term)
+  )):managementSections[group].items;
+  return <ManagementShell group={term?undefined:group} onGroup={i=>{setQuery('');setGroup(i)}}>
+    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-12">
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
+        <h1 className="text-2xl font-bold sm:text-3xl">لوحة الإدارة</h1>
+        <div className="workspace-search w-full focus-within:ring-2 focus-within:ring-amber-500 sm:max-w-sm">
+          <Search size={19}/><input aria-label="البحث في أقسام الإدارة" value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن سائقين، فواتير، أسعار…"/>
+          {query&&<button type="button" aria-label="مسح البحث" onClick={()=>setQuery('')}><X size={20}/></button>}
         </div>
-      </Card>
-
-      <Card className="rounded-3xl border-0 shadow-xl bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900">
-        <div className="p-6">
-          <Button
-            onClick={logout}
-            variant="outline"
-            className="w-full rounded-2xl border-red-300 text-red-600 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-900/20 gap-2 h-12"
-          >
-            <LogOut className="w-5 h-5" />
-            تسجيل الخروج
-          </Button>
-        </div>
-      </Card>
-    </div>
-  );
-}
-
-function AdminDashboard({ email, user, logout }: { email: string; user: any; logout: () => void }) {
-  return (
-    <ManagementShell><div>
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <div className="mb-8 flex items-start justify-between">
-          <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
-              إدارة المشروع
-            </h1>
-            <p className="text-slate-600 dark:text-slate-400">كل ما تحتاجه لإدارة شركتك، في مكان واحد.</p>
-          </div>
-        </div>
-
-        <Tabs defaultValue="dashboard">
-          <TabsList className="mb-8 rounded-2xl bg-white dark:bg-slate-800 shadow-md p-1 w-auto inline-flex">
-            <TabsTrigger value="dashboard" className="rounded-xl gap-1.5 px-5">
-              <Settings className="w-4 h-4" />
-              لوحة التحكم
-            </TabsTrigger>
-            <TabsTrigger value="account" className="rounded-xl gap-1.5 px-5">
-              <User className="w-4 h-4" />
-              حسابي
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="dashboard">
-            <AdminMenuGrid />
-          </TabsContent>
-
-          <TabsContent value="account">
-            <AdminAccountTab user={user} logout={logout} />
-          </TabsContent>
-        </Tabs>
       </div>
-    </div></ManagementShell>
-  );
+      <div className="mb-7 grid grid-cols-2 overflow-hidden rounded-2xl bg-[#102638] text-white sm:grid-cols-4">
+        {['fleet','trips','drivers','invoices'].map(route=>{
+          const item=managementSections.flatMap(s=>s.items).find(i=>i.href==='/admin/'+route)!;
+          return <Link key={route} href={item.href} className="flex items-center gap-3 border border-white/10 p-4 text-sm font-medium hover:bg-white/10 sm:py-6"><item.icon size={21} color="#f4cb7c"/>{item.title}</Link>;
+        })}
+      </div>
+      <div className="grid items-start gap-5 md:grid-cols-[200px_1fr] lg:grid-cols-1">
+        <div className="flex flex-wrap gap-1 md:flex-col lg:hidden" aria-label="الأقسام">
+          {managementSections.map(({title},i)=><button type="button" key={title} aria-pressed={!term&&i===group} onClick={()=>{setQuery('');setGroup(i)}} className="min-h-11 rounded-lg px-3 text-start text-sm hover:bg-muted aria-pressed:bg-[#f5d894] aria-pressed:text-[#102638] aria-pressed:font-bold">{title}</button>)}
+        </div>
+        <section className="min-w-0 overflow-hidden rounded-2xl border bg-card">
+          <h2 className="border-b px-5 py-4 font-bold">{term?'نتائج البحث':managementSections[group].title} <span className="ms-2 text-sm font-normal text-muted-foreground" aria-live="polite">{items.length}</span></h2>
+          {items.map(item=><Link className="flex items-center gap-4 border-b px-5 py-4 last:border-0 hover:bg-muted" key={item.href} href={item.href}>
+            <item.icon size={21} className="shrink-0 text-muted-foreground"/>
+            <div className="flex-1"><h3 className="font-semibold">{item.title}</h3><p className="mt-1 text-sm text-muted-foreground">{item.description}</p></div>
+            <ArrowUpLeft size={17} className="shrink-0"/>
+          </Link>)}
+          {!items.length&&<p role="status" className="p-6">لا توجد نتائج. جرّب اسم القسم أو المهمة.</p>}
+        </section>
+      </div>
+    </div>
+  </ManagementShell>;
 }
 
 export default function DashboardClient() {
-  const { user, isLoading, logout } = useAuth();
+  const { user, isLoading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -179,5 +80,5 @@ export default function DashboardClient() {
   }
 
   if (!user.isAdmin) return null;
-  return <AdminDashboard email={user.email} user={user} logout={logout} />;
+  return <AdminDashboard />;
 }

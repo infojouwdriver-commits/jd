@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "8b35430b327fa51c02e65dd0b7257d3dac057589",
+  "source_commit_context": "2032c32e89e4ac58e4ab1b3a0cac874e940f1bdd",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -466,7 +466,7 @@
     "src/components/company/SharedSettlement.tsx": "3b672191bcb29d2ed5d09cf659b0a6b05d00b00830b986a56077765332d187e7",
     "src/components/company/VehiclesTab.tsx": "1543d6188011c0b113bed9a361f106b9b7909c731244d6accf3166b0dbf7f62b",
     "src/components/contracts/ContractDocument.tsx": "9b312e479f88b6eedd5e2a75ff839ca587a96a15c7d05dbfd3eb69a41fb59e2a",
-    "src/components/dashboard/DashboardClient.tsx": "d64a00624c21479a17ff8ca04b94cb178f5b6ed0a11ea28800a1fd97f72a5c3f",
+    "src/components/dashboard/DashboardClient.tsx": "a0864534aa132a7d2a76a1f1a72c004d15cd2e2fbf4a4d18950c29e456df17ac",
     "src/components/driver/BillingReminder.tsx": "1713b981e9e31e21b83fb480cecf1854f919e4843ecca497878b3d4d61268d95",
     "src/components/driver/DocumentQr.tsx": "7f14ee337784f529855938c1c2c37023f32986f36bc720f14c950d971c02fe41",
     "src/components/driver/DriverDashboard.tsx": "3ef2753c88d312aa8e3fb9e8dad1c55142a68a7780fcb701bac94737703e7316",
@@ -490,6 +490,7 @@
     "src/components/landing/DriverSettlementCalculator.tsx": "22b9dbd295375dbbee24c0b879a5d8219eb23606d349f05695ae0e70b0a857e8",
     "src/components/landing/FaqPage.tsx": "4cca266c16c51f122c02af3c6a3093e4795dc01255d9018d9c52025e162c4a24",
     "src/components/landing/FeatureCard.tsx": "1c9110b93639019398ff48a7e7e72cb0cf1d46d429ee7fa2aee3a3e116de1221",
+    "src/components/landing/FleetTour.tsx": "a3753b309f11985cc1cf1da88208e463c2dd23a6e65dbe7b3e2e04bf8737423b",
     "src/components/landing/FloatingCard.tsx": "9c2d704b2595929d860c9a1733dd35a55a0d4b0541e33a8cb689cbb088f8a041",
     "src/components/landing/HeroCanvas.tsx": "1821b9b6a4f6a2153effc3763a0069a728d0da8def6c228e39c1627acab4bcd8",
     "src/components/landing/HomepageAdSlotSection.tsx": "8073ffa3b679373108e6ac1093ca92481be88fc4aa47cfcca62b2b3d695ba5e1",
@@ -499,7 +500,7 @@
     "src/components/landing/MarketingEditorial.tsx": "d65a89b9cf4ef063bf2378e39eade17993b5184744e8f5d78bd8a9716338fa9a",
     "src/components/landing/MarketingExplore.tsx": "3810f91725d43c5f76f4c55f3c9cc8aac64d71900e6dbf735be8b3c3e4315981",
     "src/components/landing/ParallaxSection.tsx": "8b09cd46492c731317d6dd9f2f9f40fc727fc7f632c56149afefa64729d1fec7",
-    "src/components/landing/PlatformLanding.tsx": "6a94638a725eb1a8b33dbf596ef3fb3206a3261d5fab3cc205c1600ed9233bd7",
+    "src/components/landing/PlatformLanding.tsx": "e748db6221c05c72c1c3735d4a9535619974e2e464ef446c71a2a0219acd39c8",
     "src/components/landing/SettlementStudioImport.tsx": "d984a6107da82728a6f49d4658411d70b3aff5e0ce495e9d8e80d1b3f9e6bfa7",
     "src/components/landing/SettlementStudioPreview.tsx": "38f3425bf05e5eb74a1f2677bc3bd72ced29b5d272a48fd4ad49bcd4a6b71b17",
     "src/components/landing/StatCounter.tsx": "3575c910ec95914bad39d24c10d09df3675997547a09398c740cd1820b3eef93",
@@ -516,12 +517,13 @@
     "src/components/landing/features/SecurityPage.tsx": "dc2badfc0060613b192fc5f0197d3ccc1eef8888420269291bdae1c77e3c7b0f",
     "src/components/landing/features/TeamManagementPage.tsx": "6860a9df451fbe7b39aa2d8f75d298488742e0faf14a46d04a24e1dc6974d8a8",
     "src/components/landing/features/TripManagementPage.tsx": "14fe21f2475e8b0cd6500703c767dfad7175bfb8073ef603c51ba03afa4d72c7",
+    "src/components/landing/fleet-tour.css": "c4437c0f8d711c67602d5ad4c3f41513baf4196049468249c0e7ed60373ed0cb",
     "src/components/landing/onboarding-copy.ts": "fe71d72b2e8407505becb73d8def6fc40e99ababf0d55a055e43575e69110d1e",
     "src/components/landing/platform.css": "4f83e775ab69c9dc4c011d0261c2080be7001a1535961326ccf5e8e76e4232cb",
     "src/components/landing/settlement-studio.css": "f6c4a768362b921a0e1cd3e59a29bf37c9f6b6742b13d00edf2d0ef3bbdce2d4",
     "src/components/landing/useFleetPlan.ts": "4b14a4ed0118d9427e6c4ea439c03b7d2b89361d0d40854b51b4c4848569b52e",
-    "src/components/navigation/ManagementShell.tsx": "fcdf934cb5270df3076a8c7d4c49222bdd74bc4dc29e10f1a08cb2ca27feaf0a",
-    "src/components/navigation/management-menu.ts": "52c7374d7769ee570e8b68aca4d64940ae980eba3a771f116e4234c85ba205d5",
+    "src/components/navigation/ManagementShell.tsx": "25a0d8d8bf70434555f77e3f1b5ff37cef0d3f51fb3fe383da3d053193971c54",
+    "src/components/navigation/management-menu.ts": "14ab41cc5c926e16958eaa3c4a06d3231ae065fb764c3295a6fd52888f35d7be",
     "src/components/operations/AdminCompanyRegistration.tsx": "edbbdac8e787cea3efd074e0ca4d45785bbe731edb39fbe35487f53d8382c043",
     "src/components/operations/BillingPanel.tsx": "b4887fe8a9a0f9b42114c965003a5da55357648c2eeb2f9cbc9b3c788f6c49df",
     "src/components/operations/CompanyChangesPanel.tsx": "493d58d840808616f4c2b238c070527b42c93b1fb6486dde2ddf086cf1f00f85",
@@ -739,18 +741,18 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "graph.json": "409d30878297c2f0fd02f1fb130e6b54f9f844911424a4abb2ffc5ff63d90428",
-    "GRAPH_REPORT.md": "93ef9296c64859e98c853db76e320970525e0580e2bce6da5e3bac3578f6bdc3",
-    "health.json": "4dbd7578fae74cf0b8868e968357c311559260e222dcccef0d952708b642d0e3",
-    "SOURCE_INDEX.md": "2074558518f12e5f934e584894879424f84a78a597569cb731aeb793b8575227",
-    "GRAPH_TREE.html": "4f0c02468abdd9754356408cdb4f8342cdf90fa9001386c85e1eccce2a198cb9"
+    "SOURCE_INDEX.md": "50f94559df4abc2308aea7e3cad0700a3b89bc254d67073ce0c8a7f5e1f479ad",
+    "GRAPH_TREE.html": "a3d6bd01c880aae1ae8028270e6375c94a30fef71fb0fced97ae6e0036d84f57",
+    "health.json": "ce2e9c5370aafb968dd637e1ef2e4bef6bc5bddea5772953971ad5aa9aea55ed",
+    "graph.json": "fc93b6d5c71f7dc984dd2faa1ae7de775733408a314a3be55e0e209b35935131",
+    "GRAPH_REPORT.md": "867dd1230d2826333c9f465aa111735d6d6d7918e7e676e40ab6ba32374da609"
   },
-  "nodes": 4328,
-  "edges": 14431,
-  "raw_edges": 14772,
-  "communities": 226,
+  "nodes": 4333,
+  "edges": 14425,
+  "raw_edges": 14766,
+  "communities": 232,
   "confidence_counts": {
-    "EXTRACTED": 14508,
+    "EXTRACTED": 14502,
     "INFERRED": 264
   }
 }

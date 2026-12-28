@@ -83,7 +83,7 @@ try {
       const response = await p.goto(base + "/" + lang);
       assert.equal(response.status(), 200);
       const initialHtml = await response.text();
-      assert.ok(initialHtml.includes('class="jd-cinema '), "Localized homepage content is rendered before hydration");
+      assert.ok(initialHtml.includes('class="fleet-tour"'), "Localized homepage content is rendered before hydration");
       assert.ok(initialHtml.includes('type="application/ld+json"'), "Structured data is rendered before hydration");
       const downloads = p.locator("#driver-app-downloads");
       const android = downloads.getByRole("link", { name: /Android.*APK/ });
@@ -97,7 +97,7 @@ try {
       }), "Download cards fit the viewport");
       assert.equal(await p.locator("#experience[data-kinetic]").count(), 0);
       assert.equal(await p.locator(".jd-kinetic-motion").count(), 0);
-      assert.equal(await p.locator("#experience").getByRole("heading").count(), 6);
+      assert.equal(await p.locator("#experience").getByRole("heading").count(), 1);
       assert.equal(await p.locator(".jd").getAttribute("lang"), lang);
       assert.equal(await p.locator("html").getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
       const fits = await p.evaluate(
@@ -232,7 +232,7 @@ try {
       report.push({ locale: lang, width, reducedMotion: true, pass: true });
       await context.close();
     }
-  const moods = ["arrival", "company", "fleet", "accounts", "belgium", "future"];
+
   for (const lang of ["ar", "fr", "nl"]) {
     for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900]]) {
       const context = await browser.newContext({ viewport: { width, height } });
@@ -243,76 +243,24 @@ try {
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.goto(base + "/" + lang);
-      const cinema = page.locator("#experience[data-kinetic]");
-      await cinema.waitFor();
-      const distance = await cinema.evaluate((node) =>
-        node.offsetHeight - node.querySelector(".jd-kinetic-stage").offsetHeight);
-      const active = cinema.locator("[data-active]");
-      const motion = cinema.locator(".jd-kinetic-motion");
-      const orbit = cinema.locator(".jd-kinetic-orbit i").first();
-      let finalPosition;
-      for (const [index, mood] of moods.entries()) {
-        const y = distance * (index + 0.4) / moods.length;
-        await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), y);
-        await page.waitForFunction((name) => {
-          const article = document.querySelector(".jd-kinetic-beat[data-active]");
-          const title = article?.querySelector(".jd-kinetic-title");
-          const drops = [...(article?.querySelectorAll("[data-drop]") ?? [])];
-          return article?.dataset.mood === name && title && drops.length > 0 &&
-            drops.every((node) => !node.style.transform && !node.style.opacity);
-        }, mood);
-        assert.equal(await active.getByRole("heading").count(), 1);
-        assert.equal(await cinema.getByRole("heading").count(), 1);
-        const metrics = await active.evaluate((node) => {
-          const stage = node.parentElement.getBoundingClientRect();
-          const copy = node.querySelector(".jd-kinetic-copy").getBoundingClientRect();
-          const control = node.parentElement.querySelector(".jd-kinetic-controls").getBoundingClientRect();
-          return { top: stage.top, header: document.querySelector(".jd-header").getBoundingClientRect().bottom,
-            fits: copy.top >= stage.top && copy.bottom <= control.top && copy.left >= 0 && copy.right <= innerWidth };
-        });
-        assert.ok(Math.abs(metrics.top - metrics.header) <= 1, "The stage stays under the fixed header");
-        assert.ok(metrics.fits, lang + "/" + width + "/" + height + "/" + mood + " content fits");
-        if (mood === "fleet") {
-          const colors = await active.locator(".jd-kinetic-title > span").evaluateAll((nodes) =>
-            nodes.map((node) => getComputedStyle(node).color));
-          assert.deepEqual(colors, ["rgb(255, 255, 255)", "rgb(125, 159, 255)", "rgb(196, 160, 255)"]);
-          assert.equal(await active.locator(".jd-kinetic-light").evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(8, 15, 38)");
-        }
-        if ([390, 1440].includes(width)) {
-          await page.screenshot({path: output + "/kinetic-" + lang + "-" + width + "-" + mood + ".png"});
-        }
-        finalPosition = y;
+      const tour=page.locator("#experience");
+      const switches=tour.locator(".tour-switch button");
+      assert.equal(await switches.count(),3);
+      const displayed=new Set();
+      for(const i of [1,0,2,1]){
+        await switches.nth(i).click();
+        assert.equal(await switches.nth(i).getAttribute("aria-pressed"),"true");
+        assert.equal(await tour.locator("button[aria-pressed=true]").count(),1);
+        displayed.add(await tour.locator("#tour-detail").innerText());
+        assert.ok(await tour.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       }
-      const firstTransform = await orbit.evaluate((node) => getComputedStyle(node).transform);
-      await page.waitForFunction((transform) => getComputedStyle(document.querySelector(".jd-kinetic-orbit i")).transform !== transform, firstTransform);
-      assert.ok(Math.abs(await page.evaluate(() => scrollY) - finalPosition) < 1, "Ambient motion runs with stationary scroll");
-
-      await motion.click();
-      assert.equal(await cinema.getAttribute("data-motion"), "paused");
-      // CSS changes immediately, but the compositor can have a pending pause.
-      const frozen = await orbit.evaluate(async (node) => {
-        if (getComputedStyle(node).animationPlayState !== "paused") throw Error("Orbit is still running");
-        const animations = node.getAnimations();
-        if (!animations.length) throw Error("Orbit animation missing");
-        await Promise.all(animations.map(animation => animation.ready));
-        if (animations.some(animation => animation.playState !== "paused")) throw Error("Orbit did not pause");
-        return getComputedStyle(node).transform;
-      });
-      await page.waitForTimeout(140);
-      assert.equal(await orbit.evaluate((node) => getComputedStyle(node).transform), frozen);
-      await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), distance / 2 - 20);
-      await page.waitForSelector('.jd-kinetic-beat[data-mood="fleet"][data-active]');
-      await motion.click();
-      assert.equal(await cinema.getAttribute("data-motion"), "playing");
-
-      await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), finalPosition);
-      const action = active.getByRole("button");
-      await action.waitFor();
-      assert.ok(await active.getByRole("img", { name: "JOUW DRIVER" }).isVisible());
+      assert.equal(displayed.size,3);
+      await page.screenshot({path:output+"/fleet-"+lang+"-"+width+".png"});
+      const action=tour.locator(".jd-button");
       await action.click();
       if (portal) await page.waitForURL(portal + "/register-company?lang=" + lang);
       else await page.getByRole("dialog").waitFor();
-      assert.deepEqual(errors, [], "No cinematic page errors");
+      assert.deepEqual(errors, [], "No fleet tour errors");
       await context.close();
       report.push({ locale: lang, width, height, animated: true, pass: true });
     }
@@ -385,13 +333,13 @@ try {
   const staticContext = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await staticContext.newPage();
   await staticPage.goto(base + "/nl");
-  assert.equal(await staticPage.locator("#experience").getByRole("heading").count(), 6);
+  assert.equal(await staticPage.locator("#experience").getByRole("heading").count(), 1);
   assert.ok(await staticPage.locator('a[href="#platform"]').first().count());
   await staticContext.close();
   report.push({ noJavaScript: true, pass: true });
   fs.writeFileSync(output + "/report.json", JSON.stringify(report, null, 2));
   console.log(
-    "PASS kinetic scenes, stationary motion, pause and reverse scroll, 3 locales × 4 viewports, registration, SEO and reduced motion",
+    "PASS interactive fleet tour, 3 locales × 4 viewports, registration, SEO and reduced motion",
   );
 } finally {
   fs.writeFileSync(output + "/report.json", JSON.stringify(report, null, 2));

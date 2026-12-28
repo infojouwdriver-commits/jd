@@ -15,7 +15,7 @@ try {
   for(const path of ['/','/fr','/nl','/ar']) {
    const r=await send(path,host);
    assert.equal(r.status,200);
-   assert.ok(r.body.includes('class="jd-cinema '),'Public homepage HTML contains the scene before hydration: '+host+path);
+   assert.ok(r.body.includes('class="fleet-tour"'),'Public homepage HTML contains the fleet tour before hydration: '+host+path);
    assert.ok(r.body.includes('type="application/ld+json"'),'Public homepage HTML contains structured data: '+host+path);
   }
   for(const locale of ['fr','nl','ar']) {
