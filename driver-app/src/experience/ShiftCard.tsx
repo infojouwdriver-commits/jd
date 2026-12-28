@@ -1,3 +1,4 @@
+import {RoadArt} from './art';
 import React,{useState} from 'react';
 import {Modal,View} from 'react-native';
 import * as Crypto from 'expo-crypto';
@@ -9,7 +10,7 @@ import {useSession} from './session';
 import {useShifts} from './shift-state';
 import {nativeShiftCopy,shiftReadingCopy} from './shift-copy';
 import {Button,Card,Field,Icon,Label,Notice,Row,Screen} from './ui';
-import {RoadArt} from './art';
+
 export function shiftDate(value:string,locale:string){return new Intl.DateTimeFormat(locale,{timeZone:'Europe/Brussels',dateStyle:'short',timeStyle:'short',hour12:false}).format(new Date(value));}
 type StartForm = {vehicle:number;plate?:string;odometer:string;suggested:boolean;loading:boolean;failed:boolean};
 export default function ShiftCard(){
@@ -34,13 +35,21 @@ export default function ShiftCard(){
   try{setInvalid(false);if(await q.submit(declaration('start',startForm.odometer,'',null,Crypto.randomUUID())))setForm(null);}
   catch{setInvalid(true);}
  }
- return <View style={{gap:16}}><Card style={{backgroundColor:colors.hero,borderColor:colors.artRoad,gap:18,overflow:'hidden'}}>
-  <Row style={{justifyContent:'space-between'}}><Row><View style={{width:42,height:42,borderRadius:14,backgroundColor:colors.artRoad,alignItems:'center',justifyContent:'center'}}><Icon name="time-outline" color={colors.accent}/></View><Label color={colors.heroMuted} size={14}>{c.title}</Label></Row><Label color={colors.heroMuted} size={12}>JOUW DRIVER</Label></Row>
-  <Label color={colors.heroText} size={28} bold>{active?c[active.work_status]:c.newShift}</Label>
-  <Label color={colors.heroMuted} size={14}>{active?`${active.plate_number} · ${c.keepOpen}`:c.subtitle}</Label>
+ return <View style={{gap:16}}><Card style={{backgroundColor:colors.hero,borderColor:colors.artRoad,gap:12,overflow:'hidden'}}>
+  <Row>
+   <View style={{width:48,height:48,borderRadius:24,borderWidth:2,borderColor:colors.accent,alignItems:'center',justifyContent:'center'}}>
+    <Icon name={active?'speedometer-outline':'time-outline'} color={colors.accent} size={24}/>
+   </View>
+   <View style={{flex:1}}>
+    <Label color={colors.heroMuted} size={12}>{c.title}</Label>
+    <Label color={colors.heroText} size={21} bold>{active?c[active.work_status]:c.newShift}</Label>
+   </View>
+  </Row>
+  <Label color={colors.heroMuted} size={14}>{active?active.plate_number+' · '+c.keepOpen:c.subtitle}</Label>
   {active&&<View style={{borderTopWidth:1,borderColor:colors.artRoad,paddingTop:16,gap:14}}><View style={{gap:14}}><View style={{gap:5}}><Label color={colors.heroMuted} size={12}>{c.last}</Label><Label color={colors.heroText} direction="ltr" numeric bold size={26}>{metric(active.odometer)} km</Label></View><View style={{gap:5}}><Label color={colors.heroMuted} size={12}>{c.startTime}</Label><Label color={colors.heroText} size={14}>{shiftDate(active.started_at,locale)}</Label></View></View><Button label={active.work_status==='break'?c.resume:c.pause} icon={active.work_status==='break'?'play-outline':'pause-outline'} disabled={disabled||active.work_status==='with_passenger'} busy={q.busy} onPress={()=>void q.submit({action:'status',request_id:Crypto.randomUUID(),shift_id:active.id,expected_version:active.version,work_status:active.work_status==='break'?'available':'break'})}/></View>}
- {!active&&q.ready&&!q.pending&&<Card>{!vehicle&&<Notice>{c.selectVehicle}</Notice>}<Button label={c.start} icon="play-circle-outline" busy={q.busy} disabled={disabled||!vehicle} onPress={()=>void openStart()}/><Label muted size={13}>{c.notice}</Label></Card>}
+ {!active&&q.ready&&!q.pending&&<View style={{gap:10}}>{!vehicle&&<Notice>{c.selectVehicle}</Notice>}<Button label={c.start} icon="play-circle-outline" busy={q.busy} disabled={disabled||!vehicle} onPress={()=>void openStart()}/><Label color={colors.heroMuted} size={13}>{c.notice}</Label></View>}
  <RoadArt/>
+
  </Card>
 
  {q.loading&&!q.data&&<Notice>{t('loading')}</Notice>}
