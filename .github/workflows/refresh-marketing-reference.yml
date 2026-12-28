@@ -1,7 +1,7 @@
 name: Refresh fleet design code reference
 on:
   push:
-    branches: ['design/route-board-20261228']
+    branches: ['design/route-board-ready-20261228']
     paths: ['.github/workflows/refresh-marketing-reference.yml']
 permissions:
   contents: write
@@ -20,5 +20,5 @@ jobs:
           python3 scripts/code-map.py --check
           git add graphify-out/
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh code reference for fleet design'
-          git push origin HEAD:refs/heads/design/route-board-20261228
+          git push origin HEAD:refs/heads/design/route-board-ready-20261228
 

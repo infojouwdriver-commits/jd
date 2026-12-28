@@ -9,13 +9,19 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import {approvalPage,approvalReturnPath} from '@/lib/approval-link';
 import { managementMenu, managementSections, sectionFor } from './management-menu';
 
-export default function ManagementShell({ children }: { children: React.ReactNode }) {
+export default function ManagementShell({ children,group,onGroup }: { children: React.ReactNode;group?:number;onGroup?:(index:number)=>void }) {
   const { user, isLoading, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [expanded,setExpanded]=useState(sectionFor(pathname)?.title);
   const [signingOut, setSigningOut] = useState(false);
+  useEffect(()=>{
+    if(!open)return;
+    const dismiss=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};
+    window.addEventListener('keydown',dismiss);
+    return ()=>window.removeEventListener('keydown',dismiss);
+  },[open]);
   useEffect(() => { setOpen(false); setExpanded(sectionFor(pathname)?.title); }, [pathname]);
   useEffect(() => {
     if (!isLoading && !user) {
@@ -38,10 +44,11 @@ export default function ManagementShell({ children }: { children: React.ReactNod
     </header>
     {open && <button type="button" aria-label="إغلاق القائمة" className="workspace-backdrop lg:hidden" onClick={() => setOpen(false)} />}
     <aside id="management-navigation" className={`workspace-sidebar ${open ? 'is-open' : ''}`} aria-label="التنقل الرئيسي">
-      <nav><Link href="/dashboard" className="workspace-nav-link" aria-current={pathname === '/dashboard' ? 'page' : undefined}><LayoutDashboard size={19} /> نظرة عامة</Link>
-      {managementSections.map(({title,items})=>{
+      <nav><Link href="/dashboard" onClick={()=>{onGroup?.(0);setOpen(false)}} className="workspace-nav-link" aria-current={pathname === '/dashboard' ? 'page' : undefined}><LayoutDashboard size={19} /> نظرة عامة</Link>
+      {managementSections.map(({title,items},index)=>{
         const active=expanded===title;
         const GroupIcon=items[0].icon;
+        if(onGroup)return <button type="button" className="workspace-nav-link w-full text-start aria-pressed:bg-white/10 aria-pressed:text-amber-200" aria-pressed={group===index} key={title} onClick={()=>{onGroup(index);setOpen(false)}}><GroupIcon size={18}/>{title}</button>;
         return <div key={title} className="border-t border-white/10 py-1">
           <button type="button" className="workspace-nav-link w-full text-start" aria-expanded={active} onClick={()=>setExpanded(active?undefined:title)}>
             <GroupIcon size={18}/><span className="flex-1">{title}</span><ChevronDown size={16} className={active?'rotate-180':''}/>

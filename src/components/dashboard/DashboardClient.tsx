@@ -17,7 +17,7 @@ function AdminDashboard(){
   const items=term?managementSections.flatMap(s=>s.items.filter(item=>
     [s.title,item.title,item.description,item.href].join(' ').toLowerCase().includes(term)
   )):managementSections[group].items;
-  return <ManagementShell>
+  return <ManagementShell group={term?undefined:group} onGroup={i=>{setQuery('');setGroup(i)}}>
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-12">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
         <h1 className="text-2xl font-bold sm:text-3xl">لوحة الإدارة</h1>
@@ -32,8 +32,8 @@ function AdminDashboard(){
           return <Link key={route} href={item.href} className="flex items-center gap-3 border border-white/10 p-4 text-sm font-medium hover:bg-white/10 sm:py-6"><item.icon size={21} color="#f4cb7c"/>{item.title}</Link>;
         })}
       </div>
-      <div className="grid items-start gap-5 md:grid-cols-[200px_1fr]">
-        <div className="flex flex-wrap gap-1 md:flex-col" aria-label="الأقسام">
+      <div className="grid items-start gap-5 md:grid-cols-[200px_1fr] lg:grid-cols-1">
+        <div className="flex flex-wrap gap-1 md:flex-col lg:hidden" aria-label="الأقسام">
           {managementSections.map(({title},i)=><button type="button" key={title} aria-pressed={!term&&i===group} onClick={()=>{setQuery('');setGroup(i)}} className="min-h-11 rounded-lg px-3 text-start text-sm hover:bg-muted aria-pressed:bg-[#f5d894] aria-pressed:text-[#102638] aria-pressed:font-bold">{title}</button>)}
         </div>
         <section className="min-w-0 overflow-hidden rounded-2xl border bg-card">

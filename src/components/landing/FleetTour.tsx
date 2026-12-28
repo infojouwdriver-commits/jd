@@ -23,7 +23,7 @@ export default function FleetTour({locale,t,onRegister}:{locale:AppLanguage;t:Ci
   <div className="tour-board">
    <div className="tour-switch">{[MapPin,Car,ReceiptText].map((Icon,i)=>
     <button type="button" key={i} aria-pressed={i===step} aria-controls="tour-detail" onClick={()=>select(i)}><Icon size={17}/>{c[4+i]}</button>)}</div>
-   <svg viewBox="0 0 560 330" dir="ltr" aria-hidden="true" className="tour-map">
+   <svg viewBox="0 0 560 330" aria-hidden="true" className="tour-map">
     <defs>
      <pattern id="blocks" width="102" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)">
       <path d="M0 0H102V76H0ZM21 0V76M62 0V76M0 25H62M21 57H102M80 0V57M62 38H102" fill="none" stroke="#28465b" strokeWidth="2"/>
