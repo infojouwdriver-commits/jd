@@ -1,0 +1,40 @@
+name: Review admin navigation
+on:
+  push:
+    branches: ['qa/route-board-admin-1228']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    # Playwright 1.56.1 supports Ubuntu 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '22.18.0'
+          package-manager-cache: false
+      - name: Install locked web dependencies
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+      - name: Build opt-in portal destination (no publish or deploy)
+        env:
+          NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN: pk_test
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: pnpm build
+      - name: Install isolated UI runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/domain-ui" --no-audit --no-fund --ignore-scripts playwright@1.56.1
+          node "$RUNNER_TEMP/domain-ui/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Review synthetic dashboard and search
+        run: UI_PLAYWRIGHT_PATH="$RUNNER_TEMP/domain-ui/node_modules/playwright/index.mjs" node tests/review-dashboard.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dashboard-review
+          path: review/*.png
+          retention-days: 7
