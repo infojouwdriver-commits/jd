@@ -3811,10 +3811,8 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/dashboard/DashboardClient.tsx](../src/components/dashboard/DashboardClient.tsx)
 
 - `DashboardClient.tsx` — [L1](../src/components/dashboard/DashboardClient.tsx#L1)
-- `AdminMenuGrid()` — [L39](../src/components/dashboard/DashboardClient.tsx#L39)
-- `AdminAccountTab()` — [L53](../src/components/dashboard/DashboardClient.tsx#L53)
-- `AdminDashboard()` — [L114](../src/components/dashboard/DashboardClient.tsx#L114)
-- `DashboardClient()` — [L152](../src/components/dashboard/DashboardClient.tsx#L152)
+- `AdminDashboard()` — [L13](../src/components/dashboard/DashboardClient.tsx#L13)
+- `DashboardClient()` — [L53](../src/components/dashboard/DashboardClient.tsx#L53)
 
 ## [src/components/driver/BillingReminder.tsx](../src/components/driver/BillingReminder.tsx)
 
@@ -4006,6 +4004,12 @@ Links target the working tree, so line positions can move after changes.
 - `FeatureCardProps` — [L8](../src/components/landing/FeatureCard.tsx#L8)
 - `FeatureCard()` — [L17](../src/components/landing/FeatureCard.tsx#L17)
 
+## [src/components/landing/FleetTour.tsx](../src/components/landing/FleetTour.tsx)
+
+- `FleetTour.tsx` — [L1](../src/components/landing/FleetTour.tsx#L1)
+- `copy` — [L7](../src/components/landing/FleetTour.tsx#L7)
+- `FleetTour()` — [L12](../src/components/landing/FleetTour.tsx#L12)
+
 ## [src/components/landing/FloatingCard.tsx](../src/components/landing/FloatingCard.tsx)
 
 - `FloatingCard.tsx` — [L1](../src/components/landing/FloatingCard.tsx#L1)
@@ -4070,11 +4074,11 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/landing/PlatformLanding.tsx](../src/components/landing/PlatformLanding.tsx)
 
 - `PlatformLanding.tsx` — [L1](../src/components/landing/PlatformLanding.tsx#L1)
-- `downloadCopy` — [L32](../src/components/landing/PlatformLanding.tsx#L32)
-- `PlatformLanding()` — [L38](../src/components/landing/PlatformLanding.tsx#L38)
-- `handleInvite()` — [L61](../src/components/landing/PlatformLanding.tsx#L61)
-- `openRegistration()` — [L97](../src/components/landing/PlatformLanding.tsx#L97)
-- `closeRegistration()` — [L111](../src/components/landing/PlatformLanding.tsx#L111)
+- `downloadCopy` — [L33](../src/components/landing/PlatformLanding.tsx#L33)
+- `PlatformLanding()` — [L39](../src/components/landing/PlatformLanding.tsx#L39)
+- `handleInvite()` — [L62](../src/components/landing/PlatformLanding.tsx#L62)
+- `openRegistration()` — [L98](../src/components/landing/PlatformLanding.tsx#L98)
+- `closeRegistration()` — [L112](../src/components/landing/PlatformLanding.tsx#L112)
 
 ## [src/components/landing/SettlementStudioImport.tsx](../src/components/landing/SettlementStudioImport.tsx)
 
@@ -4199,6 +4203,10 @@ Links target the working tree, so line positions can move after changes.
 - `icons` — [L64](../src/components/landing/features/TripManagementPage.tsx#L64)
 - `TripManagementPage()` — [L66](../src/components/landing/features/TripManagementPage.tsx#L66)
 
+## [src/components/landing/fleet-tour.css](../src/components/landing/fleet-tour.css)
+
+- Tracked source; no structural symbols extracted.
+
 ## [src/components/landing/onboarding-copy.ts](../src/components/landing/onboarding-copy.ts)
 
 - `onboarding-copy.ts` — [L1](../src/components/landing/onboarding-copy.ts#L1)
@@ -4226,6 +4234,9 @@ Links target the working tree, so line positions can move after changes.
 
 - `management-menu.ts` — [L1](../src/components/navigation/management-menu.ts#L1)
 - `managementMenu` — [L4](../src/components/navigation/management-menu.ts#L4)
+- `sections` — [L29](../src/components/navigation/management-menu.ts#L29)
+- `managementSections` — [L37](../src/components/navigation/management-menu.ts#L37)
+- `sectionFor()` — [L40](../src/components/navigation/management-menu.ts#L40)
 
 ## [src/components/operations/AdminCompanyRegistration.tsx](../src/components/operations/AdminCompanyRegistration.tsx)
 
