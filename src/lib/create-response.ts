@@ -1,3 +1,5 @@
+import { REFRESH_TOKEN_EXPIRE_TIME } from "../constants/auth";
+import { isPlatformAdmin } from "./security-policy";
 import { stripSecrets } from "./security-policy";
 import { NextResponse } from "next/server";
 import { AUTH_ENABLED, authConfig } from "../config/auth-config";
@@ -46,10 +48,21 @@ export function createErrorResponse(params: {
  * Creates an auth response with tokens set in cookies
  * Only functional when AUTH_ENABLED is true
  */
+export function rememberNativeDriver(request: Request, id: unknown, type: unknown): boolean {
+  // This is a persistence preference only. Identity and revocation are checked server-side.
+  if (type !== 'driver' || isPlatformAdmin(String(id), process.env.PLATFORM_ADMIN_IDS)) return false;
+  const headers = request.headers;
+  if (headers.has('sec-fetch-site')) return false;
+  // Older installed clients use the platform HTTP stack without a preference header.
+  return headers.get('x-jd-session') === 'driver-app' ||
+    /(?:^|\s)(?:okhttp|CFNetwork)\//i.test(headers.get('user-agent') || '');
+}
+
 export function createAuthResponse(
   params: {
     accessToken: string;
     refreshToken: string;
+    rememberDriver?: boolean;
   },
   redirectUrl?: string
 ): Response {
@@ -76,6 +89,7 @@ export function createAuthResponse(
   setCookie(response, authConfig.tokenCookieName, accessToken, { path: "/" });
   setCookie(response, authConfig.refreshCookieName, refreshToken, {
     path: authConfig.refreshPath,
+    ...(params.rememberDriver ? { maxAge: REFRESH_TOKEN_EXPIRE_TIME } : {}),
   });
 
   return response;
