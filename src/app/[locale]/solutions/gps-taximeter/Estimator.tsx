@@ -5,7 +5,7 @@ export default function Estimator({labels, locale}: {labels:string[]; locale:str
   const [values,set] = useState(['4','12','2','5','0.4']);
   const [base,km,rate,min,minute] = values.map(Number);
   const valid = values.every(v => v !== '' && Number(v) >= 0 && Number(v) <= 100000);
-  const total = Math.round((base + km * rate + min * minute + Number.EPSILON) * 100) / 100;
+  const total = base + km * rate + min * minute;
   return <>
     <div className="grid grid-cols-2 gap-4">
       {labels.map((label,i) => <label key={label} className={i === 0 ? 'col-span-2' : ''}>

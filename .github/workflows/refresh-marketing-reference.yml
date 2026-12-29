@@ -1,4 +1,4 @@
-name: Refresh taxi meter pages code reference
+name: Refresh public search code reference
 on:
   push:
     branches: ['seo/taxi-meter-dec29']
