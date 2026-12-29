@@ -144,7 +144,7 @@ try {
       assert.equal(await p.locator("h1").count(), 1);
       assert.equal(
         await p.locator("link[rel=canonical]").getAttribute("href"),
-        "https://jouww.com/" + lang,
+        lang === "fr" ? "https://jouww.com" : "https://jouww.com/" + lang,
       );
       assert.equal(await p.locator("link[rel=alternate][hreflang]").count(), 4);
       assert.ok(
@@ -335,7 +335,25 @@ try {
   await staticPage.goto(base + "/nl");
   assert.equal(await staticPage.locator("#experience").getByRole("heading").count(), 1);
   assert.ok(await staticPage.locator('a[href="#platform"]').first().count());
+  for (const lang of ['fr','nl','ar','de','en','es','it','pt','tr','ro']) {
+    const path = '/' + lang + '/solutions/gps-taximeter';
+    const result = await staticPage.goto(base + path);
+    assert.equal(result.status(), 200);
+    assert.equal(await staticPage.locator('html').getAttribute('lang'), lang);
+    assert.equal(await staticPage.locator('main h1').count(), 1);
+    assert.equal(await staticPage.locator('main input').count(), 5);
+    assert.equal(await staticPage.locator('link[rel=canonical]').getAttribute('href'), 'https://jouww.com'+path);
+    assert.equal(await staticPage.locator('link[rel=alternate][hreflang]').count(), 11);
+  }
   await staticContext.close();
+  const meter = await browser.newPage({viewport:{width:360,height:800}});
+  await meter.goto(base+'/en/solutions/gps-taximeter');
+  await meter.waitForLoadState('networkidle');
+  assert.match(await meter.locator('main output').innerText(),/30\.00/);
+  await meter.getByLabel('Distance (km)',{exact:true}).fill('10');
+  await meter.locator('main output').filter({hasText:'26.00'}).waitFor();
+  assert.ok(await meter.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+  await meter.close();
   report.push({ noJavaScript: true, pass: true });
   fs.writeFileSync(output + "/report.json", JSON.stringify(report, null, 2));
   console.log(
