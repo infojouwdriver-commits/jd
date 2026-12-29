@@ -1,5 +1,6 @@
 
 'use client';
+import {meterLocale} from '@/lib/meter-path';
 import {approvalReturnPath} from '@/lib/approval-link';
 import {driverReturnPath} from '@/lib/driver-return-path';
 
@@ -173,7 +174,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   // Public marketing pages must expose their content before client hydration.
   // This controls the loading presentation only; server/API authorization is unchanged.
-  const publicPage = ['/', '/fr', '/nl', '/ar', '/login', '/driver-login', '/about', '/contact', '/privacy-policy'].includes(pathname) ||
+  const publicPage = !!meterLocale(pathname) || ['/', '/fr', '/nl', '/ar', '/login', '/driver-login', '/about', '/contact', '/privacy-policy'].includes(pathname) ||
     /^\/(?:fr|nl|ar)\/(?:solutions|legal)(?:\/|$)/.test(pathname) || pathname.startsWith('/documents/settlements/');
   if (isLoading && !publicPage) {
     return (

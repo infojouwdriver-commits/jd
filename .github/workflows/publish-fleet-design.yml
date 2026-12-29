@@ -1,4 +1,4 @@
-name: Publish driver session persistence on jouww.com
+name: Publish multilingual taxi meter guides on jouww.com
 on:
   push:
     branches: [main]
@@ -8,14 +8,14 @@ permissions:
   contents: read
   packages: read
 env:
-  BASELINE: ae08dc3f02526394d189ed21bd4a4d2a905a1b2c
+  BASELINE: c56ac39d7453f9653d0122af1662fefd0a294952
 jobs:
   scope:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Confirm the release only changes driver authentication cookies, tests and release metadata
+      - name: Confirm the release only changes public editorial content, rendering, tests and release metadata
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -23,7 +23,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/compare/$BASELINE...$GITHUB_SHA" |
             jq -e --arg baseline "$BASELINE" '
               .status == "ahead" and .merge_base_commit.sha == $baseline and
-              ((.files|map(.filename)|sort) == (["src/lib/create-response.ts","src/app/next_api/auth/login/route.ts","src/app/next_api/auth/driver-login/route.ts","src/app/next_api/auth/refresh/route.ts","tests/run-auth-integration.mjs",".github/workflows/refresh-marketing-reference.yml",".github/workflows/publish-fleet-design.yml","graphify-out/GRAPH_REPORT.md","graphify-out/GRAPH_TREE.html","graphify-out/SOURCE_INDEX.md","graphify-out/graph.json","graphify-out/health.json","graphify-out/source-manifest.json",".github/workflows/sign-driver-apk-0-3-7.yml"]|sort))
+              ((.files|map(.filename)|sort) == (["src/lib/meter-path.ts","src/middleware.ts","src/components/auth/AuthProvider.tsx","src/contexts/LanguageContext.tsx","src/app/sitemap.ts","src/components/landing/cinematic/seo.ts","src/components/landing/PlatformLanding.tsx","src/components/landing/MarketingEditorial.tsx","src/app/[locale]/solutions/gps-taximeter/copy.ts","src/app/[locale]/solutions/gps-taximeter/Estimator.tsx","src/app/[locale]/solutions/gps-taximeter/page.tsx",".github/workflows/refresh-marketing-reference.yml",".github/workflows/publish-fleet-design.yml","graphify-out/GRAPH_REPORT.md","graphify-out/GRAPH_TREE.html","graphify-out/SOURCE_INDEX.md","graphify-out/graph.json","graphify-out/health.json","graphify-out/source-manifest.json","tests/meter-guide.test.mjs","deploy/Caddyfile.jouww.candidate","tests/run-domain-proxy.mjs","src/app/page.tsx","tests/run-marketing-ui.mjs"]|sort))
               and all(.files[]; .status == "added" or .status == "modified")
             ' >/dev/null
 
@@ -123,12 +123,19 @@ jobs:
           compose=(docker compose --env-file .app-staging.env --project-name jouw-driver --file private-app.yaml)
           mkdir /srv/jouw-driver/.deployment-lock
           work=''
+          edge=$(docker compose --env-file .database.env --project-name jouw-driver --file compose.yaml ps -q edge)
+          test -n "$edge"
+          routes_changed=false
           changed=false
           succeeded=false
           cleanup() {
             status=$?
             trap - EXIT
             if test "$changed" = true && test "$succeeded" = false; then
+              if test "$routes_changed" = true; then
+                cat "$work/Caddyfile" > Caddyfile
+                docker exec "$edge" caddy reload --config /etc/caddy/Caddyfile || printf 'Check proxy rollback\n' >&2
+              fi
               cp "$work/private-app.yaml" private-app.yaml
               cp "$work/runtime-mode.json" runtime-mode.json
               cp "$work/release.json" /srv/jouw-driver/release.json
@@ -164,6 +171,21 @@ jobs:
           docker exec "$app" node scripts/preflight.mjs
           docker exec "$app" node scripts/database-readiness.mjs
           sha256sum --status --check "$work/preserved.sha256"
+          node --input-type=module > "$work/Caddyfile.next" <<'ROUTES'
+          import fs from 'node:fs';
+          const old=fs.readFileSync('Caddyfile','utf8');
+          const anchor=' /fr/solutions /fr/solutions/* ';
+          const extra=' /en/solutions/gps-taximeter /de/solutions/gps-taximeter /es/solutions/gps-taximeter /it/solutions/gps-taximeter /pt/solutions/gps-taximeter /tr/solutions/gps-taximeter /ro/solutions/gps-taximeter';
+          if(old.split(anchor).length!==2 || !old.split('\n').some(line=>line.trimStart().startsWith('@public path ') && line.includes(anchor)) ||
+             old.includes('/en/solutions/gps-taximeter') || !old.includes('redir https://app.jouww.com{uri} 302'))
+            throw Error('Unexpected public path rules');
+          process.stdout.write(old.replace(anchor,extra+anchor));
+          ROUTES
+          routes_changed=true
+          cat "$work/Caddyfile.next" > Caddyfile
+          docker exec "$edge" caddy validate --config /etc/caddy/Caddyfile
+          docker exec "$edge" caddy reload --config /etc/caddy/Caddyfile
+          cmp "$work/Caddyfile.next" Caddyfile
           # Verify the portal serves the exact driver page bundle from the new image.
           chunk=$(docker exec "$app" sh -ec 'cd /app/.next/static/chunks/app/driver/taximeter; set -- page-*.js; test "$#" -eq 1; test -f "$1"; echo "$1"')
           [[ "$chunk" =~ ^page-[a-f0-9]+\.js$ ]]
@@ -199,7 +221,17 @@ jobs:
             if (!(await get(portal + path)).ok) throw Error('Portal smoke check failed: ' + path);
           }
           if (!(await get(marketing + '/fr/solutions/resources/driver-calculator')).ok) throw Error('Calculator smoke check failed');
-          if (!(await get(marketing + '/sitemap.xml')).ok) throw Error('Sitemap smoke check failed');
+          const sitemap=await (await get(marketing+'/sitemap.xml')).text();
+          for(const lang of ['fr','nl','ar','de','en','es','it','pt','tr','ro']){
+            const url=marketing+'/'+lang+'/solutions/gps-taximeter';
+            const response=await get(url);
+            const html=await response.text();
+            if(!response.ok || response.headers.get('x-robots-tag')?.includes('noindex') ||
+              !sitemap.includes('<loc>'+url+'</loc>') || !html.includes('lang="'+lang+'"') ||
+              !html.includes('<h1') || !html.includes('application/ld+json') ||
+              !html.includes('href="'+url+'"') || !html.includes('id6827506924'))
+              throw Error('Missing searchable guide: '+lang);
+          }
           VERIFY_LIVE
           node --input-type=module <<'RECORD_RELEASE'
           import fs from 'node:fs';
@@ -212,7 +244,7 @@ jobs:
           }
           RECORD_RELEASE
           succeeded=true
-          printf 'Fleet design and pricing deployed and verified on jouww.com.\n'
+          printf 'Multilingual taxi guides deployed and verified on jouww.com.\n'
           REMOTE
 
 

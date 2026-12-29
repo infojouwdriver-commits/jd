@@ -68,7 +68,7 @@ jouww.com, www.jouww.com {
   }
   # Only these public pages/assets stay on the marketing host. All other safe
   # navigations preserve path/query on the fixed portal host (never user input).
-  @public path / /landing /faq /about /contact /privacy-policy /privacy-center /features/* /_next/* /marketing-driver.jpg /manifest.json /sw.js /favicon.ico /robots.txt /sitemap.xml /fr/solutions /fr/solutions/* /nl/solutions /nl/solutions/* /ar/solutions /ar/solutions/* /fr/legal/* /nl/legal/* /ar/legal/* /fr /nl /ar /cinematic/*
+  @public path / /landing /faq /about /contact /privacy-policy /privacy-center /features/* /_next/* /marketing-driver.jpg /manifest.json /sw.js /favicon.ico /robots.txt /sitemap.xml /en/solutions/gps-taximeter /de/solutions/gps-taximeter /es/solutions/gps-taximeter /it/solutions/gps-taximeter /pt/solutions/gps-taximeter /tr/solutions/gps-taximeter /ro/solutions/gps-taximeter /fr/solutions /fr/solutions/* /nl/solutions /nl/solutions/* /ar/solutions /ar/solutions/* /fr/legal/* /nl/legal/* /ar/legal/* /fr /nl /ar /cinematic/*
   handle @public {
     import jouww_proxy
   }

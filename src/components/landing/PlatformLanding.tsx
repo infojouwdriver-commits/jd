@@ -1,4 +1,5 @@
 "use client";
+import {meterPath} from '@/lib/meter-path';
 import {legalSlugs, legalTitles} from '@/lib/public-legal';
 import { resourceHref } from '@/lib/marketing-resources';
 import "./cinematic/cinematic.css";
@@ -187,6 +188,9 @@ export default function PlatformLanding({
             </div>
           <div className="jd-app-downloads" id="driver-app-downloads" aria-labelledby="driver-app-downloads-title">
             <h3 id="driver-app-downloads-title">{downloads.title}</h3>
+            <a href={meterPath(language)} className="jd-text-link">
+              {{fr: 'Taximètre GPS : suivre le prix d’une course', nl: 'Gps-taximeter voor ritregistratie', ar: 'تاكسيمتر GPS لمتابعة أجرة الرحلة'}[language]} <ArrowUpRight size={18} />
+            </a>
             <div className="jd-app-download-options">
               <a className="jd-app-download" href={androidDownload} rel="noreferrer">
                 <Image src="/cinematic/android-head.svg" alt="" width={40} height={30} unoptimized />

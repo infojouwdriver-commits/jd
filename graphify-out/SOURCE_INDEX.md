@@ -2040,6 +2040,26 @@ Links target the working tree, so line positions can move after changes.
 - `generateMetadata()` — [L20](../src/app/%5Blocale%5D/solutions/%5Bslug%5D/page.tsx#L20)
 - `SolutionPage()` — [L45](../src/app/%5Blocale%5D/solutions/%5Bslug%5D/page.tsx#L45)
 
+## [src/app/[locale]/solutions/gps-taximeter/Estimator.tsx](../src/app/%5Blocale%5D/solutions/gps-taximeter/Estimator.tsx)
+
+- `Estimator.tsx` — [L1](../src/app/%5Blocale%5D/solutions/gps-taximeter/Estimator.tsx#L1)
+- `Estimator()` — [L4](../src/app/%5Blocale%5D/solutions/gps-taximeter/Estimator.tsx#L4)
+
+## [src/app/[locale]/solutions/gps-taximeter/copy.ts](../src/app/%5Blocale%5D/solutions/gps-taximeter/copy.ts)
+
+- `gps-taximeter/copy.ts` — [L1](../src/app/%5Blocale%5D/solutions/gps-taximeter/copy.ts#L1)
+- `guide` — [L3](../src/app/%5Blocale%5D/solutions/gps-taximeter/copy.ts#L3)
+
+## [src/app/[locale]/solutions/gps-taximeter/page.tsx](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx)
+
+- `gps-taximeter/page.tsx` — [L1](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L1)
+- `Props` — [L9](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L9)
+- `dynamicParams` — [L10](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L10)
+- `generateStaticParams()` — [L11](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L11)
+- `details()` — [L12](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L12)
+- `generateMetadata()` — [L18](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L18)
+- `MeterPage()` — [L30](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L30)
+
 ## [src/app/[locale]/solutions/page.tsx](../src/app/%5Blocale%5D/solutions/page.tsx)
 
 - `solutions/page.tsx` — [L1](../src/app/%5Blocale%5D/solutions/page.tsx#L1)
@@ -3418,7 +3438,7 @@ Links target the working tree, so line positions can move after changes.
 
 - `app/page.tsx` — [L1](../src/app/page.tsx#L1)
 - `metadata` — [L8](../src/app/page.tsx#L8)
-- `HomePage()` — [L9](../src/app/page.tsx#L9)
+- `HomePage()` — [L12](../src/app/page.tsx#L12)
 
 ## [src/app/pay/invoice/page.tsx](../src/app/pay/invoice/page.tsx)
 
@@ -3474,7 +3494,7 @@ Links target the working tree, so line positions can move after changes.
 ## [src/app/sitemap.ts](../src/app/sitemap.ts)
 
 - `sitemap.ts` — [L1](../src/app/sitemap.ts#L1)
-- `sitemap()` — [L9](../src/app/sitemap.ts#L9)
+- `sitemap()` — [L10](../src/app/sitemap.ts#L10)
 
 ## [src/app/taximeter/page.tsx](../src/app/taximeter/page.tsx)
 
@@ -3677,12 +3697,12 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/auth/AuthProvider.tsx](../src/components/auth/AuthProvider.tsx)
 
 - `AuthProvider.tsx` — [L1](../src/components/auth/AuthProvider.tsx#L1)
-- `AuthContextType` — [L15](../src/components/auth/AuthProvider.tsx#L15)
-- `AuthContext` — [L25](../src/components/auth/AuthProvider.tsx#L25)
-- `useAuth()` — [L27](../src/components/auth/AuthProvider.tsx#L27)
-- `AuthProviderProps` — [L35](../src/components/auth/AuthProvider.tsx#L35)
-- `attemptSilentRefresh()` — [L39](../src/components/auth/AuthProvider.tsx#L39)
-- `AuthProvider()` — [L55](../src/components/auth/AuthProvider.tsx#L55)
+- `AuthContextType` — [L16](../src/components/auth/AuthProvider.tsx#L16)
+- `AuthContext` — [L26](../src/components/auth/AuthProvider.tsx#L26)
+- `useAuth()` — [L28](../src/components/auth/AuthProvider.tsx#L28)
+- `AuthProviderProps` — [L36](../src/components/auth/AuthProvider.tsx#L36)
+- `attemptSilentRefresh()` — [L40](../src/components/auth/AuthProvider.tsx#L40)
+- `AuthProvider()` — [L56](../src/components/auth/AuthProvider.tsx#L56)
 
 ## [src/components/auth/CompanyLoginForm.tsx](../src/components/auth/CompanyLoginForm.tsx)
 
@@ -4054,11 +4074,11 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/landing/MarketingEditorial.tsx](../src/components/landing/MarketingEditorial.tsx)
 
 - `MarketingEditorial.tsx` — [L1](../src/components/landing/MarketingEditorial.tsx#L1)
-- `MarketingSiteShell()` — [L12](../src/components/landing/MarketingEditorial.tsx#L12)
-- `TopicCard()` — [L49](../src/components/landing/MarketingEditorial.tsx#L49)
-- `Caution()` — [L62](../src/components/landing/MarketingEditorial.tsx#L62)
-- `MarketingHub()` — [L66](../src/components/landing/MarketingEditorial.tsx#L66)
-- `MarketingSolution()` — [L82](../src/components/landing/MarketingEditorial.tsx#L82)
+- `MarketingSiteShell()` — [L13](../src/components/landing/MarketingEditorial.tsx#L13)
+- `TopicCard()` — [L50](../src/components/landing/MarketingEditorial.tsx#L50)
+- `Caution()` — [L63](../src/components/landing/MarketingEditorial.tsx#L63)
+- `MarketingHub()` — [L67](../src/components/landing/MarketingEditorial.tsx#L67)
+- `MarketingSolution()` — [L86](../src/components/landing/MarketingEditorial.tsx#L86)
 
 ## [src/components/landing/MarketingExplore.tsx](../src/components/landing/MarketingExplore.tsx)
 
@@ -4074,11 +4094,11 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/landing/PlatformLanding.tsx](../src/components/landing/PlatformLanding.tsx)
 
 - `PlatformLanding.tsx` — [L1](../src/components/landing/PlatformLanding.tsx#L1)
-- `downloadCopy` — [L33](../src/components/landing/PlatformLanding.tsx#L33)
-- `PlatformLanding()` — [L39](../src/components/landing/PlatformLanding.tsx#L39)
-- `handleInvite()` — [L62](../src/components/landing/PlatformLanding.tsx#L62)
-- `openRegistration()` — [L98](../src/components/landing/PlatformLanding.tsx#L98)
-- `closeRegistration()` — [L112](../src/components/landing/PlatformLanding.tsx#L112)
+- `downloadCopy` — [L34](../src/components/landing/PlatformLanding.tsx#L34)
+- `PlatformLanding()` — [L40](../src/components/landing/PlatformLanding.tsx#L40)
+- `handleInvite()` — [L63](../src/components/landing/PlatformLanding.tsx#L63)
+- `openRegistration()` — [L99](../src/components/landing/PlatformLanding.tsx#L99)
+- `closeRegistration()` — [L113](../src/components/landing/PlatformLanding.tsx#L113)
 
 ## [src/components/landing/SettlementStudioImport.tsx](../src/components/landing/SettlementStudioImport.tsx)
 
@@ -4138,7 +4158,7 @@ Links target the working tree, so line positions can move after changes.
 - `seo.ts` — [L1](../src/components/landing/cinematic/seo.ts#L1)
 - `homeAlternates` — [L5](../src/components/landing/cinematic/seo.ts#L5)
 - `homepageMetadata()` — [L11](../src/components/landing/cinematic/seo.ts#L11)
-- `homepageSchema()` — [L49](../src/components/landing/cinematic/seo.ts#L49)
+- `homepageSchema()` — [L50](../src/components/landing/cinematic/seo.ts#L50)
 
 ## [src/components/landing/features/FeatureDetailCard.tsx](../src/components/landing/features/FeatureDetailCard.tsx)
 
@@ -4924,16 +4944,16 @@ Links target the working tree, so line positions can move after changes.
 ## [src/contexts/LanguageContext.tsx](../src/contexts/LanguageContext.tsx)
 
 - `LanguageContext.tsx` — [L1](../src/contexts/LanguageContext.tsx#L1)
-- `AppLanguage` — [L6](../src/contexts/LanguageContext.tsx#L6)
-- `LanguageContextValue` — [L8](../src/contexts/LanguageContext.tsx#L8)
-- `LanguageContext` — [L17](../src/contexts/LanguageContext.tsx#L17)
-- `normalizeLanguage()` — [L19](../src/contexts/LanguageContext.tsx#L19)
-- `readCookieLanguage()` — [L30](../src/contexts/LanguageContext.tsx#L30)
-- `detectBrowserLanguage()` — [L41](../src/contexts/LanguageContext.tsx#L41)
-- `setLanguageCookie()` — [L47](../src/contexts/LanguageContext.tsx#L47)
-- `setDocumentDirection()` — [L52](../src/contexts/LanguageContext.tsx#L52)
-- `LanguageProvider()` — [L58](../src/contexts/LanguageContext.tsx#L58)
-- `useLanguage()` — [L98](../src/contexts/LanguageContext.tsx#L98)
+- `AppLanguage` — [L7](../src/contexts/LanguageContext.tsx#L7)
+- `LanguageContextValue` — [L9](../src/contexts/LanguageContext.tsx#L9)
+- `LanguageContext` — [L18](../src/contexts/LanguageContext.tsx#L18)
+- `normalizeLanguage()` — [L20](../src/contexts/LanguageContext.tsx#L20)
+- `readCookieLanguage()` — [L31](../src/contexts/LanguageContext.tsx#L31)
+- `detectBrowserLanguage()` — [L42](../src/contexts/LanguageContext.tsx#L42)
+- `setLanguageCookie()` — [L48](../src/contexts/LanguageContext.tsx#L48)
+- `setDocumentDirection()` — [L53](../src/contexts/LanguageContext.tsx#L53)
+- `LanguageProvider()` — [L60](../src/contexts/LanguageContext.tsx#L60)
+- `useLanguage()` — [L100](../src/contexts/LanguageContext.tsx#L100)
 
 ## [src/hooks/use-mobile.tsx](../src/hooks/use-mobile.tsx)
 
@@ -5732,6 +5752,15 @@ Links target the working tree, so line positions can move after changes.
 - `fields` — [L18](../src/lib/message-access.ts#L18)
 - `writeMessage()` — [L25](../src/lib/message-access.ts#L25)
 
+## [src/lib/meter-path.ts](../src/lib/meter-path.ts)
+
+- `meter-path.ts` — [L1](../src/lib/meter-path.ts#L1)
+- `meterLanguages` — [L1](../src/lib/meter-path.ts#L1)
+- `meterLocales` — [L6](../src/lib/meter-path.ts#L6)
+- `meterPath()` — [L7](../src/lib/meter-path.ts#L7)
+- `meterLocale` — [L8](../src/lib/meter-path.ts#L8)
+- `meterAlternates()` — [L11](../src/lib/meter-path.ts#L11)
+
 ## [src/lib/mobile-location.ts](../src/lib/mobile-location.ts)
 
 - `mobile-location.ts` — [L1](../src/lib/mobile-location.ts#L1)
@@ -6190,8 +6219,8 @@ Links target the working tree, so line positions can move after changes.
 ## [src/middleware.ts](../src/middleware.ts)
 
 - `middleware.ts` — [L1](../src/middleware.ts#L1)
-- `middleware()` — [L4](../src/middleware.ts#L4)
-- `config` — [L76](../src/middleware.ts#L76)
+- `middleware()` — [L5](../src/middleware.ts#L5)
+- `config` — [L78](../src/middleware.ts#L78)
 
 ## [src/types/auth.ts](../src/types/auth.ts)
 
