@@ -1,7 +1,7 @@
 # Graph Report - JOUW DRIVER  (2026-12-29)
 
 ## Corpus Check
-- 738 files · ~317,293 words
+- 738 files · ~317,292 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8a612d53`
+- Built from commit: `a003642d`
 - Source hashes are authoritative: run `python3 scripts/code-map.py --check`.
 - Rebuild using the pinned environment: `python scripts/code-map.py` (local AST only).
 

@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "8a612d531bd88d9f2e10c89f8cee0b347291b20e",
+  "source_commit_context": "a003642daac7a0d61aae81423f56bebca6e8efb1",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -204,7 +204,7 @@
     "src/app/[locale]/legal/[document]/page.tsx": "0afe98be65bf671f4be81cccc9eaba44880ad2e9e90e7b3984d380ab230ae1a0",
     "src/app/[locale]/page.tsx": "f6f189e485cf93c76052b8260cf1e30e9c677282785c8c3416db69cd6d4ddc01",
     "src/app/[locale]/solutions/[slug]/page.tsx": "140206cf15ee2413c764827bc9e6b0e9c72973f7e1cd87471e9af4d4ddca3dc9",
-    "src/app/[locale]/solutions/gps-taximeter/Estimator.tsx": "f7bdd3956633cc5054a0dfd43980cfd4cdde7ccd274faa2ae590beb5444bf1ea",
+    "src/app/[locale]/solutions/gps-taximeter/Estimator.tsx": "b11e83f468b5b005e2f36a699082ec5da6c72a8380a8fddf3c8fbe648d4d05b0",
     "src/app/[locale]/solutions/gps-taximeter/copy.ts": "f03709a6da25f4524e937473f0fcee089aecbb24c88f9c41edd73d9891100f8c",
     "src/app/[locale]/solutions/gps-taximeter/page.tsx": "1400fa096ecd099c7395f43a3b8d5c219c0de86699f96167bce38e4a9030c515",
     "src/app/[locale]/solutions/page.tsx": "bf3c053666866f42948435e88821990815d3133c091cf78469aeef54640956cc",
@@ -420,7 +420,7 @@
     "src/app/next_api/webhooks/stripe/route.ts": "eadae295cb029d5a3c16557a433011f808e2c7f86fa0afb34f6b0e0b1df38f22",
     "src/app/next_api/websocket/route.ts": "0d11546bf25ba10bf59c4071cc17c9347c0bdad65167b1f07545dc66b37e73d1",
     "src/app/next_api/zoer_health/route.ts": "bf74c5b35b8619b2bbe027e4b718ec3619487996b733faae0e7c27e28128b350",
-    "src/app/page.tsx": "d999b2b31edc237a71fe2dc71abcea23b3796daab00188be8f2d7f279ca4b874",
+    "src/app/page.tsx": "f0975cc16bccc4b79ae01e4894df961f59fdbab6320a68f2c7752eee8507a6c5",
     "src/app/pay/invoice/page.tsx": "5754f125f1f52c910ff50a778980a872374e668fb6a6da43c1e134236f677ba6",
     "src/app/privacy-center/page.tsx": "3394fec3811abc95cc0ca79c5ac7799c08927dae5323208286c7383ae7d337f0",
     "src/app/privacy-policy/page.tsx": "bf1208ad11d2bd74396c9b62f9e0b23a238a57f89290866170d6dd1f27a8e7fd",
@@ -745,11 +745,11 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "graph.json": "fac56c8b7aa777e69f5735463cbef6b962b73b6126191ffde58460a10d11c61c",
-    "GRAPH_REPORT.md": "43ecd067d523677cbded121312d2b6a0ed752d93259fd4378276f8b5c8c294dc",
+    "SOURCE_INDEX.md": "04981e0a1399678e33e506bac782fab7aaeb59a6040594ce099185a3090bbc98",
+    "GRAPH_TREE.html": "7f04114fc15f710e18efa1ae1f1adc1f46752f03b7bd9618d581501ee5bf3556",
     "health.json": "28b4768dc390d0b3d2eaf05f52cd7f112100d536e4a303881ed5b442d2926b0e",
-    "SOURCE_INDEX.md": "86ac951f31e197ed32529118695f43ee428979fec7c8d13d7edc35f7eaa71c97",
-    "GRAPH_TREE.html": "7f04114fc15f710e18efa1ae1f1adc1f46752f03b7bd9618d581501ee5bf3556"
+    "graph.json": "54620f6e6cd2080a5030bafea9d56e738118190e3a79492efe91246bb148803b",
+    "GRAPH_REPORT.md": "516a4ba45dedb2322503ff2bdf6255d304d0d744dd3b30f6b3952e0b7cae8de0"
   },
   "nodes": 4351,
   "edges": 14495,

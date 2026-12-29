@@ -3438,7 +3438,7 @@ Links target the working tree, so line positions can move after changes.
 
 - `app/page.tsx` — [L1](../src/app/page.tsx#L1)
 - `metadata` — [L8](../src/app/page.tsx#L8)
-- `HomePage()` — [L9](../src/app/page.tsx#L9)
+- `HomePage()` — [L12](../src/app/page.tsx#L12)
 
 ## [src/app/pay/invoice/page.tsx](../src/app/pay/invoice/page.tsx)
 
