@@ -1,3 +1,4 @@
+import {meterLocale} from './lib/meter-path';
 import {NextResponse, type NextRequest} from 'next/server';
 import {originAllowed} from './lib/security-policy';
 
@@ -8,7 +9,8 @@ export function middleware(request: NextRequest) {
   const allowed = originAllowed(origin, appOrigin, process.env.TRUSTED_ORIGINS);
   const nonce = btoa(crypto.randomUUID());
   const hostname = request.nextUrl.hostname.toLowerCase();
-  const marketingLocale = request.nextUrl.pathname.match(/^\/(fr|nl|ar)(?:\/(?:solutions|legal)(?:\/|$)|\/?$)/)?.[1];
+  const meter = meterLocale(request.nextUrl.pathname);
+  const marketingLocale = meter || request.nextUrl.pathname.match(/^\/(fr|nl|ar)(?:\/(?:solutions|legal)(?:\/|$)|\/?$)/)?.[1];
   // Referral parameters can be inserted by third-party chat or campaign apps.
   // Strip them on public marketing routes so visitors only see our own clean URL.
   // Never touch login, payment, signed-document or application URLs.
@@ -18,7 +20,7 @@ export function middleware(request: NextRequest) {
   const publicHost = (request.headers.get('host') || hostname).toLowerCase().replace(/:443$/, '');
   const marketingHost = publicHost === 'jouww.com' || publicHost === 'www.jouww.com';
   const legalPage = /^\/(fr|nl|ar)\/legal\/(terms|privacy|cookies|distance-sales)\/?$/.test(request.nextUrl.pathname);
-  const publicMarketingPath = request.nextUrl.pathname === '/' || legalPage ||
+  const publicMarketingPath = request.nextUrl.pathname === '/' || !!meter || legalPage ||
     /^\/(fr|nl|ar)(?:\/solutions(?:\/|$)|\/?$)/.test(request.nextUrl.pathname) ||
     ['/about', '/contact', '/privacy-policy'].includes(request.nextUrl.pathname);
   if (marketingHost && publicMarketingPath && (request.method === 'GET' || request.method === 'HEAD')) {
@@ -65,10 +67,10 @@ export function middleware(request: NextRequest) {
   if (api || request.nextUrl.pathname==='/contact/submit' || /^\/(admin|driver|company|distributor|invoice|documents|sign-contract|contract-print|pay)(\/|$)/.test(request.nextUrl.pathname)) response.headers.set('Cache-Control', 'private, no-store, max-age=0');
   // Never index authenticated workflows, tokenized documents or the
   // legacy/application hosts even if a crawler ignores robots.txt.
-  const publicMarketingRoute = request.nextUrl.pathname === '/' || legalPage ||
+  const publicMarketingRoute = request.nextUrl.pathname === '/' || !!meter || legalPage ||
     /^\/(fr|nl|ar)(?:\/solutions(?:\/|$)|\/?$)/.test(request.nextUrl.pathname) ||
     ['/about', '/contact', '/privacy-policy'].includes(request.nextUrl.pathname);
-  if (!publicMarketingRoute || hostname === 'app.jouww.com' || hostname === 'jouw-driver.duckdns.org') {
+  if (!publicMarketingRoute || (meter && !marketingHost) || hostname === 'app.jouww.com' || hostname === 'jouw-driver.duckdns.org') {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   }
   return response;

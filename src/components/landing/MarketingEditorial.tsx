@@ -1,3 +1,4 @@
+import {meterPath} from '@/lib/meter-path';
 import { resourceHref, resourcePages, resourceTitles, type ResourcePage } from '@/lib/marketing-resources';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -71,6 +72,9 @@ export function MarketingHub({ locale }: { locale: MarketingLocale }) {
       <p className="mb-5 text-sm font-semibold uppercase tracking-widest text-[#e0bd5b]">JOUW DRIVER · BELGIUM</p>
       <h1 className="max-w-4xl text-4xl font-semibold leading-tight md:text-6xl">{t.hubTitle}</h1>
       <p className="mt-7 max-w-3xl text-lg leading-9 text-[#c1cbd8]">{t.hubIntroduction}</p>
+      <a className="mt-6 inline-block text-[#e0bd5b] underline underline-offset-4" href={meterPath(locale)}>
+        {{fr:'Taximètre GPS et calcul du prix', nl:'Gps-taximeter en ritprijs', ar:'تاكسيمتر GPS وحساب الأجرة'}[locale]}
+      </a>
       <section aria-label={t.overview} className="mt-14 grid gap-6 md:grid-cols-3">
         {marketingTopics.map((topic) => <TopicCard key={topic} locale={locale} topic={topic} />)}
       </section>

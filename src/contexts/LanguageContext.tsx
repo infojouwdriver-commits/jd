@@ -1,6 +1,7 @@
 
 "use client";
 
+import {meterLocale} from '@/lib/meter-path';
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 export type AppLanguage = "fr" | "nl" | "ar";
@@ -51,8 +52,9 @@ function setLanguageCookie(language: AppLanguage): void {
 
 function setDocumentDirection(language: AppLanguage): void {
   if (typeof document === "undefined") return;
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  const guide = meterLocale(window.location.pathname);
+  document.documentElement.lang = guide || language;
+  document.documentElement.dir = (guide || language) === "ar" ? "rtl" : "ltr";
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {

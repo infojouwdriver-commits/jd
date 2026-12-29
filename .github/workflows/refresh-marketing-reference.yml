@@ -1,7 +1,7 @@
-name: Refresh native driver session code reference
+name: Refresh taxi meter pages code reference
 on:
   push:
-    branches: ['fix/native-session-dec28']
+    branches: ['seo/taxi-meter-dec29']
     paths: ['.github/workflows/refresh-marketing-reference.yml']
 permissions:
   contents: write
@@ -12,13 +12,18 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 24
       - run: |
           set -euo pipefail
+          python3 scripts/code-map.py --check || echo 'Rebuilding index for changed sources'
+          node --experimental-strip-types --test tests/meter-guide.test.mjs
           python3 -m venv .venv-code-map
           .venv-code-map/bin/python -m pip install -r scripts/requirements-code-map.txt
           .venv-code-map/bin/python scripts/code-map.py
           python3 scripts/code-map.py --check
           git add graphify-out/
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh code reference for native driver session'
-          git push origin HEAD:refs/heads/fix/native-session-dec28
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh code reference for taxi meter pages'
+          git push origin HEAD:refs/heads/seo/taxi-meter-dec29
 

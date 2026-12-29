@@ -1,3 +1,4 @@
+import {meterLocales, meterPath, meterAlternates} from '@/lib/meter-path';
 import { legalSlugs } from '@/lib/public-legal';
 import { resourceHref, resourcePages } from '@/lib/marketing-resources';
 import type { MetadataRoute } from 'next';
@@ -12,7 +13,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: marketingOrigin + '/', changeFrequency: 'weekly', priority: 1 },
     ...marketingLocales.flatMap(locale => legalSlugs.map(slug => ({url: marketingOrigin + `/${locale}/legal/${slug}`}))),
-    ...marketingLocales.map((locale) => ({ url: marketingOrigin + '/' + locale, changeFrequency: 'weekly' as const, priority: 0.9 })),
+    ...meterLocales.map(locale => ({
+      url: marketingOrigin + meterPath(locale),
+      alternates: { languages: meterAlternates(marketingOrigin) },
+    })),
+    ...marketingLocales.filter(locale => locale !== 'fr').map((locale) => ({ url: marketingOrigin + '/' + locale, changeFrequency: 'weekly' as const, priority: 0.9 })),
     ...marketingLocales.map((locale) => ({
       url: marketingOrigin + hubHref(locale), changeFrequency: 'monthly' as const, priority: 0.8,
     })),
