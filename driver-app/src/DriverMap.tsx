@@ -30,11 +30,15 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
  const guided=!!fullScreen;
  const [zoom,setZoom]=useState(15);
  useEffect(()=>{
-  if(!guided||position)return;
+  if(!guided||position||onRouteStatus)return;
   let alive=true;
   Location.getForegroundPermissionsAsync().then(result=>{if(alive&&result.granted)setEnabled(true);}).catch(()=>{});
   return ()=>{alive=false;};
- },[guided,position]);
+ },[guided,position,onRouteStatus]);
+ function changeZoom(delta:number){
+  setFollowing(true);
+  setZoom(value=>Math.max(3,Math.min(20,value+delta)));
+ }
  const [showTraffic,setShowTraffic]=useState(true);
  const trafficLabel={ar:'حركة المرور',fr:'Circulation',nl:'Verkeer',en:'Traffic'}[language];
  const handledAlternate=useRef(alternateRequested);
@@ -149,7 +153,7 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
      ...(isDark?{colorLand:'#172334',colorRoads:'#40546c',colorMotorways:'#63748d'}:{}),
     }}/>}
     <Mapbox.Camera ref={camera} defaultSettings={{centerCoordinate:displayPoint??(target?[target.lon,target.lat]:[4.3517,50.8503]),zoomLevel:guided&&displayPoint?15:11}}
-     centerCoordinate={following?displayPoint:undefined} zoomLevel={following&&displayPoint?zoom:undefined} padding={padding} animationDuration={animationDuration}/>
+     centerCoordinate={following?displayPoint:undefined} zoomLevel={following&&(displayPoint||guided&&zoom!==15)?zoom:undefined} padding={padding} animationDuration={animationDuration}/>
     {guided&&showTraffic&&<Mapbox.VectorSource id="live-traffic" url="mapbox://mapbox.mapbox-traffic-v1">
      <Mapbox.LineLayer id="live-traffic-roads" sourceLayerID="traffic" minZoomLevel={10}
       style={{lineColor:['match',['get','congestion'],'low','#237e60','moderate','#edaa30','heavy','#f26636','severe','#cb2941','#8a909c'],lineWidth:['interpolate',['linear'],['zoom'],10,1,16,4],lineOpacity:0.9,lineCap:'round'}}/>
@@ -159,7 +163,7 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
     </Mapbox.ShapeSource>}
     {route&&<Mapbox.ShapeSource id="trip-route" shape={{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:route.coordinates}}}>
      {[
-      ...(guided ? [<Mapbox.LineLayer key="edge" id="trip-route-edge" style={{lineColor:'#172130',lineWidth:8,lineCap:'round',lineJoin:'round',lineEmissiveStrength:1}}/>] : []),
+      ...(guided ? [<Mapbox.LineLayer key="edge" id="trip-route-edge" style={{lineColor:isDark?'#182f49':'#ffffff',lineWidth:8,lineCap:'round',lineJoin:'round',lineEmissiveStrength:1}}/>] : []),
       <Mapbox.LineLayer key="line" id="trip-route-line" style={{lineColor:guided?'#2863f5':'#367cff',lineWidth:5,lineCap:'round',lineJoin:'round',lineEmissiveStrength:guided?1:0}}/>,
      ]}
     </Mapbox.ShapeSource>}
@@ -179,7 +183,7 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
    </Mapbox.MapView>
    {guided&&!!(gpsError||error)&&<Text accessibilityRole="alert" style={[styles.error,{position:'absolute',top:fullScreen.top,left:12,right:12}]}>{t(error==='gpsPermission'?'gpsPermission':gpsError?'gpsError':'mapError')}</Text>}
    {showLocate&&<View style={guided?{position:'absolute',right:14,bottom:(fullScreen?.bottom??0)+31,gap:8}:undefined}>
-    {guided&&!onRouteStatus&&[1,-1].map(delta=><Pressable key={delta} accessibilityRole="button" accessibilityLabel={delta===1?'+':'−'} onPress={()=>{const next=Math.max(3,Math.min(20,zoom+delta));setZoom(next);camera.current?.zoomTo(next,animationDuration);}} style={[styles.button,{backgroundColor:colors.surface,minWidth:46,minHeight:46,padding:10}]}><Ionicons name={delta===1?'add':'remove'} size={23} color={colors.text}/></Pressable>)}
+    {guided&&!onRouteStatus&&[1,-1].map(delta=><Pressable key={delta} accessibilityRole="button" accessibilityLabel={delta===1?'+':'−'} onPress={()=>changeZoom(delta)} style={[styles.button,{backgroundColor:colors.surface,minWidth:46,minHeight:46,padding:10}]}><Ionicons name={delta===1?'add':'remove'} size={23} color={colors.text}/></Pressable>)}
     {guided&&!!onRouteStatus&&<Pressable accessibilityRole="switch" accessibilityLabel={trafficLabel} accessibilityState={{checked:showTraffic}} onPress={()=>setShowTraffic(value=>!value)} style={[styles.button,{backgroundColor:showTraffic?colors.accent:colors.surface,minWidth:48,minHeight:48}]}><Ionicons name="layers-outline" size={20} color={showTraffic?colors.accentText:colors.text}/></Pressable>}
     {guided&&route&&<Pressable accessibilityRole="button" accessibilityLabel={t('wholeRoute')} onPress={showWholeRoute} style={[styles.button,{backgroundColor:colors.surface,minWidth:48,minHeight:48}]}><Ionicons name="map-outline" size={20} color={colors.text}/></Pressable>}
     <Pressable accessibilityRole="button" accessibilityLabel={t('locate')} disabled={busy} onPress={locate} style={guided?[styles.button,{backgroundColor:colors.surface,minWidth:48,minHeight:48}]:styles.locate}>

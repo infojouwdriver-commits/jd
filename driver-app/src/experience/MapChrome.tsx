@@ -1,4 +1,4 @@
-import React,{useState,useRef,useEffect} from 'react';
+import React,{useState,useEffect} from 'react';
 import {Animated,Modal,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {router} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -25,7 +25,7 @@ export function MapHeader({service}:{service?:()=>void}){
  const {language,rtl,animate,isDark,colors,update,t}=usePreferences(),insets=useSafeAreaInsets();
  const {profile}=useSession(),inbox=useInbox(),trip=useTrip();
  const words=labels[language], [open,setOpen]=useState(false);
- const progress=useRef(new Animated.Value(0)).current;
+ const [progress]=useState(()=>new Animated.Value(0));
  const width=Math.min(useWindowDimensions().width*.84,360);
  useEffect(()=>{
   if(!open||!animate){progress.setValue(open?1:0);return;}

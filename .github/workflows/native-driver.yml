@@ -319,11 +319,11 @@ jobs:
     permissions:
       actions: read
       contents: read
-    needs: [ios-simulator, visual-review]
+    needs: [ios-simulator, visual-review, android]
     if: >-
       ${{ !cancelled() && (
         (github.event_name == 'push' && github.ref == 'refs/heads/release/driver-map-038' &&
-         needs.ios-simulator.result == 'success' && needs.visual-review.result == 'success') ||
+         needs.ios-simulator.result == 'success' && needs.visual-review.result == 'success' && needs.android.result == 'success') ||
         (github.event_name == 'workflow_dispatch' && inputs.upload_testflight &&
          !contains(needs.*.result, 'failure')) ||
         (github.event_name == 'push' && github.ref == 'refs/heads/release/ios-unified-20261115')) }}

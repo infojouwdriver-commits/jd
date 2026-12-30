@@ -22,7 +22,8 @@ export default function FleetLocation({owner, registerStop, compact=false, onLoc
         if (stopped || inFlight) return;
         const point = {lat: value.coords.latitude, lon: value.coords.longitude, timestamp: value.timestamp, accuracy: value.coords.accuracy ?? Infinity};
         if (value.mocked || !validPoint(point)) {setStatus('مشاركة الموقع: بانتظار GPS حديث ودقيق'); return;}
-        onLocation?.(point);
+        const heading=value.coords.heading;
+        onLocation?.(heading!=null&&Number.isFinite(heading)&&heading>=0&&heading<360?{...point,heading}:point);
         inFlight = publishFleetPoint(owner, point).then(sent => {if (!stopped && sent) setStatus('آخر موقع مشترك مع الشركة والإدارة');})
           .catch(() => {if (!stopped) setStatus('تعذّر تحديث الموقع على الخادم');})
           .finally(() => {inFlight = null;});

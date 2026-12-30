@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {Animated,Pressable,StyleSheet,View} from 'react-native';
 import Svg,{Path} from 'react-native-svg';
 import {Brand} from './MapChrome';
@@ -8,10 +8,10 @@ const Road=Animated.createAnimatedComponent(Path);
 export default function Launch(){
  const {animate,loaded,language}=usePreferences();
  const [done,setDone]=useState(false);
- const progress=useRef(new Animated.Value(0)).current;
+ const [progress]=useState(()=>new Animated.Value(0));
  useEffect(()=>{
   if(!loaded||done)return;
-  if(!animate){setDone(true);return;}
+  if(!animate){const id=setTimeout(()=>setDone(true),0);return ()=>clearTimeout(id);}
   const a=Animated.timing(progress,{toValue:1,duration:2600,useNativeDriver:false});
   a.start(({finished})=>{if(finished)setDone(true);});
   return ()=>a.stop();
