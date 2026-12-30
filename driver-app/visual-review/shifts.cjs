@@ -14,7 +14,7 @@ exports.fixtures=f=>{
 exports.run=async(page,origin,output)=>{
  await page.goto(origin+'/?screen=settings');await page.getByRole('radio',{name:'العربية',exact:true}).click();
  await page.evaluate(()=>{localStorage.removeItem('qa-shift');localStorage.removeItem('jd-shift-intent-1')});
- await page.goto(origin+'/?screen=home&shift=none');await page.getByRole('button',{name:'بدء الوردية',exact:true}).click();
+ await page.goto(origin+'/?screen=home&shift=none');await page.getByTestId('shift-control').click();await page.getByRole('button',{name:'بدء الوردية',exact:true}).click();
  const odometer=page.getByRole('textbox',{name:'قراءة عداد المركبة (كم)',exact:true});
  await odometer.waitFor();
  await page.waitForFunction(()=>Array.from(document.querySelectorAll('input')).some(input=>input.value==='217000'));await page.screenshot({path:path.join(output,'shift-start-ar-360.png')});
@@ -23,14 +23,14 @@ exports.run=async(page,origin,output)=>{
  let sent=await page.evaluate(()=>globalThis.__shiftCommands.at(-1));assert.equal(sent.odometer,217000.35);assert.equal(sent.passenger_km,0);
  await page.evaluate(()=>{globalThis.__loseShiftReceipt=true});await page.getByRole('button',{name:'استراحة',exact:true}).click();await page.getByRole('button',{name:'إعادة تأكيد الطلب',exact:true}).waitFor();
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('jd-shift-intent-1')));assert.equal(saved.work_status,'break');assert.equal('odometer' in saved,false);
- await page.reload();await page.getByRole('button',{name:'إعادة تأكيد الطلب',exact:true}).click();await page.getByRole('button',{name:'استئناف العمل',exact:true}).waitFor();assert.deepEqual(await page.evaluate(()=>globalThis.__shiftCommands.at(-1)),saved);
+ await page.reload();await page.getByTestId('shift-control').click();await page.getByRole('button',{name:'إعادة تأكيد الطلب',exact:true}).click();await page.getByRole('button',{name:'استئناف العمل',exact:true}).waitFor();assert.deepEqual(await page.evaluate(()=>globalThis.__shiftCommands.at(-1)),saved);
  await page.getByRole('button',{name:'استئناف العمل',exact:true}).click();await page.getByRole('button',{name:'استراحة',exact:true}).waitFor();
- await page.getByText('وردية العمل',{exact:true}).scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'shift-home-ar-360.png')});
+ await page.getByText('وردية العمل',{exact:true}).last().scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'shift-home-ar-360.png')});
  await page.getByRole('button',{name:'كشف الخدمة',exact:true}).click();await page.getByRole('button',{name:'عرض الكشف',exact:true}).click();await page.getByText('نشاط الوردية والرحلات',{exact:true}).waitFor();await page.getByText(/#701 · UBER/).waitFor();await page.getByRole('button',{name:'مشاركة كشف PDF بالهولندية',exact:true}).click();assert.equal(await page.evaluate(()=>globalThis.__shiftPdfCalls.length),1);
  await page.getByRole('button',{name:'تسجيل قراءة',exact:true}).click();await page.getByRole('textbox',{name:'قراءة عداد المركبة (كم)',exact:true}).fill('217010.35');await page.getByRole('textbox',{name:'المسافة التراكمية مع الركاب (كم)',exact:true}).fill('20');await page.getByRole('button',{name:'حفظ القراءة',exact:true}).click();await page.getByRole('alert').waitFor();assert.equal(await page.evaluate(()=>globalThis.__shiftCommands?.length||0),0,'Invalid readings never reach the API');
  await page.getByRole('textbox',{name:'المسافة التراكمية مع الركاب (كم)',exact:true}).fill('6');await page.getByRole('radio',{name:'قيادة دون راكب',exact:true}).click();await page.getByRole('button',{name:'حفظ القراءة',exact:true}).click();await page.getByText('تم تأكيد تسجيل الوردية.',{exact:true}).waitFor();
  assert.equal(await page.evaluate(()=>globalThis.__shiftCommands.at(-1).work_status),'driving_empty');await page.getByText('كشف الخدمة',{exact:true}).scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'shift-sheet-ar-360.png')});await page.getByRole('button',{name:'رابط كشف الوردية',exact:true}).scrollIntoViewIfNeeded();await page.getByRole('button',{name:'رابط كشف الوردية',exact:true}).screenshot({path:path.join(output,'shift-qr-ar.png')});
- await page.goto(origin+'/?screen=home&trip=active');assert.equal(await page.getByRole('button',{name:'استراحة',exact:true}).isEnabled(),false);
- await page.goto(origin+'/?screen=home&shift=error');await page.getByText('تعذّر تحميل الوردية. أعد المحاولة.',{exact:true}).waitFor();
+ await page.goto(origin+'/?screen=home&trip=active');await page.getByTestId('shift-control').click();assert.equal(await page.getByRole('button',{name:'استراحة',exact:true}).isEnabled(),false);
+ await page.goto(origin+'/?screen=home&shift=error');await page.getByTestId('shift-control').click();await page.getByText('تعذّر تحميل الوردية. أعد المحاولة.',{exact:true}).waitFor();
  await page.goto(origin+'/?screen=settings');await page.getByRole('radio',{name:'Nederlands',exact:true}).click();await page.goto(origin+'/?screen=shifts');await page.getByText('Dienststaat',{exact:true}).waitFor();await page.screenshot({path:path.join(output,'shift-sheet-nl-360.png')});
 };

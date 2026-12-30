@@ -1,60 +1,53 @@
-import React from 'react';
-import {View} from 'react-native';
-import {router} from 'expo-router';
+import React,{useState,useCallback} from 'react';
+import {View,ScrollView,StyleSheet,useWindowDimensions} from 'react-native';
+import {router,useFocusEffect} from 'expo-router';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import DriverMap from '../DriverMap';
 import BillingReminder from './BillingReminder';
 import ShiftCard from './ShiftCard';
 import {useSession,useTrip} from './session';
 import {usePreferences} from './preferences';
-import {useInbox} from './inbox';
 import {useShifts} from './shift-state';
 import {nativeShiftCopy} from './shift-copy';
-import {Button,Card,Icon,IconButton,Label,Notice,Row,Screen,SectionHeading} from './ui';
+import {Button,IconButton,Notice,Screen} from './ui';
+import {MapHeader,FarePanel} from './MapChrome';
 
 export default function Home(){
  const {profile,position,error}=useSession();
- const trip=useTrip(),inbox=useInbox(),shift=useShifts();
- const {t,colors,rtl,language}=usePreferences();
- const copy=nativeShiftCopy[language];
- const {company,driver}=profile!;
- const tripDisabled=!trip.trip&&(shift.active?.work_status==='break'||!!shift.pending||shift.busy||trip.pending>0);
-
- return <Screen>
-  <Row style={{justifyContent:'space-between',gap:10}}>
-   <View style={{flex:1}}>
-    <Label muted size={12}>{t('hello')} · {company.name}</Label>
-    <Label size={22} bold>{driver.full_name}</Label>
-   </View>
-   <IconButton label={`${t('bell')}${inbox.unreadNotifications?` · ${inbox.unreadNotifications}`:''}`}
-    icon="notifications-outline" count={inbox.unreadNotifications} onPress={()=>router.push('/notifications')}/>
-  </Row>
+ const trip=useTrip(),shift=useShifts(),insets=useSafeAreaInsets();
+ const {t,colors,language,locale}=usePreferences(),copy=nativeShiftCopy[language];
+ const [service,setService]=useState(false),[focused,setFocused]=useState(true);
+ const [bottom,setBottom]=useState(270),{height}=useWindowDimensions();
+ useFocusEffect(useCallback(()=>{setFocused(true);return ()=>setFocused(false);},[]));
+ const status=shift.active?.work_status;
+ const needsShift=!trip.trip&&(!shift.active||!!shift.pending||!!shift.error||status==='break');
+ const openService=()=>setService(true);
+ const go=()=>router.push('/active');
+ const active=trip.trip;
+ const clock=[Math.floor(trip.seconds/3600),Math.floor(trip.seconds/60)%60,trip.seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+ return <View style={{flex:1,backgroundColor:colors.bg}}>
   <BillingReminder/>
-  {company.is_test&&<Notice>{t('trialAccount')}</Notice>}
-  <View style={{overflow:'hidden',borderRadius:22,backgroundColor:colors.hero}}>
-   <DriverMap compact position={position} showLocate={false}/>
-   <Row style={{paddingHorizontal:16,paddingVertical:12,justifyContent:'space-between'}}>
-    <Row style={{flex:1,gap:7}}>
-     <Icon name="navigate" color={colors.accent} size={16}/>
-     <View style={{flex:1}}><Label size={12} bold color={colors.heroText}>JOUW DRIVER</Label></View>
-    </Row>
-    <View style={{flexShrink:1}}><Label size={13} color={colors.heroMuted}>{t(driver.status==='active'?'activeStatus':'otherStatus')}</Label></View>
-   </Row>
-  </View>
-  {(trip.trip||shift.active)&&<Card style={{borderColor:colors.icon,gap:10,borderRadius:20}}>
-   <SectionHeading title={trip.trip?t('active'):copy.nextTrip} icon="navigate-circle-outline"/>
-   <Label muted size={14}>{trip.trip?t('syncLocal'):t('readyNote')}</Label>
-   <Button label={t(trip.trip?'resume':'start')} icon={trip.trip?'navigate':rtl?'arrow-back':'arrow-forward'}
-    disabled={tripDisabled} onPress={()=>router.push('/active')}/>
-  </Card>}
-  {error&&<Notice error>{t(error==='security'?'securityError':error as 'error')}</Notice>}
-  {trip.pending>0&&<Notice>{t('syncPending')}: {trip.pending}</Notice>}
-  <ShiftCard/>
-  <Card>
-   <SectionHeading title={t('messages')} icon="chatbubbles-outline"
-    detail={inbox.unreadMessages?`${inbox.unreadMessages} ${t('unread')}`:undefined}/>
-   {inbox.messages[0]&&<Label bold size={15}>{inbox.messages[0].subject}</Label>}
-   <Label muted size={13}>{t('inboxNote')}</Label>
-   <Button secondary label={t('messages')} icon={rtl?'arrow-back':'arrow-forward'} onPress={()=>router.push('/messages')}/>
-  </Card>
- </Screen>;
+  {service?<Screen title={copy.title} action={<IconButton label={t('map')} icon="close" onPress={()=>setService(false)}/>}>
+   <ShiftCard/>
+   {shift.active&&<Button label={t(active?'resume':'start')} disabled={!active&&(needsShift||shift.busy||trip.pending>0)} onPress={()=>{setService(false);go();}}/>}
+  </Screen>:<>
+   {focused&&<View style={StyleSheet.absoluteFill}><DriverMap fullScreen={{top:insets.top+68,bottom:bottom+8}} position={position}/></View>}
+   <View style={{position:'absolute',top:insets.top+10,left:16,right:16,gap:8}}>
+    <MapHeader service={openService}/>
+    <ScrollView style={{maxHeight:height*.2}}>
+     {profile?.company.is_test&&<Notice>{t('trialAccount')}</Notice>}
+     {!!error&&<Notice error>{t(error==='security'?'securityError':error as 'error')}</Notice>}
+     {trip.pending>0&&<Button secondary label={t('syncPending')+' · '+trip.pending} onPress={go}/>}
+    </ScrollView>
+   </View>
+   <View onLayout={e=>setBottom(e.nativeEvent.layout.height)} style={{position:'absolute',bottom:0,left:0,right:0}}>
+    <FarePanel status={active?t('active'):status?copy[status]:undefined}
+     tariff={active?.tariffQuote?.code} amount={active?.proposedPrice??0}
+     clock={active?clock:'00:00'} distance={(active?.meter.distanceKm??0).toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})+' '+t('km')}
+     third={active?t(active.paymentMethod==='cash'?'cash':'card'):undefined} thirdLabel={active?t('payment'):undefined}
+     action={active?t('resume'):needsShift?(shift.pending||shift.error||status==='break'?copy.title:copy.start):t('start')}
+     disabled={!active&&!needsShift&&(shift.busy||trip.pending>0||!shift.ready)} onPress={needsShift?openService:go} onShift={openService}/>
+   </View>
+  </>}
+ </View>;
 }

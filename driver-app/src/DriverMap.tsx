@@ -28,6 +28,13 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
  const [error,setError]=useState(''),[busy,setBusy]=useState(false),[routing,setRouting]=useState(false),[enabled,setEnabled]=useState(false),[following,setFollowing]=useState(!!fullScreen||!initialDestination);
  const camera=useRef<React.ComponentRef<typeof Mapbox.Camera>|null>(null),request=useRef<AbortController|null>(null),generation=useRef(0);
  const guided=!!fullScreen;
+ const [zoom,setZoom]=useState(15);
+ useEffect(()=>{
+  if(!guided||position)return;
+  let alive=true;
+  Location.getForegroundPermissionsAsync().then(result=>{if(alive&&result.granted)setEnabled(true);}).catch(()=>{});
+  return ()=>{alive=false;};
+ },[guided,position]);
  const [showTraffic,setShowTraffic]=useState(true);
  const trafficLabel={ar:'حركة المرور',fr:'Circulation',nl:'Verkeer',en:'Traffic'}[language];
  const handledAlternate=useRef(alternateRequested);
@@ -55,7 +62,7 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
  useEffect(()=>{
   if(!enabled||hasExternalPosition)return;let stopped=false;let watcher:Location.LocationSubscription|undefined;
   Location.watchPositionAsync({accuracy:Location.Accuracy.High,timeInterval:5000,distanceInterval:10},location=>{
-   if(stopped)return;const next={lat:location.coords.latitude,lon:location.coords.longitude,timestamp:location.timestamp,accuracy:location.coords.accuracy??Infinity};
+   if(stopped)return;const next={lat:location.coords.latitude,lon:location.coords.longitude,timestamp:location.timestamp,heading:location.coords.heading!=null&&location.coords.heading>=0?location.coords.heading:undefined,accuracy:location.coords.accuracy??Infinity};
    if(location.mocked||!validPoint(next)){setGpsError('gpsError');return;}setPoint(next);setGpsError('');
   }).then(value=>{if(stopped)value.remove();else watcher=value;}).catch(()=>{if(!stopped)setGpsError('gpsError');});
   return()=>{stopped=true;watcher?.remove();};
@@ -135,14 +142,14 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
     compassPosition={fullScreen?{top:fullScreen.top,right:12}:undefined}
     scaleBarEnabled={!guided}
     onCameraChanged={guided?state=>{if(state.gestures.isGestureActive)setFollowing(false);}:undefined}
-    onLongPress={compact?undefined:feature=>chooseDestination(feature.geometry.coordinates)}
+    onLongPress={compact||!onDestinationChange?undefined:feature=>chooseDestination(feature.geometry.coordinates)}
     onMapLoadingError={()=>{setError('mapError');if(guided)onRouteStatus?.('failed');}}>
     {guided&&<Mapbox.StyleImport id="basemap" existing config={{...navigationBasemap,
      lightPreset:isDark?'night':'day',
      ...(isDark?{colorLand:'#172334',colorRoads:'#40546c',colorMotorways:'#63748d'}:{}),
     }}/>}
     <Mapbox.Camera ref={camera} defaultSettings={{centerCoordinate:displayPoint??(target?[target.lon,target.lat]:[4.3517,50.8503]),zoomLevel:guided&&displayPoint?15:11}}
-     centerCoordinate={following?displayPoint:undefined} zoomLevel={following&&displayPoint?15:undefined} padding={padding} animationDuration={animationDuration}/>
+     centerCoordinate={following?displayPoint:undefined} zoomLevel={following&&displayPoint?zoom:undefined} padding={padding} animationDuration={animationDuration}/>
     {guided&&showTraffic&&<Mapbox.VectorSource id="live-traffic" url="mapbox://mapbox.mapbox-traffic-v1">
      <Mapbox.LineLayer id="live-traffic-roads" sourceLayerID="traffic" minZoomLevel={10}
       style={{lineColor:['match',['get','congestion'],'low','#237e60','moderate','#edaa30','heavy','#f26636','severe','#cb2941','#8a909c'],lineWidth:['interpolate',['linear'],['zoom'],10,1,16,4],lineOpacity:0.9,lineCap:'round'}}/>
@@ -153,7 +160,7 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
     {route&&<Mapbox.ShapeSource id="trip-route" shape={{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:route.coordinates}}}>
      {[
       ...(guided ? [<Mapbox.LineLayer key="edge" id="trip-route-edge" style={{lineColor:'#172130',lineWidth:8,lineCap:'round',lineJoin:'round',lineEmissiveStrength:1}}/>] : []),
-      <Mapbox.LineLayer key="line" id="trip-route-line" style={{lineColor:guided?(isDark?'#ffd266':'#d98a13'):'#367cff',lineWidth:5,lineCap:'round',lineJoin:'round',lineEmissiveStrength:guided?1:0}}/>,
+      <Mapbox.LineLayer key="line" id="trip-route-line" style={{lineColor:guided?'#2863f5':'#367cff',lineWidth:5,lineCap:'round',lineJoin:'round',lineEmissiveStrength:guided?1:0}}/>,
      ]}
     </Mapbox.ShapeSource>}
     {origin&&<Mapbox.PointAnnotation id="preview-origin" coordinate={[origin.lon,origin.lat]}><View style={[styles.point,{backgroundColor:'#fff'}]}/></Mapbox.PointAnnotation>}
@@ -170,8 +177,10 @@ function DriverMapView({position,previewStart,initialDestination,onDestinationCh
        iconRotationAlignment:'map',iconPitchAlignment:'viewport',iconRotate:gps?.heading??0}}/>
     </Mapbox.ShapeSource>:<Mapbox.PointAnnotation id="driver-location" coordinate={displayPoint}><View style={styles.point}/></Mapbox.PointAnnotation>)}
    </Mapbox.MapView>
+   {guided&&!!(gpsError||error)&&<Text accessibilityRole="alert" style={[styles.error,{position:'absolute',top:fullScreen.top,left:12,right:12}]}>{t(error==='gpsPermission'?'gpsPermission':gpsError?'gpsError':'mapError')}</Text>}
    {showLocate&&<View style={guided?{position:'absolute',right:14,bottom:(fullScreen?.bottom??0)+31,gap:8}:undefined}>
-    {guided&&<Pressable accessibilityRole="switch" accessibilityLabel={trafficLabel} accessibilityState={{checked:showTraffic}} onPress={()=>setShowTraffic(value=>!value)} style={[styles.button,{backgroundColor:showTraffic?colors.accent:colors.surface,minWidth:48,minHeight:48}]}><Ionicons name="layers-outline" size={20} color={showTraffic?colors.accentText:colors.text}/></Pressable>}
+    {guided&&!onRouteStatus&&[1,-1].map(delta=><Pressable key={delta} accessibilityRole="button" accessibilityLabel={delta===1?'+':'−'} onPress={()=>{const next=Math.max(3,Math.min(20,zoom+delta));setZoom(next);camera.current?.zoomTo(next,animationDuration);}} style={[styles.button,{backgroundColor:colors.surface,minWidth:46,minHeight:46,padding:10}]}><Ionicons name={delta===1?'add':'remove'} size={23} color={colors.text}/></Pressable>)}
+    {guided&&!!onRouteStatus&&<Pressable accessibilityRole="switch" accessibilityLabel={trafficLabel} accessibilityState={{checked:showTraffic}} onPress={()=>setShowTraffic(value=>!value)} style={[styles.button,{backgroundColor:showTraffic?colors.accent:colors.surface,minWidth:48,minHeight:48}]}><Ionicons name="layers-outline" size={20} color={showTraffic?colors.accentText:colors.text}/></Pressable>}
     {guided&&route&&<Pressable accessibilityRole="button" accessibilityLabel={t('wholeRoute')} onPress={showWholeRoute} style={[styles.button,{backgroundColor:colors.surface,minWidth:48,minHeight:48}]}><Ionicons name="map-outline" size={20} color={colors.text}/></Pressable>}
     <Pressable accessibilityRole="button" accessibilityLabel={t('locate')} disabled={busy} onPress={locate} style={guided?[styles.button,{backgroundColor:colors.surface,minWidth:48,minHeight:48}]:styles.locate}>
      {busy?<ActivityIndicator/>:guided?<Ionicons name="locate-outline" size={22} color={colors.text}/>:<Text>{t('locate')}</Text>}

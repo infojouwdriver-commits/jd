@@ -1,7 +1,7 @@
 import React,{useMemo,useState} from 'react';
 import {Linking,Modal,ScrollView,StyleSheet,Text,View,useWindowDimensions} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {router} from 'expo-router';
+import {FarePanel,MapHeader} from './MapChrome';
 import DriverMap,{type RouteStatus} from '../DriverMap';
 import {navigationUrl,type RouteCoordinate,type NativeRoute} from '../native-route';
 import type {MeterPoint} from '../trip-meter';
@@ -65,7 +65,6 @@ export default function ActiveTripMap({trip,position,clock,fare,fareInput,onFare
  const [navigationError,setNavigationError]=useState(false);
  const [topHeight,setTopHeight]=useState(90);
  const [bottomHeight,setBottomHeight]=useState(130);
- const currency=new Intl.NumberFormat(`${language}-BE`,{style:'currency',currency:'EUR'});
  const distance=new Intl.NumberFormat(`${language}-BE`,{maximumFractionDigits:2}).format(trip.meter.distanceKm);
  const lastPosition=position??trip.meter.lastPoint??trip.start;
  const roads=useRoadReports(lastPosition);
@@ -91,7 +90,7 @@ export default function ActiveTripMap({trip,position,clock,fare,fareInput,onFare
 
  return <View testID="active-trip-full-map" style={{flex:1,backgroundColor:colors.bg}}>
   <View style={StyleSheet.absoluteFill}>
-   <DriverMap fullScreen={{top:Math.min(insets.top+topHeight+16,height*.32),bottom:Math.min(insets.bottom+bottomHeight+12,height*.57)}}
+   <DriverMap fullScreen={{top:Math.min(insets.top+topHeight+16,height*.32),bottom:Math.min(bottomHeight+12,height*.57)}}
     position={lastPosition} navigationDestination={destination}
     onDestinationChange={selectMapDestination} onRouteStatus={setRouteState} onRoute={setRoute}
     alternateRequested={alternateRequested} reports={roads.reports}
@@ -99,14 +98,15 @@ export default function ActiveTripMap({trip,position,clock,fare,fareInput,onFare
   </View>
   <View pointerEvents="box-none" style={[styles.overlay,{top:insets.top+8,left:Math.max(12,insets.left),right:Math.max(12,insets.right)}]}
    onLayout={event=>setTopHeight(event.nativeEvent.layout.height)}>
-   <Card style={{padding:11,gap:6}}>
+   <MapHeader/>
+   <Card style={{padding:10,gap:4,marginTop:8}}>
     <Row style={{gap:9}}>
-     <IconButton label={t('home')} icon={rtl?'arrow-forward':'arrow-back'} onPress={()=>router.replace('/')}/>
      <View style={{flex:1,gap:3,minWidth:0}}>
       <Label bold size={14}>{t('active')}</Label>
       <Text numberOfLines={1} accessibilityLabel={`${t('to')} ${destinationLabel}`}
        style={{color:colors.muted,fontFamily:design.font.body,fontSize:13,textAlign:rtl?'right':'left'}}>{destinationLabel}</Text>
      </View>
+     <IconButton label={roadWords.report} icon="warning-outline" onPress={()=>{roads.clearError();setReportSent(false);setSelectedReport(null);setReportPicker(true);}}/>
      <IconButton label={words.details} icon="ellipsis-horizontal" onPress={()=>setDetails(true)}/>
     </Row>
     {route&&<Label muted size={13}>{roadWords.eta} · {Math.ceil(route.durationSeconds/60)} {t('minute')}</Label>}
@@ -117,33 +117,16 @@ export default function ActiveTripMap({trip,position,clock,fare,fareInput,onFare
     {routeState!=='ready'&&<Text accessibilityLiveRegion="polite" style={{color:colors.muted,fontFamily:design.font.body,fontSize:12,textAlign:rtl?'right':'left'}}>{words[routeState]}</Text>}
    </Card>
   </View>
-  <View pointerEvents="box-none" style={[styles.overlay,{bottom:insets.bottom+8,left:Math.max(12,insets.left),right:Math.max(12,insets.right)}]}
+  <View pointerEvents="box-none" style={[styles.overlay,{bottom:0,left:0,right:0}]}
    onLayout={event=>setBottomHeight(event.nativeEvent.layout.height)}>
-   <Card style={{padding:10,gap:8}}>
-    <ScrollView bounces={false} style={{maxHeight:Math.max(70,height*.25)}} contentContainerStyle={{gap:8}}>
-     <Row style={{alignItems:'stretch',flexWrap:'wrap',gap:8}}>
-      <View style={styles.metric}>
-       <Label muted size={12}>{t('price')}</Label>
-       <Label bold numeric size={18}>{Number.isFinite(fare)?currency.format(fare!):'—'}</Label>
-      </View>
-      <View style={styles.metric}>
-       <Label muted size={12}>{t('duration')}</Label>
-       <Label bold numeric size={16}>{clock}</Label>
-      </View>
-      <View style={styles.metric}>
-       <Label muted size={12}>{t('distance')}</Label>
-       <Label bold numeric size={16}>{distance} {t('km')}</Label>
-      </View>
-      {trip.tariffQuote?.code&&<View style={{justifyContent:'center'}}><Label size={12} bold color={colors.icon}>{trip.tariffQuote.code}</Label></View>}
-     </Row>
+   <FarePanel status={t('active')} amount={fare} clock={clock} distance={distance+' '+t('km')}
+    third={t(trip.paymentMethod==='cash'?'cash':'card')} thirdLabel={t('payment')}
+    tariff={trip.tariffQuote?.code} action={t(busy?'endBusy':'end')} disabled={busy||endDisabled} onPress={onEnd}>
+    {(!!error||departure==='review')&&<ScrollView style={{maxHeight:height*.11}}>
      {!!error&&<Notice error>{error}</Notice>}
      {departure==='review'&&departureLabel&&<Notice>{departureLabel}</Notice>}
-    </ScrollView>
-    <Row>
-     <Button secondary label={roadWords.report} icon="warning-outline" onPress={()=>{roads.clearError();setReportSent(false);setSelectedReport(null);setReportPicker(true);}}/>
-    </Row>
-    <Button danger label={t(busy?'endBusy':'end')} icon="stop-circle-outline" busy={busy} disabled={endDisabled} onPress={onEnd}/>
-   </Card>
+    </ScrollView>}
+   </FarePanel>
   </View>
   <Modal visible={reportPicker} onRequestClose={()=>setReportPicker(false)} animationType="none">
    <Screen title={roadWords.report} action={<IconButton label={words.close} icon="close" onPress={()=>setReportPicker(false)}/>}>
