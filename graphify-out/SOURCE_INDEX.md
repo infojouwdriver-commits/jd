@@ -317,11 +317,12 @@ Links target the working tree, so line positions can move after changes.
 - `RouteStatus` — [L20](../driver-app/src/DriverMap.tsx#L20)
 - `DriverMap()` — [L21](../driver-app/src/DriverMap.tsx#L21)
 - `DriverMapView()` — [L22](../driver-app/src/DriverMap.tsx#L22)
-- `locate()` — [L110](../driver-app/src/DriverMap.tsx#L110)
-- `chooseDestination()` — [L111](../driver-app/src/DriverMap.tsx#L111)
-- `calculateRoute()` — [L112](../driver-app/src/DriverMap.tsx#L112)
-- `navigate()` — [L119](../driver-app/src/DriverMap.tsx#L119)
-- `showWholeRoute()` — [L122](../driver-app/src/DriverMap.tsx#L122)
+- `changeZoom()` — [L38](../driver-app/src/DriverMap.tsx#L38)
+- `locate()` — [L121](../driver-app/src/DriverMap.tsx#L121)
+- `chooseDestination()` — [L122](../driver-app/src/DriverMap.tsx#L122)
+- `calculateRoute()` — [L123](../driver-app/src/DriverMap.tsx#L123)
+- `navigate()` — [L130](../driver-app/src/DriverMap.tsx#L130)
+- `showWholeRoute()` — [L133](../driver-app/src/DriverMap.tsx#L133)
 
 ## [driver-app/src/FleetLocation.tsx](../driver-app/src/FleetLocation.tsx)
 
@@ -407,8 +408,8 @@ Links target the working tree, so line positions can move after changes.
 ## [driver-app/src/app/_layout.tsx](../driver-app/src/app/_layout.tsx)
 
 - `_layout.tsx` — [L1](../driver-app/src/app/_layout.tsx#L1)
-- `Navigation()` — [L11](../driver-app/src/app/_layout.tsx#L11)
-- `Layout()` — [L12](../driver-app/src/app/_layout.tsx#L12)
+- `Navigation()` — [L12](../driver-app/src/app/_layout.tsx#L12)
+- `Layout()` — [L13](../driver-app/src/app/_layout.tsx#L13)
 
 ## [driver-app/src/app/account.tsx](../driver-app/src/app/account.tsx)
 
@@ -501,9 +502,9 @@ Links target the working tree, so line positions can move after changes.
 - `airportCopy` — [L29](../driver-app/src/experience/ActiveTripMap.tsx#L29)
 - `Props` — [L35](../driver-app/src/experience/ActiveTripMap.tsx#L35)
 - `ActiveTripMap()` — [L50](../driver-app/src/experience/ActiveTripMap.tsx#L50)
-- `selectMapDestination()` — [L77](../driver-app/src/experience/ActiveTripMap.tsx#L77)
-- `openNavigation()` — [L85](../driver-app/src/experience/ActiveTripMap.tsx#L85)
-- `styles` — [L186](../driver-app/src/experience/ActiveTripMap.tsx#L186)
+- `selectMapDestination()` — [L76](../driver-app/src/experience/ActiveTripMap.tsx#L76)
+- `openNavigation()` — [L84](../driver-app/src/experience/ActiveTripMap.tsx#L84)
+- `styles` — [L169](../driver-app/src/experience/ActiveTripMap.tsx#L169)
 
 ## [driver-app/src/experience/ActivityFilters.tsx](../driver-app/src/experience/ActivityFilters.tsx)
 
@@ -569,7 +570,7 @@ Links target the working tree, so line positions can move after changes.
 ## [driver-app/src/experience/Home.tsx](../driver-app/src/experience/Home.tsx)
 
 - `Home.tsx` — [L1](../driver-app/src/experience/Home.tsx#L1)
-- `Home()` — [L14](../driver-app/src/experience/Home.tsx#L14)
+- `Home()` — [L15](../driver-app/src/experience/Home.tsx#L15)
 
 ## [driver-app/src/experience/JourneyLoading.tsx](../driver-app/src/experience/JourneyLoading.tsx)
 
@@ -577,6 +578,22 @@ Links target the working tree, so line positions can move after changes.
 - `JourneyMark()` — [L11](../driver-app/src/experience/JourneyLoading.tsx#L11)
 - `WelcomeHeader()` — [L12](../driver-app/src/experience/JourneyLoading.tsx#L12)
 - `JourneyLoading()` — [L13](../driver-app/src/experience/JourneyLoading.tsx#L13)
+
+## [driver-app/src/experience/Launch.tsx](../driver-app/src/experience/Launch.tsx)
+
+- `Launch.tsx` — [L1](../driver-app/src/experience/Launch.tsx#L1)
+- `Road` — [L7](../driver-app/src/experience/Launch.tsx#L7)
+- `Launch()` — [L8](../driver-app/src/experience/Launch.tsx#L8)
+
+## [driver-app/src/experience/MapChrome.tsx](../driver-app/src/experience/MapChrome.tsx)
+
+- `MapChrome.tsx` — [L1](../driver-app/src/experience/MapChrome.tsx#L1)
+- `labels` — [L12](../driver-app/src/experience/MapChrome.tsx#L12)
+- `Brand()` — [L18](../driver-app/src/experience/MapChrome.tsx#L18)
+- `MapHeader()` — [L24](../driver-app/src/experience/MapChrome.tsx#L24)
+- `item()` — [L36](../driver-app/src/experience/MapChrome.tsx#L36)
+- `Props` — [L68](../driver-app/src/experience/MapChrome.tsx#L68)
+- `FarePanel()` — [L69](../driver-app/src/experience/MapChrome.tsx#L69)
 
 ## [driver-app/src/experience/Messages.tsx](../driver-app/src/experience/Messages.tsx)
 
@@ -622,11 +639,11 @@ Links target the working tree, so line positions can move after changes.
 ## [driver-app/src/experience/ShiftCard.tsx](../driver-app/src/experience/ShiftCard.tsx)
 
 - `ShiftCard.tsx` — [L1](../driver-app/src/experience/ShiftCard.tsx#L1)
-- `shiftDate()` — [L13](../driver-app/src/experience/ShiftCard.tsx#L13)
-- `StartForm` — [L14](../driver-app/src/experience/ShiftCard.tsx#L14)
-- `ShiftCard()` — [L15](../driver-app/src/experience/ShiftCard.tsx#L15)
-- `openStart()` — [L23](../driver-app/src/experience/ShiftCard.tsx#L23)
-- `start()` — [L32](../driver-app/src/experience/ShiftCard.tsx#L32)
+- `shiftDate()` — [L14](../driver-app/src/experience/ShiftCard.tsx#L14)
+- `StartForm` — [L15](../driver-app/src/experience/ShiftCard.tsx#L15)
+- `ShiftCard()` — [L16](../driver-app/src/experience/ShiftCard.tsx#L16)
+- `openStart()` — [L24](../driver-app/src/experience/ShiftCard.tsx#L24)
+- `start()` — [L33](../driver-app/src/experience/ShiftCard.tsx#L33)
 
 ## [driver-app/src/experience/ShiftDocumentQr.tsx](../driver-app/src/experience/ShiftDocumentQr.tsx)
 
