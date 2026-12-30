@@ -51,4 +51,7 @@ jobs:
           const current=await get(endpoint+'/build');
           console.log('current build',current?.attributes.version??'none');
           
+          console.log('FR:',locales[0].attributes.whatsNew?.slice(0,1200));
+          const pending=await get('/v1/apps/'+app+'/reviewSubmissions',{'filter[platform]':'IOS','filter[state]':'READY_FOR_REVIEW'});
+          console.log('Pending:',pending.map(x=>x.id));
           NODE
