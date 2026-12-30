@@ -1,0 +1,83 @@
+name: Prepare verified JOUW DRIVER 1.3 to Apple
+on:
+  push:
+    branches: ['release/driver-map-038']
+    paths: ['.github/workflows/jd-13-submit.yml']
+permissions:
+  actions: read
+concurrency: jd-ios-13-review
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require the successful signed build for the approved source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52764497920" | jq -e '.head_sha=="49de1f4b2e23e7918d0591b8b969f7c5599d41de" and .head_branch=="release/driver-map-038" and .run_number==129 and .run_attempt==1 and .conclusion=="success" and .path==".github/workflows/native-driver.yml"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52764497920/jobs" | jq -e '[.jobs[]|select(.conclusion=="success")|.name] | contains(["ios-testflight","ios-simulator","android","visual-review"])' >/dev/null
+      - name: Verify iOS version and link only the approved build
+        env:
+          IOS_SIGNING_JSON: ${{ secrets.IOS_TESTFLIGHT_SIGNING_JSON }}
+          JD_IOS_BUILD_NUMBER: '1.129.1'
+        run: |
+          node --input-type=module <<'NODE'
+          import {sign} from 'node:crypto';
+          const {key, key_id, issuer_id} = JSON.parse(process.env.IOS_SIGNING_JSON);
+          const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
+          const origin = 'https://api.appstoreconnect.apple.com';
+          const version = process.env.JD_IOS_BUILD_NUMBER;
+          async function get(path, params={},method="GET",data) {
+            const now = Math.floor(Date.now() / 1000);
+            const header = encode({alg:'ES256', kid:key_id, typ:'JWT'});
+            const payload = encode({iss:issuer_id, iat:now, exp:now+120, aud:'appstoreconnect-v1'});
+            const message = header + '.' + payload;
+            const signature = sign('sha256', Buffer.from(message), {key, dsaEncoding:'ieee-p1363'}).toString('base64url');
+            const url = new URL(path, origin);
+            url.search = new URLSearchParams(params).toString();
+            const response = await fetch(url, {
+              method,body:data?JSON.stringify({data}):undefined,
+              headers:{'Content-Type':'application/json',Authorization:'Bearer ' + message + '.' + signature},
+              redirect:'error',
+              signal:AbortSignal.timeout(15000),
+            });
+            if(response.status===204)return;
+            if (!response.ok) {const err=await response.json().catch(()=>({}));console.log(err.errors?.map(e=>[e.code,e.title,e.source?.pointer]));throw new Error('App Store Connect returned HTTP ' + response.status + ' for ' + path);}
+            return (await response.json()).data;
+          }
+          
+          const app='6827506924';
+          const detail=await get('/v1/apps/'+app,{'fields[apps]':'bundleId'});
+          if(detail.attributes.bundleId!=='be.jouwdriver.driver')throw Error('Incorrect app');
+          const versions=await get('/v1/apps/'+app+'/appStoreVersions',{'filter[platform]':'IOS','filter[versionString]':'1.3'});
+          if(versions.length!==1)throw Error('Expected the existing iOS 1.3 draft');
+          const draft=versions[0];
+          const endpoint='/v1/appStoreVersions/'+draft.id;
+          console.log('iOS 1.3',draft.attributes.appStoreState,draft.attributes.releaseType);
+          const locales=await get(endpoint+'/appStoreVersionLocalizations',{limit:50});
+          console.log('locales with release notes',locales.map(l=>[l.attributes.locale,!!l.attributes.whatsNew]));
+          const current=await get(endpoint+'/build');
+          console.log('current build',current?.attributes.version??'none');
+          if(draft.attributes.appStoreState!=='PREPARE_FOR_SUBMISSION'||draft.attributes.releaseType!=='AFTER_APPROVAL')throw Error('Draft state changed');
+          if(locales.length!==1||locales[0].attributes.locale!=='fr-FR')throw Error('Check locale changes');
+          const builds=await get('/v1/builds',{'filter[app]':app,'filter[version]':version});
+          if(builds.length!==1||builds[0].attributes.processingState!=='VALID'||builds[0].attributes.expired||builds[0].attributes.version!==version)throw Error('Build not ready');
+          const build=builds[0];
+          const train=await get('/v1/builds/'+build.id+'/preReleaseVersion');
+          if(train.attributes.platform!=='IOS'||train.attributes.version!=='1.3'||(current&&current.id!==build.id)) throw Error('Build mismatch');
+          const rel=(type,id)=>({data:{type,id}});
+          const previous=await get('/v1/apps/'+app+'/appStoreVersions',{'filter[platform]':'IOS','filter[versionString]':'1.2'});
+          const prior=await get('/v1/appStoreVersions/'+previous[0].id+'/build');
+          console.log('Previous declaration',previous[0].attributes.appStoreState,prior.attributes.usesNonExemptEncryption,'new',build.attributes.usesNonExemptEncryption);
+          console.log('Build confirmed',build.id,build.attributes.version);
+          if(!current)await get(endpoint+'/relationships/build',{},'PATCH',{type:'builds',id:build.id});
+          console.log('Linked build',(await get(endpoint+'/build')).attributes.version);
+          const intro="L’accueil s’ouvre sur la carte en plein écran. Suivez votre taxi grâce au repère doré, accédez à vos services depuis le menu latéral et passez du mode jour au mode nuit. Pendant la course, retrouvez le prix, la durée, la distance et le mode de paiement au bas de la carte.";
+          const original=locales[0].attributes.whatsNew||'';
+          if(!original.includes(intro)){
+           if(original&&!original.startsWith('La carte affiche désormais le trafic en direct'))throw Error('Release notes changed');
+           await get('/v1/appStoreVersionLocalizations/'+locales[0].id,{},'PATCH',{type:'appStoreVersionLocalizations',id:locales[0].id,attributes:{whatsNew:[intro,original].filter(Boolean).join('\n\n')}});
+          }
+          console.log('French update confirmed',(await get(endpoint+'/appStoreVersionLocalizations'))[0].attributes.whatsNew?.includes(intro));
+          NODE
