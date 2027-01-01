@@ -2053,12 +2053,12 @@ Links target the working tree, so line positions can move after changes.
 ## [src/app/[locale]/solutions/gps-taximeter/page.tsx](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx)
 
 - `gps-taximeter/page.tsx` — [L1](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L1)
-- `Props` — [L9](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L9)
-- `dynamicParams` — [L10](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L10)
-- `generateStaticParams()` — [L11](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L11)
-- `details()` — [L12](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L12)
-- `generateMetadata()` — [L18](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L18)
-- `MeterPage()` — [L30](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L30)
+- `Props` — [L10](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L10)
+- `dynamicParams` — [L11](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L11)
+- `generateStaticParams()` — [L12](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L12)
+- `details()` — [L13](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L13)
+- `generateMetadata()` — [L19](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L19)
+- `MeterPage()` — [L31](../src/app/%5Blocale%5D/solutions/gps-taximeter/page.tsx#L31)
 
 ## [src/app/[locale]/solutions/page.tsx](../src/app/%5Blocale%5D/solutions/page.tsx)
 
@@ -3983,6 +3983,14 @@ Links target the working tree, so line positions can move after changes.
 - `AnimatedLogoProps` — [L10](../src/components/landing/AnimatedLogo.tsx#L10)
 - `AnimatedLogo()` — [L16](../src/components/landing/AnimatedLogo.tsx#L16)
 
+## [src/components/landing/DownloadBadges.tsx](../src/components/landing/DownloadBadges.tsx)
+
+- `DownloadBadges.tsx` — [L1](../src/components/landing/DownloadBadges.tsx#L1)
+- `androidDownload` — [L1](../src/components/landing/DownloadBadges.tsx#L1)
+- `iosDownload` — [L2](../src/components/landing/DownloadBadges.tsx#L2)
+- `labels` — [L4](../src/components/landing/DownloadBadges.tsx#L4)
+- `DownloadBadges()` — [L17](../src/components/landing/DownloadBadges.tsx#L17)
+
 ## [src/components/landing/DriverGuideSection.tsx](../src/components/landing/DriverGuideSection.tsx)
 
 - `DriverGuideSection.tsx` — [L1](../src/components/landing/DriverGuideSection.tsx#L1)
@@ -4094,11 +4102,11 @@ Links target the working tree, so line positions can move after changes.
 ## [src/components/landing/PlatformLanding.tsx](../src/components/landing/PlatformLanding.tsx)
 
 - `PlatformLanding.tsx` — [L1](../src/components/landing/PlatformLanding.tsx#L1)
-- `downloadCopy` — [L34](../src/components/landing/PlatformLanding.tsx#L34)
-- `PlatformLanding()` — [L40](../src/components/landing/PlatformLanding.tsx#L40)
-- `handleInvite()` — [L63](../src/components/landing/PlatformLanding.tsx#L63)
-- `openRegistration()` — [L99](../src/components/landing/PlatformLanding.tsx#L99)
-- `closeRegistration()` — [L113](../src/components/landing/PlatformLanding.tsx#L113)
+- `downloadCopy` — [L30](../src/components/landing/PlatformLanding.tsx#L30)
+- `PlatformLanding()` — [L36](../src/components/landing/PlatformLanding.tsx#L36)
+- `handleInvite()` — [L59](../src/components/landing/PlatformLanding.tsx#L59)
+- `openRegistration()` — [L95](../src/components/landing/PlatformLanding.tsx#L95)
+- `closeRegistration()` — [L109](../src/components/landing/PlatformLanding.tsx#L109)
 
 ## [src/components/landing/SettlementStudioImport.tsx](../src/components/landing/SettlementStudioImport.tsx)
 

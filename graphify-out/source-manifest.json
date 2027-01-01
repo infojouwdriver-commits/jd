@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "2878f8e7b2f4fb93bb49adbb5b877234ba200c27",
+  "source_commit_context": "56b4d264c975e7b3740fd2c1f5ed6a051025ef80",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -206,7 +206,7 @@
     "src/app/[locale]/solutions/[slug]/page.tsx": "140206cf15ee2413c764827bc9e6b0e9c72973f7e1cd87471e9af4d4ddca3dc9",
     "src/app/[locale]/solutions/gps-taximeter/Estimator.tsx": "b11e83f468b5b005e2f36a699082ec5da6c72a8380a8fddf3c8fbe648d4d05b0",
     "src/app/[locale]/solutions/gps-taximeter/copy.ts": "f03709a6da25f4524e937473f0fcee089aecbb24c88f9c41edd73d9891100f8c",
-    "src/app/[locale]/solutions/gps-taximeter/page.tsx": "1400fa096ecd099c7395f43a3b8d5c219c0de86699f96167bce38e4a9030c515",
+    "src/app/[locale]/solutions/gps-taximeter/page.tsx": "f62638cf19ab2991f8a03ac6d3bfdc6b3dfdc2e907fc201a06d17c40e485e7eb",
     "src/app/[locale]/solutions/page.tsx": "bf3c053666866f42948435e88821990815d3133c091cf78469aeef54640956cc",
     "src/app/[locale]/solutions/resources/[resource]/page.tsx": "57404beaf24c3af4477cddf5c5a0ad6af14fcecc45046233d9d993455e19b255",
     "src/app/about/page.tsx": "20f59e1b5d615e1a93bdb58df9a267b4946a104a3e43828593f9f3b4f288738a",
@@ -489,6 +489,7 @@
     "src/components/gdpr/CookiePreferencesButton.tsx": "515ecb97d9cf2cac794f2c4a7814158f0376c56998e18bbe7b80a3bc7d96af57",
     "src/components/gdpr/DriverGdprSection.tsx": "e3c91fee3b7bf9b226db36597b0466bc7bca738dc86534c5e33d1d881a1208a7",
     "src/components/landing/AnimatedLogo.tsx": "a2b5209e771e59feb69a5508287e6d3ea33b3266d28ce00d24d3532d2a4c4fd3",
+    "src/components/landing/DownloadBadges.tsx": "471a6e3fd8a8d9f85e3449ec7d23c8fefe2535558ea945b8c9323b188f10ec45",
     "src/components/landing/DriverGuideSection.tsx": "7392b3ebb5bb769676bebfecfc391210170e85139e47cfbb3ba17386dd4df8ad",
     "src/components/landing/DriverSettlementCalculator.tsx": "22b9dbd295375dbbee24c0b879a5d8219eb23606d349f05695ae0e70b0a857e8",
     "src/components/landing/FaqPage.tsx": "4cca266c16c51f122c02af3c6a3093e4795dc01255d9018d9c52025e162c4a24",
@@ -503,7 +504,7 @@
     "src/components/landing/MarketingEditorial.tsx": "e1da95a0d57ea0f518592b005737959bbf26a4d4daf20eceb9f83eeb27503ba6",
     "src/components/landing/MarketingExplore.tsx": "3810f91725d43c5f76f4c55f3c9cc8aac64d71900e6dbf735be8b3c3e4315981",
     "src/components/landing/ParallaxSection.tsx": "8b09cd46492c731317d6dd9f2f9f40fc727fc7f632c56149afefa64729d1fec7",
-    "src/components/landing/PlatformLanding.tsx": "cc3943fceb882165f2d57041f4c5985a05bcf0baae5e04f5cef97faf074d1bca",
+    "src/components/landing/PlatformLanding.tsx": "12dd8daee8bc6bb95fcec230c3bf254d1284b3500474dfa9c2c41ec49cd23fac",
     "src/components/landing/SettlementStudioImport.tsx": "d984a6107da82728a6f49d4658411d70b3aff5e0ce495e9d8e80d1b3f9e6bfa7",
     "src/components/landing/SettlementStudioPreview.tsx": "38f3425bf05e5eb74a1f2677bc3bd72ced29b5d272a48fd4ad49bcd4a6b71b17",
     "src/components/landing/StatCounter.tsx": "3575c910ec95914bad39d24c10d09df3675997547a09398c740cd1820b3eef93",
@@ -745,18 +746,18 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "graph.json": "3ed0eae5f2e013c0ae3ea9ecd7a54ecba5b79e2ed04f7d27221f5e647a0a750d",
-    "GRAPH_REPORT.md": "395c74e7c6ccb51e17f6bdeee012ca1d7e6c19370104f8a0cb25fa00cb6a7797",
-    "health.json": "28b4768dc390d0b3d2eaf05f52cd7f112100d536e4a303881ed5b442d2926b0e",
-    "SOURCE_INDEX.md": "04981e0a1399678e33e506bac782fab7aaeb59a6040594ce099185a3090bbc98",
-    "GRAPH_TREE.html": "7f04114fc15f710e18efa1ae1f1adc1f46752f03b7bd9618d581501ee5bf3556"
+    "graph.json": "6ce41c36b7d4c3e222c462dd949d741e37caa04c2b3c8c295599328502f76d0c",
+    "GRAPH_REPORT.md": "4a34d9b4e4b71d5b0541d3f95dd9bf2b529f69b2ad42066e6279dcb5e7cb7218",
+    "health.json": "9839283a026d676bf306ce9c771915051ad257d2f15cffa618d2e856342de89a",
+    "SOURCE_INDEX.md": "6ce370c7ae1a6a40ce12ba592a84b46fd42384021d217ad1e5abde4ad8d5b012",
+    "GRAPH_TREE.html": "4baa616ed5759b9ffd534fa089e4a79c50a10455ca74b768b11d9213045fc4b0"
   },
-  "nodes": 4351,
-  "edges": 14495,
-  "raw_edges": 14840,
-  "communities": 226,
+  "nodes": 4356,
+  "edges": 14507,
+  "raw_edges": 14852,
+  "communities": 225,
   "confidence_counts": {
-    "EXTRACTED": 14576,
+    "EXTRACTED": 14588,
     "INFERRED": 264
   }
 }
