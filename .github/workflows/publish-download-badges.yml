@@ -128,7 +128,7 @@ jobs:
           cleanup() {
             status=$?
             trap - EXIT
-              fi
+            if test "$changed" = true && test "$succeeded" = false; then
               cp "$work/private-app.yaml" private-app.yaml
               cp "$work/runtime-mode.json" runtime-mode.json
               cp "$work/release.json" /srv/jouw-driver/release.json
