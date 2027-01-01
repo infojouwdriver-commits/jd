@@ -1,4 +1,4 @@
-name: Refresh public search code reference
+name: Refresh download badge code reference
 on:
   push:
     branches: ['web/download-badges']

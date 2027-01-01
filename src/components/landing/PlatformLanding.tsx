@@ -13,8 +13,6 @@ import {
   Building2,
   Check,
   Globe2,
-  Download,
-  Smartphone,
 } from "lucide-react";
 import { useLanguage, type AppLanguage } from "@/contexts/LanguageContext";
 import CompanyRegistrationDialog, { type SocialRegistration } from "@/components/registration/CompanyRegistrationDialog";
@@ -27,15 +25,13 @@ import FleetTour from "./FleetTour";
 import "./fleet-tour.css";
 import { cinematicCopy } from "./cinematic/copy";
 const configuredPortal = process.env.NEXT_PUBLIC_PORTAL_ORIGIN;
-const androidDownload = "https://github.com/infojouwdriver-commits/jd/releases/download/android-direct/jouw-driver.apk";
-
-const iosDownload = "https://apps.apple.com/be/app/jouw-driver/id6827506924";
+import DownloadBadges from './DownloadBadges';
 
 const downloadCopy = {
-  ar: {title: "تطبيق السائق", android: "تحميل Android", apk: "ملف APK مباشر", ios: "تحميل للآيفون"},
-  fr: {title: "Application chauffeur", android: "Télécharger pour Android", apk: "APK en téléchargement direct", ios: "Télécharger pour iPhone"},
-  nl: {title: "Chauffeursapp", android: "Download voor Android", apk: "Directe APK-download", ios: "Download voor iPhone"},
-} satisfies Record<AppLanguage, {title: string; android: string; apk: string; ios: string}>;
+  ar: {title: "تطبيق السائق"},
+  fr: {title: "Application chauffeur"},
+  nl: {title: "Chauffeursapp"},
+} satisfies Record<AppLanguage, {title: string}>;
 
 export default function PlatformLanding({
   startRegistration = false,
@@ -192,21 +188,8 @@ export default function PlatformLanding({
               {{fr: 'Taximètre GPS : suivre le prix d’une course', nl: 'Gps-taximeter voor ritregistratie', ar: 'تاكسيمتر GPS لمتابعة أجرة الرحلة'}[language]} <ArrowUpRight size={18} />
             </a>
             <div className="jd-app-download-options">
-              <a className="jd-app-download" href={androidDownload} rel="noreferrer">
-                <Image src="/cinematic/android-head.svg" alt="" width={40} height={30} unoptimized />
-                <span><strong>{downloads.android}</strong><small>{downloads.apk}</small></span>
-                <Download aria-hidden="true" size={18} />
-              </a>
-              <a className="jd-app-download" href={iosDownload} rel="noreferrer">
-                <Smartphone aria-hidden="true" size={31} />
-                <span><strong>App Store</strong><small>{downloads.ios}</small></span>
-                <Download aria-hidden="true" size={18} />
-              </a>
+              <DownloadBadges lang={language} />
             </div>
-            <small className="jd-app-credit" lang="en">
-              The Android robot is reproduced from work created and shared by Google and used under the{" "}
-              <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">Creative Commons 3.0 Attribution License</a>.
-            </small>
           </div>
         </section>
         <section className="jd-section jd-company" id="companies" data-reveal>
