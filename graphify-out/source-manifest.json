@@ -1,6 +1,6 @@
 {
   "graphify_version": "0.9.92",
-  "source_commit_context": "a003642daac7a0d61aae81423f56bebca6e8efb1",
+  "source_commit_context": "2878f8e7b2f4fb93bb49adbb5b877234ba200c27",
   "scope": "tracked allowlisted source only; no semantic extraction",
   "input_tokens": 0,
   "output_tokens": 0,
@@ -186,7 +186,7 @@
     "mobile/scripts/native-permissions.mjs": "b4f45791f4def7873ad98e19a1e56e3c48e937f756fe448598835e5b54e72d14",
     "next.config.ts": "3fc39f4e4a3ce11329c675acb4d4da487700452b5cebbe4dfdf8882c7b1fb13f",
     "package.json": "e27f5735efdde69ec67bd6395e7971452cfa077d2d504192f1d5636f0e62e617",
-    "pnpm-workspace.yaml": "a8fa17bf2ce0ece6caef18d797034efc2875c777227c192151618e1e46fc2660",
+    "pnpm-workspace.yaml": "e17b04cf5f6078734dd93b66ab692eb8f457a0ff41bd89af66ad4a01c530c1ef",
     "scripts/apply-release.mjs": "c1fafb8ed76cebd6e7a5881995adedcd249e3672e51980d74a1cfa091f3e8d6c",
     "scripts/audit-independent.mjs": "3e20fc03ad4d58177fb2b70b280206da0a00ae4f65ed5b97caa18c5c608a6ea9",
     "scripts/code-map.py": "a4d5f75b9f7a0b2c7e9ea064a10d9664d5d976fee9fac63a1ecbab9aeb046837",
@@ -745,11 +745,11 @@
     "tsconfig.json": "9e7819d5701d7e03174511be8be1e0e6da6006406df28ccdd588b50b61b80175"
   },
   "artifacts": {
-    "SOURCE_INDEX.md": "04981e0a1399678e33e506bac782fab7aaeb59a6040594ce099185a3090bbc98",
-    "GRAPH_TREE.html": "7f04114fc15f710e18efa1ae1f1adc1f46752f03b7bd9618d581501ee5bf3556",
+    "graph.json": "3ed0eae5f2e013c0ae3ea9ecd7a54ecba5b79e2ed04f7d27221f5e647a0a750d",
+    "GRAPH_REPORT.md": "395c74e7c6ccb51e17f6bdeee012ca1d7e6c19370104f8a0cb25fa00cb6a7797",
     "health.json": "28b4768dc390d0b3d2eaf05f52cd7f112100d536e4a303881ed5b442d2926b0e",
-    "graph.json": "54620f6e6cd2080a5030bafea9d56e738118190e3a79492efe91246bb148803b",
-    "GRAPH_REPORT.md": "516a4ba45dedb2322503ff2bdf6255d304d0d744dd3b30f6b3952e0b7cae8de0"
+    "SOURCE_INDEX.md": "04981e0a1399678e33e506bac782fab7aaeb59a6040594ce099185a3090bbc98",
+    "GRAPH_TREE.html": "7f04114fc15f710e18efa1ae1f1adc1f46752f03b7bd9618d581501ee5bf3556"
   },
   "nodes": 4351,
   "edges": 14495,
