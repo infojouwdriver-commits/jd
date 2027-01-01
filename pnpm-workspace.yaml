@@ -4,7 +4,7 @@
     "sharp": ">=0.35.5",
     "dompurify": "3.5.1",
     "exceljs>unzipper": "0.12.5",
-    "archiver-utils>glob": "14.0.6",
+    "archiver-utils>glob": "15.0.14",
     "fflate": ">=0.8.3",
     "minimatch@3": ">=3.1.4 <4",
     "minimatch@9": ">=9.0.7 <10",
@@ -23,7 +23,9 @@
     "lodash": ">=4.18.1 <5",
     "@eslint/plugin-kit": ">=0.3.4 <0.4",
     "uuid@10": ">=11.1.1 <12",
-    "exceljs>uuid": ">=11.1.1 <12"
+    "exceljs>uuid": ">=11.1.1 <12",
+    "minimatch@11": ">=11.0.25 <12",
+    "@isaacs/nonrecursive-glob-match@1": ">=1.1.11 <2"
   },
   "allowBuilds": {
     "@tailwindcss/oxide": false,

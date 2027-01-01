@@ -90,6 +90,8 @@ try {
       assert.equal(await android.getAttribute("href"), "https://github.com/infojouwdriver-commits/jd/releases/download/android-direct/jouw-driver.apk");
       const ios = downloads.getByRole("link", { name: /App Store/ });
       assert.equal(await ios.getAttribute("href"), "https://apps.apple.com/be/app/jouw-driver/id6827506924");
+      assert.ok(await ios.locator('svg[data-store="app-store"]').isVisible());
+      assert.ok(await android.locator('svg[data-store="google-play"]').isVisible());
       assert.ok(await ios.getByText({ar: "تحميل للآيفون", fr: "Télécharger pour iPhone", nl: "Download voor iPhone"}[lang], {exact: true}).isVisible());
       assert.ok(await downloads.evaluate(el => {
         const options = el.querySelector(".jd-app-download-options");

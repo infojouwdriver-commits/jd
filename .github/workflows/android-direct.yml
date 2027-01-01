@@ -1,0 +1,76 @@
+name: Keep the public Android download current
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/android-direct.yml']
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-signing
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Promote only newer signed Android releases from successful main builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          tag=android-direct
+          # Stable releases only. Exclude preview builds, forks and PR artifacts.
+          candidate=$(gh api "$repo/actions/artifacts?per_page=100" | jq -r --argjson id "$GITHUB_REPOSITORY_ID" '
+            [.artifacts[] | select(.expired==false and .workflow_run.head_repository_id==$id and
+              .workflow_run.head_branch=="main" and (.name|test("^driver-android-release-[0-9]+[.][0-9]+[.][0-9]+-[a-f0-9]+$"))) |
+              .version=(.name|split("-")[3]) ] | sort_by(.version|split(".")|map(tonumber)) | last // empty |
+              [.id,.workflow_run.id,.workflow_run.head_sha,.digest,.version]|@tsv')
+          if [[ -z "$candidate" ]]; then echo "No recent release artifact"; exit 0; fi
+          read -r artifact run sha digest version <<< "$candidate"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          path=".github/workflows/sign-driver-apk-${version//./-}.yml"
+          gh api "$repo/actions/runs/$run" | jq -e --arg sha "$sha" --arg path "$path" '
+            .path==$path and .head_sha==$sha and .head_branch=="main" and .event=="push" and .conclusion=="success"' >/dev/null
+          title="JOUW DRIVER Android · $version"
+          current=$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json name --jq .name)
+          if [[ "$current" == "$title ("* ]]; then echo "Already current: $current"; exit 0; fi
+          mkdir previous next
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p jouw-driver.apk -D previous
+          gh api "$repo/actions/artifacts/$artifact/zip" > signed.zip
+          echo "${digest#sha256:}  signed.zip" | sha256sum -c
+          test "$(unzip -Z1 signed.zip)" = "JOUW-DRIVER-Android-$version.apk"
+          unzip -p signed.zip > next/jouw-driver.apk
+          tool=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          cert() {
+            "$tool" verify --print-certs "$1" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p'
+          }
+          code() {
+            "$(dirname "$tool")/aapt" dump badging "$1" | sed -n "1s/^package: name='be.jouwdriver.driver' versionCode='\\([0-9]*\\)' versionName='$2'.*/\\1/p"
+          }
+          previous=$(cert previous/jouw-driver.apk)
+          [[ "$previous" =~ ^[0-9a-f]{64}$ ]]
+          test "$previous" = "$(cert next/jouw-driver.apk)"
+          old=$(code previous/jouw-driver.apk "[^']*")
+          new=$(code next/jouw-driver.apk "${version//./[.]}")
+          [[ "$old" =~ ^[0-9]+$ && "$new" =~ ^[0-9]+$ ]]
+          if (( new <= old )); then echo "Keeping build $old"; exit 0; fi
+          upload() { gh release upload "$tag" "$1/jouw-driver.apk" -R "$GITHUB_REPOSITORY" --clobber; }
+          verify() {
+            curl -fsSL --retry 3 --max-time 120 "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/jouw-driver.apk?run=$GITHUB_RUN_ID-$1" -o public.apk &&
+              cmp public.apk "$1/jouw-driver.apk"
+          }
+          if ! upload next || ! verify next; then
+            upload previous && verify previous
+            exit 1
+          fi
+          gh release edit "$tag" -R "$GITHUB_REPOSITORY" --title "$title ($new)"
+          echo "Public APK verified: $version ($new)"
+          sha256sum public.apk

@@ -4,6 +4,7 @@ import {notFound} from 'next/navigation';
 import {marketingOrigin as origin, isMarketingLocale} from '@/lib/marketing-content';
 import {meterPath, meterLanguages, meterLocales, meterAlternates} from '@/lib/meter-path';
 import {guide} from './copy';
+import DownloadBadges, {androidDownload as android, iosDownload as ios} from '@/components/landing/DownloadBadges';
 import Estimator from './Estimator';
 
 type Props = {params:Promise<{locale:string}>};
@@ -32,8 +33,6 @@ export default async function MeterPage(props:Props) {
   const nonce = (await headers()).get('x-nonce') || undefined;
   const local = isMarketingLocale(lang) ? lang : 'fr';
   const home = local === 'fr' ? '/' : '/' + local;
-  const ios = 'https://apps.apple.com/be/app/jouw-driver/id6827506924';
-  const android = 'https://github.com/infojouwdriver-commits/jd/releases/download/android-direct/jouw-driver.apk';
   const schema = {
     '@context':'https://schema.org','@type':'WebPage', url, inLanguage:lang,
     name:t.title,description:t.intro,
@@ -60,8 +59,7 @@ export default async function MeterPage(props:Props) {
           <h2 className="mt-8 text-xl font-semibold text-amber-300">{t.question}</h2>
           <p className="mt-2 leading-7 text-slate-300">{t.answer}</p>
           <div className="my-8 flex flex-wrap gap-3">
-            <a className="rounded-full bg-amber-300 px-5 py-3 font-semibold text-slate-950" href={ios}>iPhone · App Store</a>
-            <a className="rounded-full border border-slate-400 px-5 py-3" href={android}>Android · APK</a>
+            <DownloadBadges lang={lang} />
           </div>
           <h2 className="text-2xl font-semibold">{t.check}</h2>
           <p className="mt-3 leading-7 text-slate-300">{t.steps}</p>
