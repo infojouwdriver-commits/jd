@@ -1,7 +1,7 @@
-name: Refresh download badge code reference
+name: Refresh public search code reference
 on:
   push:
-    branches: ['web/download-badges']
+    branches: ['seo/taxi-meter-dec29']
     paths: ['.github/workflows/refresh-marketing-reference.yml']
 permissions:
   contents: write
@@ -19,15 +19,12 @@ jobs:
       - run: |
           set -euo pipefail
           python3 scripts/code-map.py --check || echo 'Rebuilding index for changed sources'
-          npm install --global pnpm@11.25.0
-          pnpm install --lockfile-only --ignore-scripts
-          git add pnpm-lock.yaml
+          node --experimental-strip-types --test tests/meter-guide.test.mjs
           python3 -m venv .venv-code-map
           .venv-code-map/bin/python -m pip install -r scripts/requirements-code-map.txt
           .venv-code-map/bin/python scripts/code-map.py
           python3 scripts/code-map.py --check
           git add graphify-out/
-          git diff --cached --quiet && exit 0
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh source map and resolve patched archive dependencies'
-          git push origin HEAD:refs/heads/web/download-badges
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh code reference for taxi meter pages'
+          git push origin HEAD:refs/heads/seo/taxi-meter-dec29
 
